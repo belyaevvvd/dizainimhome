@@ -119,7 +119,7 @@ def faq_ld(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)}} for q, a in qa]}
 
-NAV = [("/chto-podarit/", "Что подарить"), ("/podarki/", "Подарки"), ("/dom/", "Для дома"), ("/o-proekte/", "О проекте")]
+NAV = [("/komu/mame/", "Маме"), ("/komu/pape/", "Папе"), ("/komu/podruge/", "Подруге"), ("/budzhet/do-1000/", "До 1000 ₽"), ("/podarki/", "Подборки")]
 
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
@@ -135,14 +135,14 @@ def head(title, desc, path, lds=(), og_img=""):
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:site_name" content="Дизайним">{og}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=3">{ver}{metrika}
+<link rel="stylesheet" href="/css/style.css?v=4">{ver}{metrika}
 {"".join(jsonld(x) for x in lds)}
 </head><body>
-<header class="hdr"><div class="wrap hdr-in">
+<header class="hdr"><div class="wrap"><div class="bar">
 <a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
 <nav class="nav">{nav}</nav>
-<a class="btn btn-dk sm" href="{CFG["telegram"]}" rel="noopener">Наш Telegram</a>
-</div></header>
+<a class="btn btn-dk sm" href="/chto-podarit/">Подобрать подарок</a>
+</div></div></header>
 <main>"""
 
 def foot():
@@ -153,8 +153,7 @@ def foot():
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. У каждого товара свой номер и ссылка.</p>
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a> · <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Сайт</b><a href="/chto-podarit/">Что подарить</a><a href="/komu/mame/">Подарки маме</a><a href="/budzhet/do-1000/">Подарки до 1000 ₽</a><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a>
-<p class="small">Часть ссылок партнёрские: если вы купите товар, мы можем получить вознаграждение от маркетплейса. Цена для вас от этого не меняется.</p></div>
+<div><b>Сайт</b><a href="/chto-podarit/">Что подарить</a><a href="/komu/mame/">Подарки маме</a><a href="/budzhet/do-1000/">Подарки до 1000 ₽</a><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 </body></html>"""
 
@@ -269,56 +268,67 @@ def build_section(sec):
 {tg_band()}""" + foot()
     write(path, page)
 
-QUIZ = [
-    ("komu", "Кому подарок?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("podruge", "Подруге"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе или для дома")]),
+QUIZ_STEPS = [
+    ("komu", "Кому дарим?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("podruge", "Подруге"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе домой")]),
     ("povod", "Какой повод?", "radio", [("ng", "Новый год"), ("dr", "День рождения"), ("prazdnik", "8 марта или 23 февраля"), ("prosto", "Просто так")]),
-    ("budget", "Какой бюджет?", "radio", [("500", "До 500 ₽"), ("1000", "До 1000 ₽"), ("3000", "До 3000 ₽"), ("10000", "До 10 000 ₽"), ("0", "Не важно")]),
-    ("interes", "Что человеку нравится?", "checkbox", [("rabota", "Работа и учёба"), ("kukhnya", "Готовить"), ("uyut", "Уют и тепло"), ("tekhnika", "Техника и гаджеты"), ("otdyh", "Отдых и массаж"), ("dekor", "Красивый декор"), ("uborka", "Чистота в доме")]),
+    ("budget", "Сколько готовы потратить?", "radio", [("500", "до 500 ₽"), ("1000", "до 1000 ₽"), ("3000", "до 3000 ₽"), ("10000", "до 10 000 ₽"), ("0", "Не важно")]),
+    ("interes", "Что человеку нравится?", "checkbox", [("rabota", "Работа и учёба"), ("kukhnya", "Готовить"), ("uyut", "Уют и тепло"), ("tekhnika", "Гаджеты"), ("otdyh", "Отдых и массаж"), ("dekor", "Красивый декор"), ("uborka", "Чистота")]),
     ("est", "Что у него уже есть?", "checkbox", [("kolonka", "Умная колонка"), ("aerogril", "Аэрогриль"), ("multivarka", "Мультиварка"), ("kofe", "Кофемашина"), ("massazher", "Массажёр"), ("uvlazhnitel", "Увлажнитель"), ("pylesos", "Робот-пылесос"), ("zaryadka", "Беспроводная зарядка")]),
 ]
 
-def build_quiz():
-    path = "/chto-podarit/"
-    blocks = []
-    for key, q, kind, opts in QUIZ:
-        o = "".join(f'<label class="opt"><input type="{kind}" name="{key}" value="{v}"{" checked" if kind == "radio" and i == 0 else ""}><span>{esc(t)}</span></label>' for i, (v, t) in enumerate(opts))
-        hint = '<span class="q-hint">можно несколько или ни одного</span>' if kind == "checkbox" else ""
-        blocks.append(f'<fieldset class="q"><legend>{q} {hint}</legend><div class="opts">{o}</div></fieldset>')
+def quiz_form():
+    steps = []
+    total = len(QUIZ_STEPS)
+    for k, (key, q, kind, opts) in enumerate(QUIZ_STEPS):
+        o = "".join(f'<label class="opt"><input type="{kind}" name="{key}" value="{v}"><span>{esc(t)}</span></label>' for v, t in opts)
+        hint = '<p class="q-hint">Можно выбрать несколько или пропустить</p>' if kind == "checkbox" else ""
+        last = k == total - 1
+        nav = ""
+        if kind == "checkbox":
+            nav = f'<div class="q-nav"><button class="btn btn-dk" type="{"submit" if last else "button"}" data-next>{"Показать подарки" if last else "Дальше"}</button></div>'
+        steps.append(f'<fieldset class="q" data-step="{k}"><legend><span class="q-n">{k + 1} из {total}</span>{q}</legend>{hint}<div class="opts">{o}</div>{nav}</fieldset>')
+    return f"""<div class="picker"><div class="prog" aria-hidden="true"><i></i></div>
+<form id="quiz" class="quiz" action="#res">{"".join(steps)}<button class="btn btn-dk nojs" type="submit">Показать подарки</button>
+<button class="back" type="button" data-back hidden>Назад</button></form>
+<div id="res" class="res" aria-live="polite"></div></div>"""
+
+def write_gifts():
     data = [{"ym": p["ym"], "t": p["title"], "d": DESC.get(p["ym"], ""), "p": p["price"], "r": p.get("rating"), "l": p["link"],
              "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", "")}
             for p in PRODUCTS.values() if p["ym"] in DESC]
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
-    faq = [("Как работает подбор подарка?", "Вы отвечаете на пять вопросов, а сайт отбирает из наших подборок вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
-           ("Откуда товары?", "Из подборок Дизайним. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
-    page = head("Что подарить: подбор подарка по интересам и бюджету | Дизайним", "Ответьте на 5 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
+
+QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=2" defer></script>'
+
+def build_quiz():
+    path = "/chto-podarit/"
+    faq = [("Как работает подбор подарка?", "Вы отвечаете на пять коротких вопросов, а сайт отбирает вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
+           ("Откуда товары и цены?", "Товары с Яндекс Маркета с рейтингом от 4,6. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
+    page = head("Что подарить: подбор подарка за 30 секунд по бюджету и интересам | Дизайним", "Ответьте на 5 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
                 [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)]) + f"""
-<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / Что подарить</p></div>
-<section class="pt"><div class="wrap"><h1>Что подарить? Подберём за 30 секунд</h1>
-<p class="lead">Ответьте на пять вопросов, и мы покажем вещи из наших подборок, которые подходят именно этому человеку и вашему бюджету.</p></div></section>
-<section><div class="wrap quiz-wrap"><form id="quiz" class="quiz" action="#res">{"".join(blocks)}
-<button class="btn btn-dk big" type="submit">Подобрать подарок</button></form>
-<div id="res" class="res" aria-live="polite"></div></div></section>
+<section class="hero"><div class="wrap hero-c"><h1>Что подарить?</h1><p class="lead">Пять вопросов, и мы покажем подарки, которые подходят именно этому человеку и вашему бюджету.</p>
+{quiz_form()}</div></section>
 <section><div class="wrap"><h2>Или выберите сами</h2>{chips()}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
 {tg_band()}
-<script src="/js/gifts.js" defer></script><script src="/js/quiz.js" defer></script>""" + foot()
+{QUIZ_JS}""" + foot()
     write(path, page)
 
 def build_index():
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "url": URL + "/"}
-    total = sum(len(c["items"]) for c in COLS)
-    page = head("Дизайним: подборки товаров для дома и подарков с ценами", "Подборки красивых и полезных вещей для дома и подарков: каждому товару свой номер, цена и ссылка на Маркет. Подарки коллегам, родителям, на Тайного Санту и уютные мелочи.", "/", [org]) + f"""
-<section class="hero"><div class="wrap hero-in"><div>
-<h1>Подборки вещей для дома и подарков</h1>
-<p class="lead">Красивые, полезные и иногда смешные вещи с номером, ценой и ссылкой. Собираем под ближайшие праздники и просто для уюта.</p>
-<div class="cta"><a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок за 30 секунд</a><a class="btn" href="#podborki">Смотреть подборки</a></div>
-<ul class="facts"><li><b>{len(COLS)}</b> подборок</li><li><b>{total}</b> товаров</li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul></div>
-{cover(COLS[0], "cov big")}</div></section>
-<section id="podborki"><div class="wrap"><h2>Свежие подборки</h2><div class="ccs">{"".join(col_card(c) for c in COLS)}</div></div></section>
-<section><div class="wrap"><h2>Кому, на какой праздник и за сколько</h2>{chips()}</div></section>
-<section><div class="wrap"><h2>Разделы</h2><div class="hubs">{"".join(f'<a class="hub" href="/{k}/"><h3>{esc(v[0])}</h3><p>{esc(v[1])}</p></a>' for k, v in HUBS.items())}</div></div></section>
-{tg_band()}""" + foot()
+    faq = [("Как подобрать подарок на сайте?", "Ответьте на пять вопросов: кому дарите, какой повод, сколько готовы потратить, что человеку нравится и что у него уже есть. Сайт покажет подходящие подарки с ценами и ссылками на Маркет."),
+           ("Сколько стоят подарки?", "Есть подарки до 500 рублей и большие подарки до 40 000 рублей. Цены указаны на дату проверки, точная цена видна на Маркете.")]
+    page = head("Что подарить: подбор подарка за 30 секунд | Дизайним", "Не знаете, что подарить? Ответьте на 5 вопросов: кому, повод, бюджет, интересы и что уже есть. Покажем подарки с ценами и ссылками на Маркет: маме, папе, подруге, коллегам.", "/", [org, faq_ld(faq)]) + f"""
+<section class="hero"><div class="wrap hero-c">
+<h1>Не знаете, что подарить?</h1>
+<p class="lead">Ответьте на пять вопросов, и мы подберём подарок под человека и ваш бюджет. Займёт полминуты.</p>
+{quiz_form()}</div></section>
+<section><div class="wrap"><h2>Быстрый выбор</h2>{chips()}</div></section>
+<section id="podborki"><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in COLS)}</div></div></section>
+<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
+{tg_band()}
+{QUIZ_JS}""" + foot()
     write("/", page)
 
 def build_static_pages():
@@ -328,7 +338,6 @@ def build_static_pages():
 <p>Дизайним собирает подборки вещей для дома и подарков. Мы выбираем товары с хорошим рейтингом и отзывами, проверяем, что их можно заказать, и раскладываем по поводам: подарки коллегам, родителям, на Тайного Санту, декор и всё для уборки.</p>
 <p>У каждого товара в подборке свой номер. Он совпадает с номером на картинке в нашем <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a> и во <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, поэтому понравившуюся вещь легко найти.</p>
 <h2>Откуда цены?</h2><p>Цены и рейтинги мы записываем в день проверки подборки, дата указана на каждой странице. Маркетплейс может менять цену в любой момент, поэтому точную цену и наличие показывает страница товара при переходе по ссылке.</p>
-<h2>Как мы зарабатываем?</h2><p>Часть ссылок на сайте партнёрские. Если вы купите товар по такой ссылке, маркетплейс может заплатить нам вознаграждение. Цена для вас от этого не меняется.</p>
 </div></section>""" + foot()
     write("/o-proekte/", about)
     conf = head("Конфиденциальность | Дизайним", "Какие данные собирает сайт Дизайним.", "/konfidencialnost/") + """
@@ -386,6 +395,7 @@ if __name__ == "__main__":
         build_hub(k)
     for sec in SECTIONS:
         build_section(sec)
+    write_gifts()
     build_quiz()
     build_index()
     build_static_pages()
