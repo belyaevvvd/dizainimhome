@@ -77,7 +77,7 @@ COLS = sorted((parse(p) for p in (ROOT / "content/podborki").glob("*.md")), key=
 
 SECTIONS = [parse_section(p) for p in sorted((ROOT / "content/razdely").glob("*.md"))]
 TYPES = {"komu": ("Кому", "/komu/"), "budzhet": ("Бюджет", "/budzhet/"), "povod": ("Повод", "/povod/")}
-ORDER = {"komu": ["mame", "pape", "muzhu", "podruge", "drugu", "kollegam", "rukovoditelyu"], "budzhet": ["do-500", "do-1000", "do-3000", "do-10000"], "povod": ["novyj-god", "23-fevralya"]}
+ORDER = {"komu": ["mame", "pape", "zhene", "muzhu", "devushke", "podruge", "drugu", "rebenku", "kollegam", "rukovoditelyu"], "budzhet": ["do-500", "do-1000", "do-3000", "do-10000"], "povod": ["novyj-god", "14-fevralya", "23-fevralya", "8-marta", "den-rozhdeniya", "den-uchitelya", "den-otca", "den-materi", "yubilej", "svadba", "godovshchina-svadby", "novoselye"]}
 SECTIONS.sort(key=lambda x: (list(TYPES).index(x["type"]), ORDER[x["type"]].index(x["key"]) if x["key"] in ORDER[x["type"]] else 99))
 DESC = {}
 for c in COLS:
@@ -97,7 +97,19 @@ def section_products(sec):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC]
     if sec["type"] == "komu":
         ps = [p for p in ps if sec["key"] in p.get("komu", [])]
-        return cap_kinds(sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"])), 2)
+        ps = sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"]))
+        out = cap_kinds(ps, 2)
+        return out if len(out) >= 8 else cap_kinds(ps, 8)
+    if sec["type"] == "povod":
+        # повод без своих подборок: товары по получателям (komu:) и интересам (interes:) из шапки раздела
+        komu, inter = sec.get("komu", "").split(), sec.get("interes", "").split()
+        if not komu and not inter:
+            return []
+        ps = [p for p in ps if (not komu or set(komu) & set(p.get("komu", []))) and (not inter or set(inter) & set(p.get("interes", [])))
+              and p.get("vid") not in ("igrushki", "himiya")]
+        ps = sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"]))
+        out = cap_kinds(ps, 2)
+        return out if len(out) >= 8 else cap_kinds(ps, 4)
     if sec["type"] == "budzhet":
         lo, hi = BUDGET_MIN[sec["key"]], int(sec["max"])
         ps = [p for p in ps if lo < p["price"] <= hi and p.get("komu") != ["sebe"]]
@@ -119,7 +131,8 @@ def faq_ld(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)}} for q, a in qa]}
 
-NAV = [("/komu/mame/", "Маме"), ("/komu/muzhu/", "Мужу"), ("/komu/drugu/", "Другу"), ("/povod/23-fevralya/", "23 февраля"), ("/budzhet/do-1000/", "До 1000 ₽"), ("/podarki/", "Подборки")]
+NAV = [("/komu/mame/", "Маме"), ("/komu/pape/", "Папе"), ("/komu/drugu/", "Другу"), ("/komu/devushke/", "Девушке"), ("/komu/zhene/", "Жене"),
+       ("/komu/muzhu/", "Мужу"), ("/komu/rebenku/", "Ребёнку")]
 
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
@@ -240,7 +253,7 @@ def chips():
 def build_section(sec):
     path = sec_path(sec)
     tname = TYPES[sec["type"]][0]
-    if sec["type"] == "povod":
+    if sec["type"] == "povod" and not section_products(sec):
         cols = [c for c in COLS if c.get("povod") == sec["key"]]
         grid = f'<div class="ccs">{"".join(col_card(c) for c in cols)}</div>'
         cnt = f"{len(cols)} подборок"
@@ -251,10 +264,11 @@ def build_section(sec):
         cnt = f"{len(ps)} товаров"
         item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(ps),
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["link"]} for i, p in enumerate(ps)]}
-        cols = [c for c in COLS if sec["key"] in c.get("komu", "").split()] if sec["type"] == "komu" else []
+        cols = ([c for c in COLS if sec["key"] in c.get("komu", "").split()] if sec["type"] == "komu" else
+                [c for c in COLS if c.get("povod") == sec["key"]] if sec["type"] == "povod" else [])
     lds = [crumbs_ld([("Главная", "/"), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
     faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in sec["faq"])
-    related = cols if sec["type"] != "povod" else []
+    related = cols if (sec["type"] != "povod" or item_ld) else []
     page = head(sec["seo_title"], sec["description"], path, lds) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(tname)}: {esc(sec["name"])}</p></div>
 <section class="pt"><div class="wrap"><h1>{esc(sec["h1"])}</h1><p class="lead">{esc(sec["lead"])}</p>
@@ -269,17 +283,17 @@ def build_section(sec):
     write(path, page)
 
 QUIZ_STEPS = [
-    ("komu", "Кому дарим?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("muzhu", "Мужу"), ("podruge", "Подруге"), ("drugu", "Другу"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе домой")]),
+    ("komu", "Кому дарим?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("zhene", "Жене"), ("muzhu", "Мужу"), ("devushke", "Девушке"), ("podruge", "Подруге"), ("drugu", "Другу"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе домой")]),
     ("vozrast", "Сколько ему лет?", "radio", [("k0", "До 3 лет"), ("k3", "3–7 лет"), ("k7", "7–12 лет"), ("k12", "12–17 лет"),
                                               ("do18", "До 18"), ("18", "18–25"), ("25", "25–40"), ("40", "40–60"), ("60", "Больше 60")]),
-    ("povod", "Какой повод?", "radio", [("ng", "Новый год"), ("dr", "День рождения"), ("23", "23 февраля"), ("8", "8 марта"), ("prosto", "Просто так")]),
+    ("povod", "Какой повод?", "radio", [("ng", "Новый год"), ("dr", "День рождения"), ("14", "14 февраля"), ("23", "23 февраля"), ("8", "8 марта"), ("uchitel", "День учителя"), ("svadba", "Свадьба или годовщина"), ("novoselye", "Новоселье"), ("yubilej", "Юбилей"), ("prosto", "Просто так")]),
     ("budget", "Сколько готовы потратить?", "radio", [("500", "до 500 ₽"), ("1000", "до 1000 ₽"), ("3000", "до 3000 ₽"), ("10000", "до 10 000 ₽"), ("0", "Не важно")]),
     ("interes", "Что человеку нравится?", "checkbox", [("rybalka", "Рыбалка"), ("turizm", "Походы и природа"), ("dacha", "Дача и сад"), ("tekhnika", "Гаджеты"), ("kukhnya", "Готовить"), ("uyut", "Уют и тепло"), ("otdyh", "Отдых и массаж"), ("rabota", "Работа и учёба"), ("dekor", "Красивый декор"), ("uborka", "Чистота")]),
     ("est", "Что у него уже есть?", "checkbox", [("spinning", "Спиннинг"), ("palatka", "Палатка"), ("mangal", "Мангал"), ("gazonokosilka", "Газонокосилка"), ("kolonka", "Умная колонка"), ("kofe", "Кофемашина"), ("massazher", "Массажёр"), ("aerogril", "Аэрогриль"), ("multivarka", "Мультиварка"), ("uvlazhnitel", "Увлажнитель"), ("pylesos", "Робот-пылесос"), ("zaryadka", "Беспроводная зарядка")]),
 ]
 
-ADULT = "muzhu drugu podruge kollegam rukovoditelyu sebe"
-AGE_FOR = {"k0": "rebenku", "k3": "rebenku", "k7": "rebenku", "k12": "rebenku", "do18": "drugu podruge",
+ADULT = "muzhu zhene devushke drugu podruge kollegam rukovoditelyu sebe"
+AGE_FOR = {"k0": "rebenku", "k3": "rebenku", "k7": "rebenku", "k12": "rebenku", "do18": "drugu podruge devushke",
            "18": ADULT, "25": ADULT + " mame pape", "40": ADULT + " mame pape", "60": ADULT + " mame pape"}
 
 def quiz_form():
@@ -305,7 +319,7 @@ def write_gifts():
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
-QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=4" defer></script>'
+QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=5" defer></script>'
 
 def build_quiz():
     path = "/chto-podarit/"

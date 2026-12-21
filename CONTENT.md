@@ -18,7 +18,7 @@
 
 ## Разделы и опросник
 
-- Каждый товар в `data/products.json` размечен: `komu` (mame, pape, muzhu, podruge, drugu, kollegam, rukovoditelyu, rebenku, sebe), `interes` (rabota, kukhnya, uyut, tekhnika, otdyh, dekor, uborka, rybalka, turizm, dacha) и `vid` (тип вещи для вопроса «что уже есть»: kolonka, aerogril, multivarka, kofe, massazher, uvlazhnitel, pylesos, zaryadka, lampa, organaizer, igrushki, stolik, himiya и т. д.). Новый товар без разметки не попадёт в разделы и опросник.
+- Каждый товар в `data/products.json` размечен: `komu` (mame, pape, zhene, muzhu, devushke, podruge, drugu, kollegam, rukovoditelyu, rebenku, sebe; вещь для подруги обычно подходит и девушке, вещь для мамы или подруги, кроме ёлочных игрушек, и жене), `interes` (rabota, kukhnya, uyut, tekhnika, otdyh, dekor, uborka, rybalka, turizm, dacha) и `vid` (тип вещи для вопроса «что уже есть»: kolonka, aerogril, multivarka, kofe, massazher, uvlazhnitel, pylesos, zaryadka, lampa, organaizer, igrushki, stolik, himiya и т. д.). Новый товар без разметки не попадёт в разделы и опросник.
 - Ключ товара: уникальный артикул YM. Если артикула нет, ключ `MK` + код короткой ссылки, артикул на сайте не показывается.
 - У подборки в шапке `povod:` (novyj-god, 14-fevralya, 23-fevralya, 8-marta, den-rozhdeniya…) и `komu:` через пробел.
 - Разделы лежат в `content/razdely/<тип>-<ключ>.md` (komu, budzhet, povod). Новый раздел заводить, когда под него есть минимум 6 товаров, иначе страница будет пустой.
@@ -40,3 +40,7 @@
 3. Ссылка и артикул: открыть `https://market.yandex.ru/card/-/<id>` (обычной навигацией вкладки, в iframe не работает), подменить `window.fetch` так, чтобы из ответов ловилось `copyPayload` (это ответ `api/web/market.front.referral.Referral/resolveShortLink`), затем скриптом кликнуть элемент с текстом «Поделиться», кнопку «Копировать ссылку», снова «Поделиться» и «Копировать артикул». В `copyPayload` придут `https://market.yandex.ru/cc/<код>` и `YM<цифры>`. Каждый клик создаёт новый артикул, это нормально.
 4. Название, цену, рейтинг, число оценок и фото взять из JSON-LD страницы (`@type: Product`: name, offers.price, aggregateRating.ratingValue и ratingCount, image вида `…/get-mpic/<код>/orig`, в products.json пишется `<код>` без `/orig`).
 5. В окне «Поделиться» стоит переключатель «Скидка на товар по вашей ссылке», он уменьшает вознаграждение на сумму скидки покупателю. Его не трогаем, пока владелец не решит иначе.
+
+## Приоритет пополнения (с 21.12.2026)
+
+В меню сайта разделы Маме, Папе, Другу, Девушке, Жене, Мужу, Ребёнку. Меньше всего товаров у разделов «Ребёнку» (только пледы и столики с персонажами), «Девушке» и «Жене». Свои находки с Маркета в ближайших запусках в первую очередь добавляй туда: для ребёнка разные возрасты (до 3, 3–7, 7–12, 12–17 лет: конструкторы, настольные игры, творчество, спорт), для девушки и жены украшения для дома, уход, аксессуары, техника для красоты.

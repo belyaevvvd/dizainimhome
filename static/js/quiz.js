@@ -19,8 +19,8 @@
   }
 
   // Возраст: варианты и формулировка зависят от того, кому дарим
-  var Q_AGE = { mame: "Сколько ей лет?", podruge: "Сколько ей лет?", rebenku: "Сколько лет ребёнку?", sebe: "Сколько вам лет?" };
-  var Q_HAS = { mame: "Что у неё уже есть?", podruge: "Что у неё уже есть?", rebenku: "Что у ребёнка уже есть?", sebe: "Что у вас уже есть?" };
+  var Q_AGE = { mame: "Сколько ей лет?", podruge: "Сколько ей лет?", zhene: "Сколько ей лет?", devushke: "Сколько ей лет?", rebenku: "Сколько лет ребёнку?", sebe: "Сколько вам лет?" };
+  var Q_HAS = { mame: "Что у неё уже есть?", podruge: "Что у неё уже есть?", zhene: "Что у неё уже есть?", devushke: "Что у неё уже есть?", rebenku: "Что у ребёнка уже есть?", sebe: "Что у вас уже есть?" };
   function fitAge() {
     var komu = (form.querySelector('input[name="komu"]:checked') || {}).value || "";
     var ageStep = form.querySelector('input[name="vozrast"]');
@@ -73,6 +73,8 @@
       g.s = likes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 10
         + ageLikes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 2
         + ((povod === "23" && ["rybalka", "turizm", "dacha"].some(function (x) { return g.n.indexOf(x) >= 0; })) ? 3 : 0)
+        + ((povod === "novoselye" || povod === "svadba") && ["kukhnya", "uborka", "uyut", "tekhnika"].some(function (x) { return g.n.indexOf(x) >= 0; }) ? 3 : 0)
+        + (povod === "uchitel" && ["rabota", "uyut"].some(function (x) { return g.n.indexOf(x) >= 0; }) ? 3 : 0)
         + (g.r || 4);
     });
     list.sort(function (a, b) { return b.s - a.s || b.p - a.p; });
