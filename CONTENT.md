@@ -18,7 +18,7 @@
 
 ## Разделы и опросник
 
-- Каждый товар в `data/products.json` размечен: `komu` (mame, pape, podruge, kollegam, rukovoditelyu, rebenku, sebe), `interes` (rabota, kukhnya, uyut, tekhnika, otdyh, dekor, uborka) и `vid` (тип вещи для вопроса «что уже есть»: kolonka, aerogril, multivarka, kofe, massazher, uvlazhnitel, pylesos, zaryadka, lampa, organaizer, igrushki, stolik, himiya и т. д.). Новый товар без разметки не попадёт в разделы и опросник.
+- Каждый товар в `data/products.json` размечен: `komu` (mame, pape, muzhu, podruge, drugu, kollegam, rukovoditelyu, rebenku, sebe), `interes` (rabota, kukhnya, uyut, tekhnika, otdyh, dekor, uborka, rybalka, turizm, dacha) и `vid` (тип вещи для вопроса «что уже есть»: kolonka, aerogril, multivarka, kofe, massazher, uvlazhnitel, pylesos, zaryadka, lampa, organaizer, igrushki, stolik, himiya и т. д.). Новый товар без разметки не попадёт в разделы и опросник.
 - Ключ товара: уникальный артикул YM. Если артикула нет, ключ `MK` + код короткой ссылки, артикул на сайте не показывается.
 - У подборки в шапке `povod:` (novyj-god, 14-fevralya, 23-fevralya, 8-marta, den-rozhdeniya…) и `komu:` через пробел.
 - Разделы лежат в `content/razdely/<тип>-<ключ>.md` (komu, budzhet, povod). Новый раздел заводить, когда под него есть минимум 6 товаров, иначе страница будет пустой.

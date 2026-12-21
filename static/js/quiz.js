@@ -44,14 +44,22 @@
       if (komu !== "sebe" && g.v === "himiya") return false;
       return true;
     });
-    list.forEach(function (g) { g.s = likes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 10 + (g.r || 4); });
+    var age = val("vozrast");
+    var AGE = { do18: ["tekhnika", "dekor", "uyut"], "18": ["tekhnika", "turizm", "uyut"], "25": ["tekhnika", "turizm", "rybalka", "kukhnya"], "40": ["rybalka", "dacha", "otdyh", "kukhnya"], "60": ["otdyh", "dacha", "uyut", "kukhnya"] };
+    var ageLikes = AGE[age] || [];
+    list.forEach(function (g) {
+      g.s = likes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 10
+        + ageLikes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 2
+        + ((povod === "23" && ["rybalka", "turizm", "dacha"].some(function (x) { return g.n.indexOf(x) >= 0; })) ? 3 : 0)
+        + (g.r || 4);
+    });
     list.sort(function (a, b) { return b.s - a.s || b.p - a.p; });
     var seen = {}, res = [];
     list.forEach(function (g) { seen[g.v] = (seen[g.v] || 0) + 1; if (seen[g.v] <= 2 && res.length < 6) res.push(g); });
     return res;
   }
 
-  var WHO = { mame: "маме", pape: "папе", podruge: "подруге", kollegam: "коллеге", rukovoditelyu: "руководителю", rebenku: "ребёнку", sebe: "для дома" };
+  var WHO = { mame: "маме", pape: "папе", muzhu: "мужу", drugu: "другу", podruge: "подруге", kollegam: "коллеге", rukovoditelyu: "руководителю", rebenku: "ребёнку", sebe: "для дома" };
 
   function render(res) {
     out.textContent = "";

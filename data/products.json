@@ -41,7 +41,9 @@
    "title": "Подставка для телефона на стол с телескопической ножкой, держатель настольный для планшета, металлический, 360",
    "komu": [
     "kollegam",
-    "pape"
+    "pape",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "rabota",
@@ -74,7 +76,8 @@
    "img": "20266071/2a0000019ef99bef03be2729019a9973c685",
    "title": "Светильник настольный на прищепке RISALUX \"Офисный черный\" 24LED USB, размер 11×7.5×60.5 см",
    "komu": [
-    "kollegam"
+    "kollegam",
+    "drugu"
    ],
    "interes": [
     "rabota"
@@ -91,7 +94,9 @@
    "komu": [
     "kollegam",
     "pape",
-    "podruge"
+    "podruge",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "rabota"
@@ -124,7 +129,9 @@
    "title": "Настольная светодиодная лампа 2 панели, 7 Вт 40 LED аккумуляторная с часами календарем термометром",
    "komu": [
     "kollegam",
-    "pape"
+    "pape",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "rabota",
@@ -159,7 +166,9 @@
    "title": "Подставка для ноутбука складная с охлаждением и подсветкой, с регулировкой по высоте и поворотом на 360",
    "komu": [
     "kollegam",
-    "pape"
+    "pape",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "rabota",
@@ -177,7 +186,9 @@
    "komu": [
     "pape",
     "podruge",
-    "rukovoditelyu"
+    "rukovoditelyu",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "tekhnika"
@@ -194,7 +205,8 @@
    "komu": [
     "mame",
     "pape",
-    "rukovoditelyu"
+    "rukovoditelyu",
+    "muzhu"
    ],
    "interes": [
     "otdyh"
@@ -211,7 +223,8 @@
    "komu": [
     "rukovoditelyu",
     "pape",
-    "mame"
+    "mame",
+    "muzhu"
    ],
    "interes": [
     "otdyh"
@@ -260,7 +273,9 @@
    "title": "Беспроводная зарядка Nillkin Magic Disk 3, черный",
    "komu": [
     "kollegam",
-    "pape"
+    "pape",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "tekhnika"
@@ -492,7 +507,9 @@
    "title": "Умная колонка Яндекс Станция Миди с Алисой, с Zigbee, 24 Вт, серый",
    "komu": [
     "pape",
-    "mame"
+    "mame",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "tekhnika"
@@ -509,7 +526,9 @@
    "komu": [
     "pape",
     "mame",
-    "podruge"
+    "podruge",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "tekhnika"
@@ -573,7 +592,8 @@
    "komu": [
     "pape",
     "mame",
-    "rukovoditelyu"
+    "rukovoditelyu",
+    "muzhu"
    ],
    "interes": [
     "kukhnya"
@@ -590,7 +610,8 @@
    "komu": [
     "pape",
     "mame",
-    "rukovoditelyu"
+    "rukovoditelyu",
+    "muzhu"
    ],
    "interes": [
     "kukhnya",
@@ -607,7 +628,8 @@
    "title": "Массажер для ног Kitfort КТ-5902, 6 программ, 3 уровня нагрева",
    "komu": [
     "mame",
-    "pape"
+    "pape",
+    "muzhu"
    ],
    "interes": [
     "otdyh"
@@ -759,7 +781,9 @@
    "komu": [
     "pape",
     "mame",
-    "podruge"
+    "podruge",
+    "muzhu",
+    "drugu"
    ],
    "interes": [
     "tekhnika"
@@ -888,6 +912,467 @@
     "uborka"
    ],
    "vid": "otparivatel"
+  },
+  "YM13229057": {
+   "ym": "YM13229057",
+   "link": "https://market.yandex.ru/cc/BtD6dF",
+   "price": 2960,
+   "rating": 4.8,
+   "img": "20237254/2a0000019e4d35d40d1bf4ef7325f9369024",
+   "title": "Спиннинг Maximus RESIDENT JIG 244M, 2,44 м, тест 7–28 г, штекерный",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "otdyh"
+   ],
+   "vid": "spinning",
+   "reviews": 176
+  },
+  "YM13229064": {
+   "ym": "YM13229064",
+   "link": "https://market.yandex.ru/cc/BtD8Lt",
+   "price": 4573,
+   "rating": 4.9,
+   "img": "16136863/2a0000019960e1485296a0b84bc41d2a198a",
+   "title": "Катушка безынерционная Maximus Bankai 3000, 8+1 подшипник",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "otdyh"
+   ],
+   "vid": "katushka",
+   "reviews": 19
+  },
+  "YM13229073": {
+   "ym": "YM13229073",
+   "link": "https://market.yandex.ru/cc/BtDAdx",
+   "price": 1095,
+   "rating": 4.9,
+   "img": "5251502/2a00000196011eb337ca97f5c6b73188578c",
+   "title": "Катушка безынерционная Kaida SUMMER SUM1-20 с передним фрикционом",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "otdyh"
+   ],
+   "vid": "katushka",
+   "reviews": 70
+  },
+  "YM13229068": {
+   "ym": "YM13229068",
+   "link": "https://market.yandex.ru/cc/BtD9uh",
+   "price": 2044,
+   "rating": 4.7,
+   "img": "15138154/2a0000019ef5281b49eed9f77a19fa436a67",
+   "title": "Ящик рыболовный зимний Helios, односекционный, 19 литров",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "otdyh"
+   ],
+   "vid": "yashchik",
+   "reviews": 22
+  },
+  "YM13229071": {
+   "ym": "YM13229071",
+   "link": "https://market.yandex.ru/cc/BtDAG6",
+   "price": 1431,
+   "rating": 4.9,
+   "img": "1865543/pic112a46a83a8552e1fb780d8bdbd702a4",
+   "title": "Ящик рыболовный ударопрочный «Трофей» для снастей, три полки",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "otdyh"
+   ],
+   "vid": "yashchik",
+   "reviews": 503
+  },
+  "YM13229075": {
+   "ym": "YM13229075",
+   "link": "https://market.yandex.ru/cc/BtDB46",
+   "price": 17906,
+   "rating": 4.8,
+   "img": "22106218/pic855b00815c0951d69211695d479dc616",
+   "title": "Палатка на надувном каркасе, 5 мест, двухслойная",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "palatka",
+   "reviews": 169
+  },
+  "YM13229080": {
+   "ym": "YM13229080",
+   "link": "https://market.yandex.ru/cc/BtDC9e",
+   "price": 2246,
+   "rating": 4.8,
+   "img": "20490107/2a000001a014c1214825b50e282c44a37f40",
+   "title": "Палатка туристическая 2-местная maclay FISHT 2, 205×150×105 см",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "palatka",
+   "reviews": 138
+  },
+  "YM13229081": {
+   "ym": "YM13229081",
+   "link": "https://market.yandex.ru/cc/BtDCSd",
+   "price": 1569,
+   "rating": 4.7,
+   "img": "20414220/2a0000019ff03be55d5dca5153ed9638cb52",
+   "title": "Палатка туристическая 2-местная автоматическая, 205×150×105 см",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "palatka",
+   "reviews": 29
+  },
+  "YM13229082": {
+   "ym": "YM13229082",
+   "link": "https://market.yandex.ru/cc/BtDCof",
+   "price": 3047,
+   "rating": 4.8,
+   "img": "19760013/pic380d1cf6e809fff5c3988622724ba79e",
+   "title": "Утеплённый зимний спальный мешок, комфорт до −20 °C по описанию продавца",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "spalnik",
+   "reviews": 82
+  },
+  "YM13229083": {
+   "ym": "YM13229083",
+   "link": "https://market.yandex.ru/cc/BtDD9M",
+   "price": 5307,
+   "rating": 4.9,
+   "img": "20779238/pic138b1d75d1f0894c0f7b1ffabbebd65c",
+   "title": "Спальный мешок Naturehike U350S до −17 °C, 1,7 кг, собирается в двухместный",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "spalnik",
+   "reviews": 132
+  },
+  "YM13229086": {
+   "ym": "YM13229086",
+   "link": "https://market.yandex.ru/cc/BtDEJW",
+   "price": 2145,
+   "rating": 4.7,
+   "img": "12552638/2a00000196624cd847bd7aee3d20d5806590",
+   "title": "Газовая походная плита с переходником, 2800 Вт",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "gorelka",
+   "reviews": 396
+  },
+  "YM13229087": {
+   "ym": "YM13229087",
+   "link": "https://market.yandex.ru/cc/BtDEdA",
+   "price": 1130,
+   "rating": 4.9,
+   "img": "11354694/2a00000192a07ab70f899f9f0aa65015e9de",
+   "title": "Газовая горелка туристическая с пьезоподжигом и регулятором пламени",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "gorelka",
+   "reviews": 27
+  },
+  "YM13229088": {
+   "ym": "YM13229088",
+   "link": "https://market.yandex.ru/cc/BtDEzP",
+   "price": 904,
+   "rating": 5.0,
+   "img": "5391389/img_id5064798514869396851.jpeg",
+   "title": "Титановая горелка BRS-3000T, складная, вес 25 г",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "turizm"
+   ],
+   "vid": "gorelka",
+   "reviews": 130
+  },
+  "YM13229090": {
+   "ym": "YM13229090",
+   "link": "https://market.yandex.ru/cc/BtDFLB",
+   "price": 8776,
+   "rating": 5.0,
+   "img": "17665904/2a0000019bbc184f928fe7231ad0044c3480",
+   "title": "Газонокосилка электрическая Huter ELM-3200/380T, 1400 Вт, травосборник 35 л",
+   "komu": [
+    "pape",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha"
+   ],
+   "vid": "gazonokosilka",
+   "reviews": 18
+  },
+  "YM13229093": {
+   "ym": "YM13229093",
+   "link": "https://market.yandex.ru/cc/BtDGYW",
+   "price": 7575,
+   "rating": 4.6,
+   "img": "17754668/picd706c8db448664fbcbdda28f26ce55d8",
+   "title": "Газонокосилка электрическая «Полесад» ГК-1800Э, 1800 Вт, ширина скашивания 32 см",
+   "komu": [
+    "pape",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha"
+   ],
+   "vid": "gazonokosilka",
+   "reviews": 219
+  },
+  "YM13229094": {
+   "ym": "YM13229094",
+   "link": "https://market.yandex.ru/cc/BtDGqz",
+   "price": 5326,
+   "rating": 4.7,
+   "img": "16330102/2a0000019bbc310ba3ecad9ca3f031ab34db",
+   "title": "Газонокосилка электрическая Huter ELM-3100/320P, 1100 Вт, травосборник 35 л",
+   "komu": [
+    "pape",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha"
+   ],
+   "vid": "gazonokosilka",
+   "reviews": 21
+  },
+  "YM13229097": {
+   "ym": "YM13229097",
+   "link": "https://market.yandex.ru/cc/BtDHFb",
+   "price": 10000,
+   "rating": 4.6,
+   "img": "21623890/2a000001a02065df67ff9e418de65db540e1",
+   "title": "Триммер бензиновый PATRIOT PT 542, 3 л. с., ширина скашивания 44 см",
+   "komu": [
+    "pape",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha"
+   ],
+   "vid": "trimmer",
+   "reviews": 447
+  },
+  "YM13229098": {
+   "ym": "YM13229098",
+   "link": "https://market.yandex.ru/cc/BtDHbR",
+   "price": 1051,
+   "rating": 4.6,
+   "img": "17680463/2a0000019e2031c2b3737e274046ac02dbf1",
+   "title": "Триммер электрический Hyundai GC 600, 350 Вт",
+   "komu": [
+    "pape",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha"
+   ],
+   "vid": "trimmer",
+   "reviews": 155
+  },
+  "YM13229099": {
+   "ym": "YM13229099",
+   "link": "https://market.yandex.ru/cc/BtDJZn",
+   "price": 7207,
+   "rating": 4.7,
+   "img": "22316614/pic08f9f381e407d0e3c0f3bc4e7e27265c",
+   "title": "Мангал Dukke переносной разборный с крышкой, сталь 4 мм",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha",
+    "turizm"
+   ],
+   "vid": "mangal",
+   "reviews": 102
+  },
+  "YM13229100": {
+   "ym": "YM13229100",
+   "link": "https://market.yandex.ru/cc/BtDJyQ",
+   "price": 5116,
+   "rating": 4.9,
+   "img": "11312687/2a000001951f34910a75d987cb55ae668b6c",
+   "title": "Мангал складной многоразовый, гриль и барбекю, сталь 2 мм",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha",
+    "turizm"
+   ],
+   "vid": "mangal",
+   "reviews": 300
+  },
+  "YM13229101": {
+   "ym": "YM13229101",
+   "link": "https://market.yandex.ru/cc/BtDKPi",
+   "price": 1426,
+   "rating": 4.9,
+   "img": "19302002/2a0000019ff57198b4c7af9796e14614da8a",
+   "title": "Мангал «Сибирский пикник» разборный, 53×24×16,5 см",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "dacha",
+    "turizm"
+   ],
+   "vid": "mangal",
+   "reviews": 372
+  },
+  "YM13229109": {
+   "ym": "YM13229109",
+   "link": "https://market.yandex.ru/cc/BtDMug",
+   "price": 6630,
+   "rating": 4.9,
+   "img": "17990065/2a0000019b5db23f24418ca62e17ef6e9403",
+   "title": "Кресло карповое CARP PRO Torus с подлокотниками",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "turizm",
+    "otdyh"
+   ],
+   "vid": "kreslo",
+   "reviews": 61
+  },
+  "YM13229112": {
+   "ym": "YM13229112",
+   "link": "https://market.yandex.ru/cc/BtDNKR",
+   "price": 2592,
+   "rating": 4.9,
+   "img": "20807752/picb7e21292abc3e1a3a9b60262a3f1af29",
+   "title": "Стул складной туристический",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "turizm",
+    "otdyh"
+   ],
+   "vid": "kreslo",
+   "reviews": 234
+  },
+  "YM13229114": {
+   "ym": "YM13229114",
+   "link": "https://market.yandex.ru/cc/BtDNgz",
+   "price": 1333,
+   "rating": 4.8,
+   "img": "5234026/pic88b562aaec683bb88c79a3413f139717",
+   "title": "Фонарь налобный аккумуляторный GOOD2GO с магнитом и индикатором заряда",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "turizm",
+    "otdyh"
+   ],
+   "vid": "fonar",
+   "reviews": 793
+  },
+  "YM13229117": {
+   "ym": "YM13229117",
+   "link": "https://market.yandex.ru/cc/BtDP3Y",
+   "price": 1086,
+   "rating": 4.8,
+   "img": "20477850/pic9ea521ce4da63865be66844265622c09",
+   "title": "Термос с кружкой MIKU 510 мл, вакуумный, нержавеющая сталь",
+   "komu": [
+    "pape",
+    "drugu",
+    "muzhu"
+   ],
+   "interes": [
+    "rybalka",
+    "turizm",
+    "otdyh"
+   ],
+   "vid": "termos",
+   "reviews": 281
   }
  }
 }
