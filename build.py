@@ -64,7 +64,48 @@ def parse(path):
             sys.exit(f"{path.name}: товара {ym} нет в data/products.json")
     return meta
 
+def parse_section(path):
+    raw = path.read_text(encoding="utf-8")
+    head_, body = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S).groups()
+    meta = dict((k.strip(), v.strip()) for k, _, v in (l.partition(":") for l in head_.split("\n")) if k.strip())
+    body, _, faq_raw = body.partition("<!--FAQ-->")
+    faq = re.findall(r"### (.+?)\n(.+?)(?=\n### |\Z)", faq_raw.strip(), re.S)
+    meta.update(body=body.strip(), faq=[(q.strip(), a.strip()) for q, a in faq])
+    return meta
+
 COLS = sorted((parse(p) for p in (ROOT / "content/podborki").glob("*.md")), key=lambda c: (c.get("date", ""), c["slug"]), reverse=True)
+
+SECTIONS = [parse_section(p) for p in sorted((ROOT / "content/razdely").glob("*.md"))]
+TYPES = {"komu": ("Кому", "/komu/"), "budzhet": ("Бюджет", "/budzhet/"), "povod": ("Повод", "/povod/")}
+ORDER = {"komu": ["mame", "pape", "podruge", "kollegam", "rukovoditelyu"], "budzhet": ["do-500", "do-1000", "do-3000", "do-10000"], "povod": ["novyj-god"]}
+SECTIONS.sort(key=lambda x: (list(TYPES).index(x["type"]), ORDER[x["type"]].index(x["key"]) if x["key"] in ORDER[x["type"]] else 99))
+DESC = {}
+for c in COLS:
+    for ym, t in c["items"]:
+        DESC.setdefault(ym, t)
+BUDGET_MIN = {"do-500": 0, "do-1000": 0, "do-3000": 1000, "do-10000": 3000}
+
+def cap_kinds(ps, n):
+    seen, out = {}, []
+    for p in ps:
+        seen[p.get("vid")] = seen.get(p.get("vid"), 0) + 1
+        if seen[p.get("vid")] <= n:
+            out.append(p)
+    return out
+
+def section_products(sec):
+    ps = [p for p in PRODUCTS.values() if p["ym"] in DESC]
+    if sec["type"] == "komu":
+        ps = [p for p in ps if sec["key"] in p.get("komu", [])]
+        return cap_kinds(sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"])), 2)
+    if sec["type"] == "budzhet":
+        lo, hi = BUDGET_MIN[sec["key"]], int(sec["max"])
+        ps = [p for p in ps if lo < p["price"] <= hi and p.get("komu") != ["sebe"]]
+        return cap_kinds(sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"])), 3)
+    return []
+
+def sec_path(sec):
+    return TYPES[sec["type"]][1] + sec["key"] + "/"
 
 # ---------- общие куски
 def jsonld(o):
@@ -78,7 +119,7 @@ def faq_ld(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)}} for q, a in qa]}
 
-NAV = [("/podarki/", "Подарки"), ("/dom/", "Для дома"), ("/o-proekte/", "О проекте")]
+NAV = [("/chto-podarit/", "Что подарить"), ("/podarki/", "Подарки"), ("/dom/", "Для дома"), ("/o-proekte/", "О проекте")]
 
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
@@ -94,7 +135,7 @@ def head(title, desc, path, lds=(), og_img=""):
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:site_name" content="Дизайним">{og}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=2">{ver}{metrika}
+<link rel="stylesheet" href="/css/style.css?v=3">{ver}{metrika}
 {"".join(jsonld(x) for x in lds)}
 </head><body>
 <header class="hdr"><div class="wrap hdr-in">
@@ -112,7 +153,7 @@ def foot():
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. У каждого товара свой номер и ссылка.</p>
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a> · <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Сайт</b><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a>
+<div><b>Сайт</b><a href="/chto-podarit/">Что подарить</a><a href="/komu/mame/">Подарки маме</a><a href="/budzhet/do-1000/">Подарки до 1000 ₽</a><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a>
 <p class="small">Часть ссылок партнёрские: если вы купите товар, мы можем получить вознаграждение от маркетплейса. Цена для вас от этого не меняется.</p></div>
 </div></footer>
 </body></html>"""
@@ -122,8 +163,8 @@ def card(n, ym, text):
     rating = f'<span class="rt">★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
     return f"""<li class="pc" id="n{n}">
 <a class="pc-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><span class="num">{n}</span><img src="{img(p["img"])}" alt="{esc(p["title"])}" width="600" height="600" loading="{"eager" if n <= 3 else "lazy"}"></a>
-<div class="pc-tx"><h3>{esc(p["title"])}</h3><p>{esc(text)}</p>
-<div class="pc-meta"><b>{rub(p["price"])}</b>{rating}<span class="ym">Артикул {p["ym"]}</span></div>
+<div class="pc-tx"><h3>{esc(p["title"])}</h3>{f"<p>{esc(text)}</p>" if text else ""}
+<div class="pc-meta"><b>{rub(p["price"])}</b>{rating}{f'<span class="ym">Артикул {p["ym"]}</span>' if p["ym"].startswith("YM") else ""}</div>
 <a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">Смотреть на Маркете</a></div></li>"""
 
 def cover(c, cls="cov"):
@@ -176,7 +217,8 @@ def build_collection(c):
 <section class="txt"><div class="wrap prose">{md(c["body"])}</div></section>
 {f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
 {tg_band()}
-<section><div class="wrap"><h2>Ещё подборки</h2><div class="ccs">{"".join(col_card(o) for o in others[:3])}</div></div></section>""" + foot()
+<section><div class="wrap"><h2>Ещё подборки</h2><div class="ccs">{"".join(col_card(o) for o in others[:3])}</div></div></section>
+<section><div class="wrap"><h2>Подарки по разделам</h2>{chips()}</div></section>""" + foot()
     write(path, page, c.get("date"))
 
 def build_hub(key):
@@ -189,6 +231,80 @@ def build_hub(key):
 {tg_band()}""" + foot()
     write(path, page)
 
+def chips():
+    out = []
+    for t, (name, base) in TYPES.items():
+        links = "".join(f'<a href="{sec_path(x)}">{esc(x["name"])}</a>' for x in SECTIONS if x["type"] == t)
+        out.append(f'<div class="chip-row"><b>{name}</b>{links}</div>')
+    return '<div class="chips">' + "".join(out) + '<div class="chip-row"><b>Не знаете?</b><a class="hot" href="/chto-podarit/">Подобрать подарок</a></div></div>'
+
+def build_section(sec):
+    path = sec_path(sec)
+    tname = TYPES[sec["type"]][0]
+    if sec["type"] == "povod":
+        cols = [c for c in COLS if c.get("povod") == sec["key"]]
+        grid = f'<div class="ccs">{"".join(col_card(c) for c in cols)}</div>'
+        cnt = f"{len(cols)} подборок"
+        item_ld = None
+    else:
+        ps = section_products(sec)
+        grid = '<ol class="pcs">' + "".join(card(i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps)) + "</ol>"
+        cnt = f"{len(ps)} товаров"
+        item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(ps),
+                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["link"]} for i, p in enumerate(ps)]}
+        cols = [c for c in COLS if sec["key"] in c.get("komu", "").split()] if sec["type"] == "komu" else []
+    lds = [crumbs_ld([("Главная", "/"), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
+    faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in sec["faq"])
+    related = cols if sec["type"] != "povod" else []
+    page = head(sec["seo_title"], sec["description"], path, lds) + f"""
+<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(tname)}: {esc(sec["name"])}</p></div>
+<section class="pt"><div class="wrap"><h1>{esc(sec["h1"])}</h1><p class="lead">{esc(sec["lead"])}</p>
+<ul class="facts"><li><b>{cnt}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
+<div class="cta"><a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок по интересам</a></div></div></section>
+<section><div class="wrap">{grid}</div></section>
+{f'<section><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in related)}</div></div></section>' if related else ""}
+<section class="txt"><div class="wrap prose">{md(sec["body"])}</div></section>
+{f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
+<section><div class="wrap"><h2>Другие разделы</h2>{chips()}</div></section>
+{tg_band()}""" + foot()
+    write(path, page)
+
+QUIZ = [
+    ("komu", "Кому подарок?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("podruge", "Подруге"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе или для дома")]),
+    ("povod", "Какой повод?", "radio", [("ng", "Новый год"), ("dr", "День рождения"), ("prazdnik", "8 марта или 23 февраля"), ("prosto", "Просто так")]),
+    ("budget", "Какой бюджет?", "radio", [("500", "До 500 ₽"), ("1000", "До 1000 ₽"), ("3000", "До 3000 ₽"), ("10000", "До 10 000 ₽"), ("0", "Не важно")]),
+    ("interes", "Что человеку нравится?", "checkbox", [("rabota", "Работа и учёба"), ("kukhnya", "Готовить"), ("uyut", "Уют и тепло"), ("tekhnika", "Техника и гаджеты"), ("otdyh", "Отдых и массаж"), ("dekor", "Красивый декор"), ("uborka", "Чистота в доме")]),
+    ("est", "Что у него уже есть?", "checkbox", [("kolonka", "Умная колонка"), ("aerogril", "Аэрогриль"), ("multivarka", "Мультиварка"), ("kofe", "Кофемашина"), ("massazher", "Массажёр"), ("uvlazhnitel", "Увлажнитель"), ("pylesos", "Робот-пылесос"), ("zaryadka", "Беспроводная зарядка")]),
+]
+
+def build_quiz():
+    path = "/chto-podarit/"
+    blocks = []
+    for key, q, kind, opts in QUIZ:
+        o = "".join(f'<label class="opt"><input type="{kind}" name="{key}" value="{v}"{" checked" if kind == "radio" and i == 0 else ""}><span>{esc(t)}</span></label>' for i, (v, t) in enumerate(opts))
+        hint = '<span class="q-hint">можно несколько или ни одного</span>' if kind == "checkbox" else ""
+        blocks.append(f'<fieldset class="q"><legend>{q} {hint}</legend><div class="opts">{o}</div></fieldset>')
+    data = [{"ym": p["ym"], "t": p["title"], "d": DESC.get(p["ym"], ""), "p": p["price"], "r": p.get("rating"), "l": p["link"],
+             "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", "")}
+            for p in PRODUCTS.values() if p["ym"] in DESC]
+    (OUT / "js").mkdir(exist_ok=True)
+    (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+    faq = [("Как работает подбор подарка?", "Вы отвечаете на пять вопросов, а сайт отбирает из наших подборок вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
+           ("Откуда товары?", "Из подборок Дизайним. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
+    page = head("Что подарить: подбор подарка по интересам и бюджету | Дизайним", "Ответьте на 5 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
+                [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)]) + f"""
+<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / Что подарить</p></div>
+<section class="pt"><div class="wrap"><h1>Что подарить? Подберём за 30 секунд</h1>
+<p class="lead">Ответьте на пять вопросов, и мы покажем вещи из наших подборок, которые подходят именно этому человеку и вашему бюджету.</p></div></section>
+<section><div class="wrap quiz-wrap"><form id="quiz" class="quiz" action="#res">{"".join(blocks)}
+<button class="btn btn-dk big" type="submit">Подобрать подарок</button></form>
+<div id="res" class="res" aria-live="polite"></div></div></section>
+<section><div class="wrap"><h2>Или выберите сами</h2>{chips()}</div></section>
+<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
+{tg_band()}
+<script src="/js/gifts.js" defer></script><script src="/js/quiz.js" defer></script>""" + foot()
+    write(path, page)
+
 def build_index():
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "url": URL + "/"}
     total = sum(len(c["items"]) for c in COLS)
@@ -196,10 +312,11 @@ def build_index():
 <section class="hero"><div class="wrap hero-in"><div>
 <h1>Подборки вещей для дома и подарков</h1>
 <p class="lead">Красивые, полезные и иногда смешные вещи с номером, ценой и ссылкой. Собираем под ближайшие праздники и просто для уюта.</p>
-<div class="cta"><a class="btn btn-dk" href="#podborki">Смотреть подборки</a><a class="btn" href="{CFG["telegram"]}" rel="noopener">Наш Telegram</a></div>
+<div class="cta"><a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок за 30 секунд</a><a class="btn" href="#podborki">Смотреть подборки</a></div>
 <ul class="facts"><li><b>{len(COLS)}</b> подборок</li><li><b>{total}</b> товаров</li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul></div>
 {cover(COLS[0], "cov big")}</div></section>
 <section id="podborki"><div class="wrap"><h2>Свежие подборки</h2><div class="ccs">{"".join(col_card(c) for c in COLS)}</div></div></section>
+<section><div class="wrap"><h2>Кому, на какой праздник и за сколько</h2>{chips()}</div></section>
 <section><div class="wrap"><h2>Разделы</h2><div class="hubs">{"".join(f'<a class="hub" href="/{k}/"><h3>{esc(v[0])}</h3><p>{esc(v[1])}</p></a>' for k, v in HUBS.items())}</div></div></section>
 {tg_band()}""" + foot()
     write("/", page)
@@ -267,6 +384,9 @@ if __name__ == "__main__":
         build_collection(c)
     for k in HUBS:
         build_hub(k)
+    for sec in SECTIONS:
+        build_section(sec)
+    build_quiz()
     build_index()
     build_static_pages()
     build_assets()
