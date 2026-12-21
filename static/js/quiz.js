@@ -18,6 +18,28 @@
     back.hidden = cur === 0;
   }
 
+  // Возраст: варианты и формулировка зависят от того, кому дарим
+  var Q_AGE = { mame: "Сколько ей лет?", podruge: "Сколько ей лет?", rebenku: "Сколько лет ребёнку?", sebe: "Сколько вам лет?" };
+  var Q_HAS = { mame: "Что у неё уже есть?", podruge: "Что у неё уже есть?", rebenku: "Что у ребёнка уже есть?", sebe: "Что у вас уже есть?" };
+  function fitAge() {
+    var komu = (form.querySelector('input[name="komu"]:checked') || {}).value || "";
+    var ageStep = form.querySelector('input[name="vozrast"]');
+    ageStep = ageStep && ageStep.closest(".q");
+    if (ageStep) {
+      ageStep.querySelector(".q-t").textContent = Q_AGE[komu] || "Сколько ему лет?";
+      Array.prototype.forEach.call(ageStep.querySelectorAll(".opt[data-for]"), function (o) {
+        var fit = !komu || (" " + o.getAttribute("data-for") + " ").indexOf(" " + komu + " ") >= 0;
+        o.hidden = !fit;
+        if (!fit) o.querySelector("input").checked = false;
+      });
+    }
+    var hasStep = form.querySelector('input[name="est"]');
+    hasStep = hasStep && hasStep.closest(".q");
+    if (hasStep) hasStep.querySelector(".q-t").textContent = Q_HAS[komu] || "Что у него уже есть?";
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="komu"]'), function (r) { r.addEventListener("change", fitAge); });
+  fitAge();
+
   steps.forEach(function (s, k) {
     s.addEventListener("change", function (e) {
       if (e.target.type === "radio") setTimeout(function () { show(k + 1); }, 160);
@@ -45,7 +67,7 @@
       return true;
     });
     var age = val("vozrast");
-    var AGE = { do18: ["tekhnika", "dekor", "uyut"], "18": ["tekhnika", "turizm", "uyut"], "25": ["tekhnika", "turizm", "rybalka", "kukhnya"], "40": ["rybalka", "dacha", "otdyh", "kukhnya"], "60": ["otdyh", "dacha", "uyut", "kukhnya"] };
+    var AGE = { k0: ["uyut"], k3: ["uyut", "dekor"], k7: ["tekhnika", "turizm"], k12: ["tekhnika", "turizm"], do18: ["tekhnika", "dekor", "uyut"], "18": ["tekhnika", "turizm", "uyut"], "25": ["tekhnika", "turizm", "rybalka", "kukhnya"], "40": ["rybalka", "dacha", "otdyh", "kukhnya"], "60": ["otdyh", "dacha", "uyut", "kukhnya"] };
     var ageLikes = AGE[age] || [];
     list.forEach(function (g) {
       g.s = likes.filter(function (x) { return g.n.indexOf(x) >= 0; }).length * 10

@@ -270,24 +270,29 @@ def build_section(sec):
 
 QUIZ_STEPS = [
     ("komu", "Кому дарим?", "radio", [("mame", "Маме"), ("pape", "Папе"), ("muzhu", "Мужу"), ("podruge", "Подруге"), ("drugu", "Другу"), ("kollegam", "Коллеге"), ("rukovoditelyu", "Руководителю"), ("rebenku", "Ребёнку"), ("sebe", "Себе домой")]),
-    ("vozrast", "Сколько ему лет?", "radio", [("do18", "До 18"), ("18", "18–25"), ("25", "25–40"), ("40", "40–60"), ("60", "Больше 60")]),
+    ("vozrast", "Сколько ему лет?", "radio", [("k0", "До 3 лет"), ("k3", "3–7 лет"), ("k7", "7–12 лет"), ("k12", "12–17 лет"),
+                                              ("do18", "До 18"), ("18", "18–25"), ("25", "25–40"), ("40", "40–60"), ("60", "Больше 60")]),
     ("povod", "Какой повод?", "radio", [("ng", "Новый год"), ("dr", "День рождения"), ("23", "23 февраля"), ("8", "8 марта"), ("prosto", "Просто так")]),
     ("budget", "Сколько готовы потратить?", "radio", [("500", "до 500 ₽"), ("1000", "до 1000 ₽"), ("3000", "до 3000 ₽"), ("10000", "до 10 000 ₽"), ("0", "Не важно")]),
     ("interes", "Что человеку нравится?", "checkbox", [("rybalka", "Рыбалка"), ("turizm", "Походы и природа"), ("dacha", "Дача и сад"), ("tekhnika", "Гаджеты"), ("kukhnya", "Готовить"), ("uyut", "Уют и тепло"), ("otdyh", "Отдых и массаж"), ("rabota", "Работа и учёба"), ("dekor", "Красивый декор"), ("uborka", "Чистота")]),
     ("est", "Что у него уже есть?", "checkbox", [("spinning", "Спиннинг"), ("palatka", "Палатка"), ("mangal", "Мангал"), ("gazonokosilka", "Газонокосилка"), ("kolonka", "Умная колонка"), ("kofe", "Кофемашина"), ("massazher", "Массажёр"), ("aerogril", "Аэрогриль"), ("multivarka", "Мультиварка"), ("uvlazhnitel", "Увлажнитель"), ("pylesos", "Робот-пылесос"), ("zaryadka", "Беспроводная зарядка")]),
 ]
 
+ADULT = "muzhu drugu podruge kollegam rukovoditelyu sebe"
+AGE_FOR = {"k0": "rebenku", "k3": "rebenku", "k7": "rebenku", "k12": "rebenku", "do18": "drugu podruge",
+           "18": ADULT, "25": ADULT + " mame pape", "40": ADULT + " mame pape", "60": ADULT + " mame pape"}
+
 def quiz_form():
     steps = []
     total = len(QUIZ_STEPS)
     for k, (key, q, kind, opts) in enumerate(QUIZ_STEPS):
-        o = "".join(f'<label class="opt"><input type="{kind}" name="{key}" value="{v}"><span>{esc(t)}</span></label>' for v, t in opts)
+        o = "".join(f'<label class="opt"{(" data-for=" + chr(34) + AGE_FOR[v] + chr(34)) if key == "vozrast" else ""}><input type="{kind}" name="{key}" value="{v}"><span>{esc(t)}</span></label>' for v, t in opts)
         hint = '<p class="q-hint">Можно выбрать несколько или пропустить</p>' if kind == "checkbox" else ""
         last = k == total - 1
         nav = ""
         if kind == "checkbox":
             nav = f'<div class="q-nav"><button class="btn btn-dk" type="{"submit" if last else "button"}" data-next>{"Показать подарки" if last else "Дальше"}</button></div>'
-        steps.append(f'<fieldset class="q" data-step="{k}"><legend><span class="q-n">{k + 1} из {total}</span>{q}</legend>{hint}<div class="opts">{o}</div>{nav}</fieldset>')
+        steps.append(f'<fieldset class="q" data-step="{k}"><legend><span class="q-n">{k + 1} из {total}</span><span class="q-t">{q}</span></legend>{hint}<div class="opts">{o}</div>{nav}</fieldset>')
     return f"""<div class="picker"><div class="prog" aria-hidden="true"><i></i></div>
 <form id="quiz" class="quiz" action="#res">{"".join(steps)}<button class="btn btn-dk nojs" type="submit">Показать подарки</button>
 <button class="back" type="button" data-back hidden>Назад</button></form>
@@ -300,15 +305,15 @@ def write_gifts():
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
-QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=3" defer></script>'
+QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=4" defer></script>'
 
 def build_quiz():
     path = "/chto-podarit/"
-    faq = [("Как работает подбор подарка?", "Вы отвечаете на пять коротких вопросов, а сайт отбирает вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
+    faq = [("Как работает подбор подарка?", "Вы отвечаете на шесть коротких вопросов, а сайт отбирает вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
            ("Откуда товары и цены?", "Товары с Яндекс Маркета с рейтингом от 4,6. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
-    page = head("Что подарить: подбор подарка за 30 секунд по бюджету и интересам | Дизайним", "Ответьте на 5 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
+    page = head("Что подарить: подбор подарка за 30 секунд по бюджету и интересам | Дизайним", "Ответьте на 6 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
                 [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)]) + f"""
-<section class="hero"><div class="wrap hero-c"><h1>Что подарить?</h1><p class="lead">Пять вопросов, и мы покажем подарки, которые подходят именно этому человеку и вашему бюджету.</p>
+<section class="hero"><div class="wrap hero-c"><h1>Что подарить?</h1><p class="lead">Шесть вопросов, и мы покажем подарки, которые подходят именно этому человеку и вашему бюджету.</p>
 {quiz_form()}</div></section>
 <section><div class="wrap"><h2>Или выберите сами</h2>{chips()}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
@@ -318,12 +323,12 @@ def build_quiz():
 
 def build_index():
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "url": URL + "/"}
-    faq = [("Как подобрать подарок на сайте?", "Ответьте на пять вопросов: кому дарите, какой повод, сколько готовы потратить, что человеку нравится и что у него уже есть. Сайт покажет подходящие подарки с ценами и ссылками на Маркет."),
+    faq = [("Как подобрать подарок на сайте?", "Ответьте на шесть вопросов: кому дарите, какой повод, сколько готовы потратить, что человеку нравится и что у него уже есть. Сайт покажет подходящие подарки с ценами и ссылками на Маркет."),
            ("Сколько стоят подарки?", "Есть подарки до 500 рублей и большие подарки до 40 000 рублей. Цены указаны на дату проверки, точная цена видна на Маркете.")]
-    page = head("Что подарить: подбор подарка за 30 секунд | Дизайним", "Не знаете, что подарить? Ответьте на 5 вопросов: кому, повод, бюджет, интересы и что уже есть. Покажем подарки с ценами и ссылками на Маркет: маме, папе, подруге, коллегам.", "/", [org, faq_ld(faq)]) + f"""
+    page = head("Что подарить: подбор подарка за 30 секунд | Дизайним", "Не знаете, что подарить? Ответьте на 6 вопросов: кому, повод, бюджет, интересы и что уже есть. Покажем подарки с ценами и ссылками на Маркет: маме, папе, подруге, коллегам.", "/", [org, faq_ld(faq)]) + f"""
 <section class="hero"><div class="wrap hero-c">
 <h1>Не знаете, что подарить?</h1>
-<p class="lead">Ответьте на пять вопросов, и мы подберём подарок под человека и ваш бюджет. Займёт полминуты.</p>
+<p class="lead">Ответьте на шесть вопросов, и мы подберём подарок под человека и ваш бюджет. Займёт полминуты.</p>
 {quiz_form()}</div></section>
 <section><div class="wrap"><h2>Быстрый выбор</h2>{chips()}</div></section>
 <section id="podborki"><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in COLS)}</div></div></section>
