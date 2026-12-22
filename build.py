@@ -136,6 +136,7 @@ NAV = [("/komu/mame/", "Маме"), ("/komu/pape/", "Папе"), ("/komu/drugu/"
 
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
+    if CFG.get("google_verification"): ver += f'<meta name="google-site-verification" content="{CFG["google_verification"]}">'
     metrika = '<script src="/js/m.js" defer></script>' if CFG.get("metrika_id") else ""
     og = f'<meta property="og:image" content="{og_img}">' if og_img else ""
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
