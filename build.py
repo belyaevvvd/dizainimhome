@@ -382,12 +382,14 @@ def quiz_form():
 <button class="back" type="button" data-back hidden>Назад</button></form>
 <div id="res" class="res" aria-live="polite"></div></div>"""
 
+LP, IP = "https://market.yandex.ru/cc/", "https://avatars.mds.yandex.net/get-mpic/"  # общие начала ссылок и фото: файл вдвое легче
 def write_gifts():
-    data = [{"ym": p["ym"], "t": p["title"], "d": DESC.get(p["ym"], ""), "p": p["price"], "r": p.get("rating"), "l": p["link"],
+    data = [{"ym": p["ym"], "t": p["title"], "p": p["price"], "r": p.get("rating"), "l": p["link"],
              "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", ""), **({"o": 1} if p.get("out") else {})}
             for p in PRODUCTS.values() if p["ym"] in DESC]
     (OUT / "js").mkdir(exist_ok=True)
-    (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+    (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(LP, "").replace(IP, "").replace("/300x400", "")
+        + f";GIFTS.forEach(function(g){{g.l='{LP}'+g.l;g.i='{IP}'+g.i+'/300x400'}});\n", encoding="utf-8")
 
 def gifts_js():
     """gifts.js собирается из товаров, метка версии по дате проверки и числу подборок."""
