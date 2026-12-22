@@ -95,6 +95,10 @@ SECTIONS = [parse_section(p) for p in sorted((ROOT / "content/razdely").glob("*.
 TYPES = {"komu": ("Кому", "/komu/"), "budzhet": ("Бюджет", "/budzhet/"), "povod": ("Повод", "/povod/")}
 ORDER = {"komu": ["mame", "pape", "zhene", "muzhu", "devushke", "podruge", "drugu", "rebenku", "kollegam", "rukovoditelyu"], "budzhet": ["do-500", "do-1000", "do-3000", "do-10000"], "povod": ["novyj-god", "14-fevralya", "23-fevralya", "8-marta", "den-rozhdeniya", "den-uchitelya", "den-otca", "den-materi", "yubilej", "svadba", "godovshchina-svadby", "novoselye"]}
 SECTIONS.sort(key=lambda x: (list(TYPES).index(x["type"]), ORDER[x["type"]].index(x["key"]) if x["key"] in ORDER[x["type"]] else 99))
+def live(ym):
+    """Товар в продаже: еженедельная проверка ставит out=дата, если он распродан или удалён с Маркета."""
+    return not PRODUCTS[ym].get("out")
+
 DESC = {}
 for c in COLS:
     for ym, t in c["items"]:
@@ -110,7 +114,7 @@ def cap_kinds(ps, n):
     return out
 
 def section_products(sec):
-    ps = [p for p in PRODUCTS.values() if p["ym"] in DESC]
+    ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
     if sec["type"] == "komu":
         ps = [p for p in ps if sec["key"] in p.get("komu", [])]
         ps = sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"]))
@@ -199,13 +203,13 @@ def card(n, ym, text):
 <a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">Смотреть на Маркете</a></div></li>"""
 
 def cover(c, cls="cov"):
-    ims = "".join(f'<img src="{img(PRODUCTS[ym]["img"], "300x400")}" alt="" loading="lazy" width="300" height="300">' for ym, _ in c["items"][:4])
+    ims = "".join(f'<img src="{img(PRODUCTS[ym]["img"], "300x400")}" alt="" loading="lazy" width="300" height="300">' for ym, _ in [x for x in c["items"] if live(x[0])][:4])
     return f'<div class="{cls}">{ims}</div>'
 
 def col_card(c):
-    prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"]]
+    prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"] if live(ym)] or [0]
     return f"""<a class="cc" href="/podborki/{c["slug"]}/">{cover(c)}<div class="cc-tx"><span class="cc-tag">{esc(HUBS[c["hub"]][0])}</span>
-<h3>{esc(c["title"])}</h3><p>{len(c["items"])} товаров, от {rub(min(prices))}</p></div></a>"""
+<h3>{esc(c["title"])}</h3><p>{sum(live(ym) for ym, _ in c["items"])} товаров, от {rub(min(prices))}</p></div></a>"""
 
 def tg_band():
     return f"""<section class="band"><div class="wrap band-in"><div><h2>Новые подборки раньше всех</h2>
@@ -224,8 +228,8 @@ def write(path, content, lastmod=None):
 # ---------- страницы
 def build_collection(c):
     path = f"/podborki/{c['slug']}/"
-    prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"]]
-    items_html = "".join(card(i + 1, ym, t) for i, (ym, t) in enumerate(c["items"]))
+    prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"] if live(ym)] or [0]
+    items_html = "".join(card(i + 1, ym, t) for i, (ym, t) in enumerate(c["items"]) if live(ym))
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "numberOfItems": len(c["items"]),
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": PRODUCTS[ym]["title"], "url": PRODUCTS[ym]["link"]} for i, (ym, _) in enumerate(c["items"])]}
     hub_name = HUBS[c["hub"]][0]
@@ -240,7 +244,7 @@ def build_collection(c):
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="/{c['hub']}/">{esc(hub_name)}</a></p></div>
 <section class="col-hero"><div class="wrap col-hero-in"><div>
 <h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
-<ul class="facts"><li><b>{len(c["items"])}</b> товаров</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
+<ul class="facts"><li><b>{sum(live(ym) for ym, _ in c["items"])}</b> товаров</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
 <p class="hint">Номер на картинке совпадает с номером в нашем Telegram-посте. Можно перейти по кнопке или вбить артикул YM в поиск Маркета.</p></div>
 {cover(c, "cov big")}</div></section>
 <nav class="jump wrap" aria-label="Номера товаров">{jump}</nav>
@@ -334,7 +338,7 @@ def quiz_form():
 def write_gifts():
     data = [{"ym": p["ym"], "t": p["title"], "d": DESC.get(p["ym"], ""), "p": p["price"], "r": p.get("rating"), "l": p["link"],
              "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", "")}
-            for p in PRODUCTS.values() if p["ym"] in DESC]
+            for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
