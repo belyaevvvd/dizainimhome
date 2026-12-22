@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "products": {
   "YM13226497": {
    "ym": "YM13226497",
@@ -1431,6 +1431,223 @@
    ],
    "vid": "termos",
    "reviews": 281
+  },
+  "YM13241339": {
+   "ym": "YM13241339",
+   "link": "https://market.yandex.ru/cc/BtdEbD",
+   "price": 4981,
+   "rating": 4.8,
+   "img": "20068891/2a0000019ef4b7742d289553787b19652385",
+   "title": "Умный светильник Яндекс (эмби-лампа), работает с Алисой, YNDX-00560",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [
+    "uyut",
+    "tekhnika"
+   ],
+   "vid": "lampa"
+  },
+  "YM13241340": {
+   "ym": "YM13241340",
+   "link": "https://market.yandex.ru/cc/BtdFcM",
+   "price": 13428,
+   "rating": 4.7,
+   "img": "18332354/2a0000019a54166325d704aa89d5370d4a93",
+   "title": "Роликовый массажер для лица от морщин и отеков Sferro с микровибрациями",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "mame"
+   ],
+   "interes": [
+    "uyut"
+   ],
+   "vid": "massazher"
+  },
+  "YM13241343": {
+   "ym": "YM13241343",
+   "link": "https://market.yandex.ru/cc/BtdGwb",
+   "price": 4076,
+   "rating": 4.8,
+   "img": "11658417/2a000001925bce729180d26342d8e4c4c053",
+   "title": "Фен-щетка Rowenta CF 9520 1000 Вт, 2 скорости, 3 режима, вращение",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge"
+   ],
+   "interes": [
+    "tekhnika"
+   ],
+   "vid": "fen"
+  },
+  "YM13241344": {
+   "ym": "YM13241344",
+   "link": "https://market.yandex.ru/cc/BtdHNW",
+   "price": 2231,
+   "rating": 4.8,
+   "img": "4954989/2a00000193ba88ee75c9c08f12b312e46cc1",
+   "title": "Шкатулка для украшений \"Винтажный шик\" 22х12х9, голубая",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "mame"
+   ],
+   "interes": [
+    "dekor"
+   ],
+   "vid": "shkatulka"
+  },
+  "YM13241346": {
+   "ym": "YM13241346",
+   "link": "https://market.yandex.ru/cc/BtdHnW",
+   "price": 2036,
+   "rating": 4.8,
+   "img": "5246132/2a0000018df921c4bd360b79ccd8b945219e",
+   "title": "Шкатулка \"Музыкальная Балерина\", комод с ящиками, зеркало, бархат, 5 отделений",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "rebenku"
+   ],
+   "interes": [
+    "dekor"
+   ],
+   "vid": "shkatulka"
+  },
+  "YM13241347": {
+   "ym": "YM13241347",
+   "link": "https://market.yandex.ru/cc/BtdJDd",
+   "price": 3340,
+   "rating": 4.8,
+   "img": "22280097/pic7d7a660196f7aba32968b70e9c43afdf",
+   "title": "Ночник проектор звездное небо с bluetooth, северное сияние",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "rebenku"
+   ],
+   "interes": [
+    "uyut",
+    "tekhnika"
+   ],
+   "vid": "nochnik"
+  },
+  "YM13241351": {
+   "ym": "YM13241351",
+   "link": "https://market.yandex.ru/cc/BtdKrc",
+   "price": 1951,
+   "rating": 4.8,
+   "img": "5273154/2a0000019c897e92298bc21b5b97e01370d0",
+   "title": "Плед 200х220 \"Кролик\", искусственный мех, принт далматинец",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "mame"
+   ],
+   "interes": [
+    "uyut"
+   ],
+   "vid": "pled"
+  },
+  "YM13241352": {
+   "ym": "YM13241352",
+   "link": "https://market.yandex.ru/cc/BtdLJU",
+   "price": 674,
+   "rating": 4.9,
+   "img": "18705470/2a0000019e732d6e15e6e31cc64175d7e425",
+   "title": "Массажер для лица и шеи электрический вибрационный от морщин и отеков",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "mame"
+   ],
+   "interes": [
+    "uyut"
+   ],
+   "vid": "massazher"
+  },
+  "YM13241353": {
+   "ym": "YM13241353",
+   "link": "https://market.yandex.ru/cc/BtdLhi",
+   "price": 2479,
+   "rating": 4.9,
+   "img": "20200979/2a0000019f22cc34f5459b880f04898c0f97",
+   "title": "Большая мягкая подарочная игрушка FANCY собака-обнимака 119 см",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "rebenku"
+   ],
+   "interes": [
+    "uyut"
+   ],
+   "vid": "myagkaya-igrushka"
+  },
+  "YM13241354": {
+   "ym": "YM13241354",
+   "link": "https://market.yandex.ru/cc/BtdMA7",
+   "price": 1863,
+   "rating": 5.0,
+   "img": "4578218/2a00000197eac42f3538097eb86d25032130",
+   "title": "Игрушка мягкая Такса 140 см коричневая",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "rebenku"
+   ],
+   "interes": [
+    "uyut"
+   ],
+   "vid": "myagkaya-igrushka"
+  },
+  "YM13241355": {
+   "ym": "YM13241355",
+   "link": "https://market.yandex.ru/cc/BtdMbq",
+   "price": 1336,
+   "rating": 4.9,
+   "img": "20902753/pic2e4a07deb8b9f801fd12e69d3c1a627b",
+   "title": "Термокружка с кнопкой MIKU 450 мл, зеленая",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge",
+    "kollegam"
+   ],
+   "interes": [
+    "rabota",
+    "otdyh"
+   ],
+   "vid": "termokruzhka"
+  },
+  "YM13241356": {
+   "ym": "YM13241356",
+   "link": "https://market.yandex.ru/cc/BtdMz6",
+   "price": 1611,
+   "rating": 4.8,
+   "img": "23226855/pic0f54fe3fa0b1a2b57fede39010ee67d0",
+   "title": "Подарочный медведь \"Розы\" с LED-гирляндой в прозрачной коробке",
+   "komu": [
+    "devushke",
+    "zhene",
+    "podruge"
+   ],
+   "interes": [
+    "dekor"
+   ],
+   "vid": "dekor"
   }
  }
 }
