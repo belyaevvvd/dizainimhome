@@ -178,7 +178,7 @@ def head(title, desc, path, lds=(), og_img=""):
 </head><body>
 <header class="hdr"><div class="wrap"><div class="bar">
 <a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
-<nav class="nav" aria-label="Разделы">{nav}</nav>
+<nav class="nav" aria-label="Разделы"><a class="nav-q" href="/chto-podarit/">Подобрать</a>{nav}</nav>
 <a class="favl" href="/izbrannoe/" aria-label="Избранное">{HEART}<i hidden></i></a>
 <a class="btn btn-dk sm" href="/chto-podarit/">Подобрать подарок</a>
 </div></div></header>
