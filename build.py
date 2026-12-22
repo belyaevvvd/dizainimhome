@@ -229,7 +229,7 @@ def foot():
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. Плюс бесплатные инструменты: подбор подарка, Тайный Санта и вишлист.</p>
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/katalog/">Каталог</a></div>
+<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/katalog/">Каталог</a></div>
 <div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 <nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
@@ -239,7 +239,7 @@ def card(n, ym, text):
     p = PRODUCTS[ym]
     rating = f'<span class="rt">★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
     return f"""<li class="pc" id="n{n}" data-ym="{ym}">
-<a class="pc-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><span class="num">{n}</span><img src="{img(p["img"])}" alt="{esc(p["title"])}" width="600" height="600" loading="{"eager" if n <= 3 else "lazy"}"></a>
+<a class="pc-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><span class="num">{n}</span><img src="{img(p["img"])}" alt="{esc(p["title"])}" width="600" height="800" loading="{"eager" if n <= 3 else "lazy"}"></a>
 <div class="pc-tx"><h3>{esc(p["title"])}</h3>{f"<p>{esc(text)}</p>" if text else ""}
 <div class="pc-meta"><b>{rub(p["price"])}</b>{rating}{f'<span class="ym">Артикул {p["ym"]}</span>' if p["ym"].startswith("YM") else ""}</div>
 <div class="pc-act"><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></div></div></li>"""
@@ -412,6 +412,7 @@ def build_quiz():
     write(path, page)
 
 exec(compile((ROOT / "pages.py").read_text(encoding="utf-8"), "pages.py", "exec"))
+exec(compile((ROOT / "tools.py").read_text(encoding="utf-8"), "tools.py", "exec"))
 
 def build_static_pages():
     about = head("О проекте Дизайним", "Кто собирает подборки Дизайним, как выбираются товары и откуда берутся цены.", "/o-proekte/") + f"""
@@ -455,7 +456,7 @@ def build_assets():
     sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in PAGES)
     (OUT / "next_publish.txt").write_text((PENDING[0] if PENDING else "") + "\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
-    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", "", "## Подборки"]
+    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -487,6 +488,8 @@ if __name__ == "__main__":
     build_santa()
     build_vishlist()
     build_izbrannoe()
+    build_godovshchiny()
+    build_kolco()
     write_gifts()
     build_quiz()
     build_index()

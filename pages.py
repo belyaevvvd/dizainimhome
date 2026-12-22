@@ -24,7 +24,7 @@ def gift_li(p, eager=False):
     """Компактная карточка: главная, каталог. Сердечко добавляет app.js по data-ym."""
     r = f'<span>★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
     data = f' data-k="{" ".join(p.get("komu", []))}" data-n="{" ".join(p.get("interes", []))}" data-p="{p["price"]}" data-r="{p.get("rating") or 0}"'
-    return f"""<li class="gift" data-ym="{p["ym"]}"{data}><a class="gift-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "300x400")}" alt="{esc(p["title"])}" width="300" height="300" loading="{"eager" if eager else "lazy"}"></a><h3>{esc(p["title"])}</h3><p class="gift-meta"><b>{rub(p["price"])}</b>{r}</p><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></li>"""
+    return f"""<li class="gift" data-ym="{p["ym"]}"{data}><a class="gift-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "300x400")}" alt="{esc(p["title"])}" width="300" height="400" loading="{"eager" if eager else "lazy"}"></a><h3>{esc(p["title"])}</h3><p class="gift-meta"><b>{rub(p["price"])}</b>{r}</p><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></li>"""
 
 def pick(cond, n, per=1):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and live(p["ym"]) and (p.get("rating") or 0) >= 4.6 and p.get("vid") != "himiya" and cond(p)]
@@ -73,6 +73,7 @@ def build_index():
 {rail("Красиво и для дома", home, "/dom/", "Всё для дома")}
 <section><div class="wrap"><h2>Сколько готовы потратить?</h2><div class="buds">{bud}</div></div></section>
 {rail("Детям", kids, "/komu/rebenku/", "Подарки ребёнку")}
+<section><div class="wrap"><h2>Маленькие помощники</h2><div class="mini"><a href="/razmer-kolca/"><b>Размер кольца</b><span>Узнать по нитке или приложить кольцо к экрану</span></a><a href="/godovshchiny-svadby/"><b>Годовщина свадьбы</b><span>Какая по счёту, как называется и что подарить</span></a></div></div></section>
 <section><div class="wrap"><h2>Какой повод?</h2>{chips("povod")}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2>{faq_html(faq)}</div></section>
 {tg_band()}""" + foot()
