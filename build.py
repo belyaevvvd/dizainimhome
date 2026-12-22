@@ -183,7 +183,7 @@ def foot():
 <footer class="ftr"><div class="wrap ftr-in">
 <div><a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. У каждого товара свой номер и ссылка.</p>
-<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a> · <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a></p></div>
+<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a> · <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a> · <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
 <div><b>Сайт</b><a href="/chto-podarit/">Что подарить</a><a href="/komu/mame/">Подарки маме</a><a href="/budzhet/do-1000/">Подарки до 1000 ₽</a><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
