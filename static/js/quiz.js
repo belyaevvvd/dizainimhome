@@ -57,7 +57,9 @@
   function pick() {
     var komu = val("komu") || "podruge", povod = val("povod"), budget = parseInt(val("budget"), 10) || 0;
     var likes = vals("interes"), has = vals("est");
+    var kid = val("vozrast"), NO = { k0: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "mashinka", "kukla", "shkatulka", "magnity"], k3: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "magnity"] };
     var list = (window.GIFTS || []).filter(function (g) {
+      if (g.o || (NO[kid] || []).indexOf(g.v) >= 0) return false;
       if (komu === "sebe") { if (g.k.indexOf("sebe") < 0 && g.n.indexOf("uyut") < 0 && g.n.indexOf("dekor") < 0) return false; }
       else if (g.k.indexOf(komu) < 0) return false;
       if (budget && g.p > budget) return false;
@@ -79,11 +81,11 @@
     });
     list.sort(function (a, b) { return b.s - a.s || b.p - a.p; });
     var seen = {}, res = [];
-    list.forEach(function (g) { seen[g.v] = (seen[g.v] || 0) + 1; if (seen[g.v] <= 2 && res.length < 6) res.push(g); });
+    list.forEach(function (g) { seen[g.v] = (seen[g.v] || 0) + 1; if (seen[g.v] <= 2 && res.length < 12) res.push(g); });
     return res;
   }
 
-  var WHO = { mame: "маме", pape: "папе", muzhu: "мужу", drugu: "другу", podruge: "подруге", kollegam: "коллеге", rukovoditelyu: "руководителю", rebenku: "ребёнку", sebe: "для дома" };
+  var WHO = { mame: "маме", pape: "папе", muzhu: "мужу", drugu: "другу", podruge: "подруге", kollegam: "коллеге", rukovoditelyu: "руководителю", rebenku: "ребёнку", devushke: "девушке", zhene: "жене", sebe: "для дома" };
 
   function render(res) {
     out.textContent = "";
@@ -94,7 +96,7 @@
       box.appendChild(el("p", "", "Увеличьте бюджет или снимите пару отметок в «что уже есть». Новые подарки добавляются каждые несколько дней."));
       out.appendChild(box);
     } else {
-      out.appendChild(el("h2", "res-h", "Подарки " + (WHO[val("komu")] || "") + ": " + res.length + " идей"));
+      out.appendChild(el("h2", "res-h", (val("komu") === "sebe" ? "Вещи для дома" : "Подарки " + (WHO[val("komu")] || "")) + ": " + (window.DZ ? DZ.plural(res.length, "идея", "идеи", "идей") : res.length)));
       var ol = el("ol", "gifts");
       res.forEach(function (g, i) {
         var li = el("li", "gift pop");
@@ -110,24 +112,55 @@
         meta.appendChild(el("b", "", rub(g.p)));
         if (g.r) meta.appendChild(el("span", "", "★ " + String(g.r).replace(".", ",")));
         li.appendChild(meta);
-        var b = el("a", "btn btn-dk", "Смотреть на Маркете");
+        var b = el("a", "btn btn-dk", "На Маркет");
         b.href = g.l; b.rel = "sponsored nofollow noopener"; b.target = "_blank";
         li.appendChild(b);
+        if (window.DZ) li.appendChild(DZ.heart(g.ym, g.t));
         ol.appendChild(li);
       });
       out.appendChild(ol);
     }
+    var nav = el("div", "cta");
+    out.appendChild(nav);
+    if (res.length && window.DZ) {
+      var sh = el("button", "btn btn-dk", "Поделиться подборкой");
+      sh.type = "button";
+      sh.addEventListener("click", function () { DZ.send("Помоги выбрать подарок, вот что нашлось: " + location.origin + "/chto-podarit/" + hash(), "Ссылка на подборку скопирована"); });
+      nav.appendChild(sh);
+    }
     var again = el("button", "btn", "Подобрать заново");
     again.type = "button";
-    again.addEventListener("click", function () { form.reset(); out.textContent = ""; picker.classList.remove("done"); show(0); picker.scrollIntoView({ behavior: "smooth", block: "center" }); });
-    out.appendChild(again);
+    again.addEventListener("click", function () { form.reset(); out.textContent = ""; picker.classList.remove("done"); clearHash(); show(0); picker.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    nav.appendChild(again);
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (bar) bar.style.width = "100%";
     render(pick());
+    if (window.DZ) DZ.goal("quiz_done");
+    try { history.replaceState(null, "", hash()); } catch (x) {}
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  show(0);
+
+  // состояние подбора живёт в адресе: #komu=mame&budget=1000&go=1. Так работают ссылки с главной и «Поделиться»
+  function hash() {
+    var a = [];
+    ["komu", "vozrast", "povod", "budget"].forEach(function (n) { if (val(n)) a.push(n + "=" + val(n)); });
+    ["interes", "est"].forEach(function (n) { if (vals(n).length) a.push(n + "=" + vals(n).join(",")); });
+    return "#" + a.concat("go=1").join("&");
+  }
+  function clearHash() { try { history.replaceState(null, "", location.pathname); } catch (x) {} }
+  function fromHash() {
+    var q = {};
+    location.hash.slice(1).split("&").forEach(function (p) { var i = p.indexOf("="); if (i > 0) q[p.slice(0, i)] = p.slice(i + 1); });
+    if (!q.komu) return false;
+    Array.prototype.forEach.call(form.elements, function (e) { if (e.name && q[e.name] && q[e.name].split(",").indexOf(e.value) >= 0) e.checked = true; });
+    if (!val("komu")) return false;
+    fitAge();
+    if (q.go) { if (bar) bar.style.width = "100%"; render(pick()); } else show(1);
+    return true;
+  }
+  window.addEventListener("hashchange", function () { form.reset(); out.textContent = ""; picker.classList.remove("done"); if (!fromHash()) show(0); });
+  if (!fromHash()) show(0);
 })();

@@ -22,12 +22,36 @@ HUBS = {
     "dom": ("Для дома", "Красивые и полезные вещи для дома: декор, мебель с характером, всё для уборки и уюта."),
 }
 
+def ver(rel):
+    """Адрес файла из static с меткой содержимого: при правке браузер берёт свежую версию."""
+    import hashlib
+    return "/" + rel + "?v=" + hashlib.md5((ROOT / "static" / rel).read_bytes()).hexdigest()[:8]
+
+ICONS = {
+    "home": '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
+    "gift": '<path d="M4 12h16v8H4zM3 8h18v4H3zM12 8v12M12 8C9 8 7.500 6.800 7.500 5.300 7.500 3 11 3 12 8zM12 8c3 0 4.500-1.200 4.500-2.700C16.500 3 13 3 12 8z"/>',
+    "santa": '<path d="M4 17c1-7 4.500-11 9-11 3 0 5 1.500 6 4l-3 .5M4 17h14.500M4 17v3h14.500v-3M18 12.500a1.800 1.800 0 1 0 0-.1"/>',
+    "heart": '<path d="M12 20S4 15 4 9.300C4 6.700 6 5 8.200 5 10 5 11.300 6 12 7.300 12.700 6 14 5 15.800 5 18 5 20 6.700 20 9.300 20 15 12 20 12 20z"/>',
+    "search": '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+    "grid": '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+    "share": '<path d="M12 15V4M8 7.500 12 4l4 3.500M5 12v8h14v-8"/>',
+}
+def ic(name):
+    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+
 def md(text):
     import markdown
     return markdown.markdown(text, extensions=["tables"])
 
 def rub(n):
     return f"{n:,}".replace(",", "\u00a0") + "\u00a0₽"
+
+def plural(n, a="товар", b="товара", c="товаров"):
+    d, h = n % 10, n % 100
+    return a if d == 1 and h != 11 else b if 1 < d < 5 and not 11 < h < 15 else c
+
+def goods(n, bold=False):
+    return (f"<b>{n}</b>" if bold else str(n)) + " " + plural(n)
 
 def ru_date(iso):
     m = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
@@ -113,11 +137,18 @@ def cap_kinds(ps, n):
             out.append(p)
     return out
 
+def mixkey(sec, p):
+    """Порядок в разделе: сначала вещи, которые подходят именно этому человеку (меньше адресатов), внутри свой порядок у каждого раздела,
+    чтобы разделы не начинались с одних и тех же товаров. Слабый рейтинг уходит вниз."""
+    import hashlib
+    h = int(hashlib.md5((sec["key"] + p["ym"]).encode()).hexdigest()[:6], 16)
+    return ((p.get("rating") or 4.6) < 4.6, len(p.get("komu", [])) // 2 if sec["type"] == "komu" else 0, h)
+
 def section_products(sec):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
     if sec["type"] == "komu":
         ps = [p for p in ps if sec["key"] in p.get("komu", [])]
-        ps = sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"]))
+        ps = sorted(ps, key=lambda p: mixkey(sec, p))
         out = cap_kinds(ps, 2)
         return out if len(out) >= 8 else cap_kinds(ps, 8)
     if sec["type"] == "povod":
@@ -127,13 +158,13 @@ def section_products(sec):
             return []
         ps = [p for p in ps if (not komu or set(komu) & set(p.get("komu", []))) and (not inter or set(inter) & set(p.get("interes", [])))
               and p.get("vid") not in ("igrushki", "himiya")]
-        ps = sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"]))
+        ps = sorted(ps, key=lambda p: mixkey(sec, p))
         out = cap_kinds(ps, 2)
         return out if len(out) >= 8 else cap_kinds(ps, 4)
     if sec["type"] == "budzhet":
         lo, hi = BUDGET_MIN[sec["key"]], int(sec["max"])
         ps = [p for p in ps if lo < p["price"] <= hi and p.get("komu") != ["sebe"]]
-        return cap_kinds(sorted(ps, key=lambda p: (-(p.get("rating") or 0), p["price"])), 3)
+        return cap_kinds(sorted(ps, key=lambda p: mixkey(sec, p)), 3)
     return []
 
 def sec_path(sec):
@@ -151,17 +182,24 @@ def faq_ld(qa):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)}} for q, a in qa]}
 
-NAV = [("/komu/mame/", "Маме"), ("/komu/pape/", "Папе"), ("/komu/drugu/", "Другу"), ("/komu/devushke/", "Девушке"), ("/komu/zhene/", "Жене"),
-       ("/komu/muzhu/", "Мужу"), ("/komu/rebenku/", "Ребёнку")]
+NAV = [("/chto-podarit/", "Подбор подарка"), ("/tajnyj-santa/", "Тайный Санта"), ("/vishlist/", "Вишлист"), ("/podborki/", "Подборки"), ("/katalog/", "Каталог")]
+TABS = [("/", "home", "Главная"), ("/chto-podarit/", "gift", "Подбор"), ("/katalog/", "grid", "Каталог"), ("/tajnyj-santa/", "santa", "Санта"), ("/vishlist/", "heart", "Вишлист")]
+BADGE = '<i class="cnt" data-count hidden></i>'
+OG_DEFAULT = "/img/og/main.jpg"
 
+ver_ = ver
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
     if CFG.get("google_verification"): ver += f'<meta name="google-site-verification" content="{CFG["google_verification"]}">'
     if CFG.get("zen_verification"): ver += f'<meta name="zen-verification" content="{CFG["zen_verification"]}">'
     if CFG.get("pinterest_verification"): ver += f'<meta name="p:domain_verify" content="{CFG["pinterest_verification"]}">'
     metrika = '<script src="/js/m.js" defer></script>' if CFG.get("metrika_id") else ""
-    og = f'<meta property="og:image" content="{og_img}">' if og_img else ""
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
+    og_img = og_img or OG_DEFAULT
+    if og_img.startswith("/"):
+        og = f'<meta property="og:image" content="{URL}{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+    else:
+        og = f'<meta property="og:image" content="{og_img}">'
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) else ""}>{t}{BADGE if h == "/vishlist/" else ""}</a>' for h, t in NAV)
     return f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -169,38 +207,42 @@ def head(title, desc, path, lds=(), og_img=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{URL}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:site_name" content="Дизайним">{og}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-120.png" sizes="120x120" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="application/rss+xml" title="Дизайним: новые подборки" href="/rss.xml">
 <link rel="preload" href="/fonts/inter-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=4">{ver}{metrika}
+<link rel="stylesheet" href="{ver_("css/style.css")}">{ver}{metrika}<script src="{ver_("js/app.js")}" defer></script>
 {"".join(jsonld(x) for x in lds)}
 </head><body>
 <header class="hdr"><div class="wrap"><div class="bar">
 <a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
 <nav class="nav">{nav}</nav>
-<a class="btn btn-dk sm" href="/chto-podarit/">Подобрать подарок</a>
+<a class="hb" href="/katalog/#poisk" aria-label="Поиск по каталогу">{ic("search")}</a>
 </div></div></header>
 <main>"""
 
+TABBAR = "".join(f'<a href="{h}">{ic(i)}<span>{t}</span>{BADGE if h == "/vishlist/" else ""}</a>' for h, i, t in TABS)
 def foot():
     links = "".join(f'<a href="/podborki/{c["slug"]}/">{esc(c["title"])}</a>' for c in COLS[:6])
     return f"""</main>
 <footer class="ftr"><div class="wrap ftr-in">
 <div><a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
-<p>Подборки красивых, полезных и иногда смешных вещей для дома. У каждого товара свой номер и ссылка.</p>
-<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a> · <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a> · <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
+<p>Подборки красивых, полезных и иногда смешных вещей для дома. Плюс бесплатные инструменты: подбор подарка, Тайный Санта и вишлист.</p>
+<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Сайт</b><a href="/chto-podarit/">Что подарить</a><a href="/komu/mame/">Подарки маме</a><a href="/budzhet/do-1000/">Подарки до 1000 ₽</a><a href="/podarki/">Подарки</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
+<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/katalog/">Каталог</a></div>
+<div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
+<nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
 </body></html>"""
 
 def card(n, ym, text):
     p = PRODUCTS[ym]
     rating = f'<span class="rt">★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
-    return f"""<li class="pc" id="n{n}">
+    return f"""<li class="pc" id="n{n}" data-ym="{ym}">
 <a class="pc-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><span class="num">{n}</span><img src="{img(p["img"])}" alt="{esc(p["title"])}" width="600" height="600" loading="{"eager" if n <= 3 else "lazy"}"></a>
 <div class="pc-tx"><h3>{esc(p["title"])}</h3>{f"<p>{esc(text)}</p>" if text else ""}
 <div class="pc-meta"><b>{rub(p["price"])}</b>{rating}{f'<span class="ym">Артикул {p["ym"]}</span>' if p["ym"].startswith("YM") else ""}</div>
-<a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">Смотреть на Маркете</a></div></li>"""
+<div class="pc-act"><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></div></div></li>"""
 
 def cover(c, cls="cov"):
     ims = "".join(f'<img src="{img(PRODUCTS[ym]["img"], "300x400")}" alt="" loading="lazy" width="300" height="300">' for ym, _ in [x for x in c["items"] if live(x[0])][:4])
@@ -209,11 +251,11 @@ def cover(c, cls="cov"):
 def col_card(c):
     prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"] if live(ym)] or [0]
     return f"""<a class="cc" href="/podborki/{c["slug"]}/">{cover(c)}<div class="cc-tx"><span class="cc-tag">{esc(HUBS[c["hub"]][0])}</span>
-<h3>{esc(c["title"])}</h3><p>{sum(live(ym) for ym, _ in c["items"])} товаров, от {rub(min(prices))}</p></div></a>"""
+<h3>{esc(c["title"])}</h3><p>{goods(sum(live(ym) for ym, _ in c["items"]))}, от {rub(min(prices))}</p></div></a>"""
 
 def tg_band():
     return f"""<section class="band"><div class="wrap band-in"><div><h2>Новые подборки раньше всех</h2>
-<p>В Telegram выходят свежие подборки под ближайшие праздники и просто красивые вещи для дома. Номер на картинке совпадает с номером ссылки.</p></div>
+<p>В Telegram выходят свежие подборки под ближайшие праздники и просто красивые вещи для дома. </p></div>
 <a class="btn btn-lt" href="{CFG["telegram"]}" rel="noopener">Подписаться в Telegram</a></div></section>"""
 
 PAGES = []
@@ -240,12 +282,13 @@ def build_collection(c):
     others = [o for o in COLS if o["slug"] != c["slug"]]
     others.sort(key=lambda o: o["hub"] != c["hub"])
     jump = "".join(f'<a href="#n{i + 1}">{i + 1}</a>' for i in range(len(c["items"])))
-    page = head(c["seo_title"], c["description"], path, lds, img(PRODUCTS[c["items"][0][0]]["img"])) + f"""
+    page = head(c["seo_title"], c["description"], path, lds, c.get("og") or img(PRODUCTS[next((y for y, _ in c["items"] if live(y)), c["items"][0][0])]["img"], "orig")) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="/{c['hub']}/">{esc(hub_name)}</a></p></div>
 <section class="col-hero"><div class="wrap col-hero-in"><div>
 <h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
-<ul class="facts"><li><b>{sum(live(ym) for ym, _ in c["items"])}</b> товаров</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
-<p class="hint">Номер на картинке совпадает с номером в нашем Telegram-посте. Можно перейти по кнопке или вбить артикул YM в поиск Маркета.</p></div>
+<ul class="facts"><li>{goods(sum(live(ym) for ym, _ in c["items"]), True)}</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
+<div class="cta"><button class="btn" type="button" data-share hidden>{ic("share")}Поделиться</button></div>
+<p class="hint">Нажмите на сердечко, чтобы сохранить вещь в <a href="/vishlist/">вишлист</a>. Товар можно открыть кнопкой или найти по артикулу YM в поиске Маркета.</p></div>
 {cover(c, "cov big")}</div></section>
 <nav class="jump wrap" aria-label="Номера товаров">{jump}</nav>
 <section><div class="wrap"><ol class="pcs">{items_html}</ol></div></section>
@@ -266,11 +309,15 @@ def build_hub(key):
 {tg_band()}""" + foot()
     write(path, page)
 
-def chips():
+def chips(only=""):
     out = []
     for t, (name, base) in TYPES.items():
+        if only and t != only:
+            continue
         links = "".join(f'<a href="{sec_path(x)}">{esc(x["name"])}</a>' for x in SECTIONS if x["type"] == t)
-        out.append(f'<div class="chip-row"><b>{name}</b>{links}</div>')
+        out.append(f'<div class="chip-row">{"" if only else f"<b>{name}</b>"}{links}</div>')
+    if only:
+        return '<div class="chips">' + "".join(out) + "</div>"
     return '<div class="chips">' + "".join(out) + '<div class="chip-row"><b>Не знаете?</b><a class="hot" href="/chto-podarit/">Подобрать подарок</a></div></div>'
 
 def build_section(sec):
@@ -279,21 +326,21 @@ def build_section(sec):
     if sec["type"] == "povod" and not section_products(sec):
         cols = [c for c in COLS if c.get("povod") == sec["key"]]
         grid = f'<div class="ccs">{"".join(col_card(c) for c in cols)}</div>'
-        cnt = f"{len(cols)} подборок"
+        cnt = f"{len(cols)} {plural(len(cols), 'подборка', 'подборки', 'подборок')}"
         item_ld = None
     else:
         ps = section_products(sec)
         grid = '<ol class="pcs">' + "".join(card(i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps)) + "</ol>"
-        cnt = f"{len(ps)} товаров"
+        cnt = goods(len(ps))
         item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(ps),
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["link"]} for i, p in enumerate(ps)]}
         cols = ([c for c in COLS if sec["key"] in c.get("komu", "").split()] if sec["type"] == "komu" else
                 [c for c in COLS if c.get("povod") == sec["key"]] if sec["type"] == "povod" else [])
-    lds = [crumbs_ld([("Главная", "/"), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
+    lds = [crumbs_ld([("Главная", "/"), (HUBTYPE[sec["type"]][0], TYPES[sec["type"]][1]), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
     faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in sec["faq"])
     related = cols if (sec["type"] != "povod" or item_ld) else []
     page = head(sec["seo_title"], sec["description"], path, lds) + f"""
-<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(tname)}: {esc(sec["name"])}</p></div>
+<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="{TYPES[sec["type"]][1]}">{esc(HUBTYPE[sec["type"]][0])}</a> / {esc(sec["name"])}</p></div>
 <section class="pt"><div class="wrap"><h1>{esc(sec["h1"])}</h1><p class="lead">{esc(sec["lead"])}</p>
 <ul class="facts"><li><b>{cnt}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
 <div class="cta"><a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок по интересам</a></div></div></section>
@@ -337,19 +384,25 @@ def quiz_form():
 
 def write_gifts():
     data = [{"ym": p["ym"], "t": p["title"], "d": DESC.get(p["ym"], ""), "p": p["price"], "r": p.get("rating"), "l": p["link"],
-             "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", "")}
-            for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
+             "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", ""), **({"o": 1} if p.get("out") else {})}
+            for p in PRODUCTS.values() if p["ym"] in DESC]
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
-QUIZ_JS = '<script src="/js/gifts.js" defer></script><script src="/js/quiz.js?v=5" defer></script>'
+def gifts_js():
+    """gifts.js собирается из товаров, метка версии по дате проверки и числу подборок."""
+    import hashlib
+    h = hashlib.md5(json.dumps([PRODUCTS, sorted(DESC.items())], ensure_ascii=False).encode()).hexdigest()[:8]
+    return f'<script src="/js/gifts.js?v={h}" defer></script>'
+
+QUIZ_JS = gifts_js() + f'<script src="{ver("js/quiz.js")}" defer></script>'
 
 def build_quiz():
     path = "/chto-podarit/"
     faq = [("Как работает подбор подарка?", "Вы отвечаете на шесть коротких вопросов, а сайт отбирает вещи, которые подходят получателю, укладываются в бюджет и совпадают с его интересами. То, что у человека уже есть, в результат не попадает."),
-           ("Откуда товары и цены?", "Товары с Яндекс Маркета с рейтингом от 4,6. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
+           ("Откуда товары и цены?", "Это товары с Яндекс Маркета, которые мы отобрали по рейтингу и отзывам. Цены указаны на дату проверки, точную цену и наличие показывает Маркет при переходе по ссылке.")]
     page = head("Что подарить: подбор подарка за 30 секунд по бюджету и интересам | Дизайним", "Ответьте на 6 вопросов: кому подарок, повод, бюджет, интересы и что у человека уже есть. Покажем подходящие подарки с ценами и ссылками на Маркет.", path,
-                [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)]) + f"""
+                [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)], "/img/og/podbor.jpg") + f"""
 <section class="hero"><div class="wrap hero-c"><h1>Что подарить?</h1><p class="lead">Шесть вопросов, и мы покажем подарки, которые подходят именно этому человеку и вашему бюджету.</p>
 {quiz_form()}</div></section>
 <section><div class="wrap"><h2>Или выберите сами</h2>{chips()}</div></section>
@@ -358,35 +411,24 @@ def build_quiz():
 {QUIZ_JS}""" + foot()
     write(path, page)
 
-def build_index():
-    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "url": URL + "/"}
-    faq = [("Как подобрать подарок на сайте?", "Ответьте на шесть вопросов: кому дарите, какой повод, сколько готовы потратить, что человеку нравится и что у него уже есть. Сайт покажет подходящие подарки с ценами и ссылками на Маркет."),
-           ("Сколько стоят подарки?", "Есть подарки до 500 рублей и большие подарки до 40 000 рублей. Цены указаны на дату проверки, точная цена видна на Маркете.")]
-    page = head("Что подарить: подбор подарка за 30 секунд | Дизайним", "Не знаете, что подарить? Ответьте на 6 вопросов: кому, повод, бюджет, интересы и что уже есть. Покажем подарки с ценами и ссылками на Маркет: маме, папе, подруге, коллегам.", "/", [org, faq_ld(faq)]) + f"""
-<section class="hero"><div class="wrap hero-c">
-<h1>Не знаете, что подарить?</h1>
-<p class="lead">Ответьте на шесть вопросов, и мы подберём подарок под человека и ваш бюджет. Займёт полминуты.</p>
-{quiz_form()}</div></section>
-<section><div class="wrap"><h2>Быстрый выбор</h2>{chips()}</div></section>
-<section id="podborki"><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in COLS)}</div></div></section>
-<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
-{tg_band()}
-{QUIZ_JS}""" + foot()
-    write("/", page)
+exec(compile((ROOT / "pages.py").read_text(encoding="utf-8"), "pages.py", "exec"))
 
 def build_static_pages():
     about = head("О проекте Дизайним", "Кто собирает подборки Дизайним, как выбираются товары и откуда берутся цены.", "/o-proekte/") + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / О проекте</p></div>
 <section class="pt"><div class="wrap prose"><h1>О проекте</h1>
-<p>Дизайним собирает подборки вещей для дома и подарков. Мы выбираем товары с хорошим рейтингом и отзывами, проверяем, что их можно заказать, и раскладываем по поводам: подарки коллегам, родителям, на Тайного Санту, декор и всё для уборки.</p>
-<p>У каждого товара в подборке свой номер. Он совпадает с номером на картинке в нашем <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a> и во <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, поэтому понравившуюся вещь легко найти.</p>
+<p>Дизайним собирает подборки вещей для дома и подарков. Мы смотрим на рейтинг и отзывы, проверяем, что их можно заказать, и раскладываем по поводам: подарки коллегам, родителям, на Тайного Санту, декор и всё для уборки.</p>
+<p>У каждого товара в подборке свой номер, понравившуюся вещь легко найти. Новые находки выходят в нашем <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a> и во <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>.</p>
+<h2>Что ещё здесь есть?</h2><p>Подбор подарка из шести вопросов, <a href="/tajnyj-santa/">жеребьёвка Тайного Санты</a> и <a href="/vishlist/">вишлист</a>, которым можно поделиться ссылкой. Всё бесплатно и без регистрации.</p>
+<h2>На чём проект зарабатывает?</h2><p>Ссылки на товары партнёрские: если вы покупаете по ним, Маркет платит нам небольшое вознаграждение. Цена для вас от этого не меняется.</p>
 <h2>Откуда цены?</h2><p>Цены и рейтинги мы записываем в день проверки подборки, дата указана на каждой странице. Маркетплейс может менять цену в любой момент, поэтому точную цену и наличие показывает страница товара при переходе по ссылке.</p>
 </div></section>""" + foot()
     write("/o-proekte/", about)
     conf = head("Конфиденциальность | Дизайним", "Какие данные собирает сайт Дизайним.", "/konfidencialnost/") + """
 <section class="pt"><div class="wrap prose"><h1>Конфиденциальность</h1>
-<p>На сайте нет регистрации и форм, мы не собираем имена, телефоны и адреса.</p>
-<p>Для статистики посещений сайт использует Яндекс Метрику. Она сохраняет файлы cookie и обезличенно учитывает просмотры страниц. Отключить cookie можно в настройках браузера.</p>
+<p>На сайте нет регистрации, мы не собираем имена, телефоны и адреса.</p>
+<p>Вишлист и жеребьёвка Тайного Санты хранятся в вашем браузере. Когда вы делитесь ссылкой, нужные данные зашиты в саму ссылку, на наш сервер они не отправляются. Очистите данные сайта в браузере, и списки удалятся.</p>
+<p>Для статистики посещений сайт использует Яндекс Метрику. Она сохраняет файлы cookie и обезличенно учитывает просмотры страниц. Имена и пожелания в Тайном Санте и вишлисте скрыты от записи Метрики. Отключить cookie можно в настройках браузера.</p>
 <p>При переходе по ссылке на товар вы попадаете на сайт маркетплейса, где действуют его собственные правила обработки данных.</p>
 </div></section>""" + foot()
     write("/konfidencialnost/", conf)
@@ -404,7 +446,8 @@ def build_assets():
             "for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}"
             "k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})"
             f"(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={mid}','ym');"
-            f"ym({mid},'init',{{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true}});\n", encoding="utf-8")
+            f"ym({mid},'init',{{defer:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true}});"
+            f"ym({mid},'hit',location.origin+location.pathname+location.search);\n", encoding="utf-8")
     key = CFG.get("indexnow_key")
     if key:
         (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
@@ -412,7 +455,7 @@ def build_assets():
     sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in PAGES)
     (OUT / "next_publish.txt").write_text((PENDING[0] if PENDING else "") + "\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
-    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Подборки"]
+    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -439,10 +482,16 @@ if __name__ == "__main__":
         build_hub(k)
     for sec in SECTIONS:
         build_section(sec)
+    build_hubs()
+    build_katalog()
+    build_santa()
+    build_vishlist()
+    build_izbrannoe()
     write_gifts()
     build_quiz()
     build_index()
     build_static_pages()
     build_assets()
+    build_rss()
     checks()
     print(f"Собрано: {len(PAGES)} страниц, {len(COLS)} подборок, {sum(len(c['items']) for c in COLS)} товаров")
