@@ -9,7 +9,11 @@ cd "$SRC"
 git fetch -q origin main
 NEW=$(git rev-parse origin/main)
 CUR=$(cat "$SITE/rev.txt" 2>/dev/null || true)
-if [ "$NEW" = "$CUR" ] && [ "${1:-}" != "--force" ]; then exit 0; fi
+# Отложенные подборки: если наступило время из next_publish.txt, пересобираем без нового коммита
+DUE=""
+NEXT=$(head -1 "$SITE/current/next_publish.txt" 2>/dev/null || true)
+if [ -n "$NEXT" ] && [ "$(TZ=Asia/Yekaterinburg date +%Y-%m-%dT%H:%M)" \> "$NEXT" -o "$(TZ=Asia/Yekaterinburg date +%Y-%m-%dT%H:%M)" = "$NEXT" ]; then DUE=1; fi
+if [ "$NEW" = "$CUR" ] && [ "${1:-}" != "--force" ] && [ -z "$DUE" ]; then exit 0; fi
 git reset -q --hard "$NEW"
 git clean -qfdx
 NOW=$(TZ=Asia/Yekaterinburg date +%Y-%m-%dT%H:%M:%S%:z)

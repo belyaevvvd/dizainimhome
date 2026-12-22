@@ -73,7 +73,23 @@ def parse_section(path):
     meta.update(body=body.strip(), faq=[(q.strip(), a.strip()) for q, a in faq])
     return meta
 
-COLS = sorted((parse(p) for p in (ROOT / "content/podborki").glob("*.md")), key=lambda c: (c.get("date", ""), c["slug"]), reverse=True)
+# Отложенная публикация: publish_at: 2026-12-23T18:40 (время Екатеринбурга). До этого момента подборки нет нигде на сайте.
+# PUBLISH_NOW (ISO-время) задаёт «сейчас» для проверки сборки; сервер пересобирает сайт, когда время наступит (deploy/update.sh).
+def _now_ekb():
+    import os
+    from datetime import datetime, timedelta, timezone
+    v = os.environ.get("PUBLISH_NOW")
+    if v:
+        return datetime.fromisoformat(v).astimezone(timezone(timedelta(hours=5))).replace(tzinfo=None)
+    return datetime.now(timezone(timedelta(hours=5))).replace(tzinfo=None)
+NOW_EKB = _now_ekb()
+_ALL_COLS = [parse(p) for p in (ROOT / "content/podborki").glob("*.md")]
+def _due(c):
+    from datetime import datetime
+    v = (c.get("publish_at") or "").strip()
+    return not v or datetime.fromisoformat(v) <= NOW_EKB
+PENDING = sorted(c["publish_at"].strip() for c in _ALL_COLS if not _due(c))
+COLS = sorted((c for c in _ALL_COLS if _due(c)), key=lambda c: (c.get("date", ""), c["slug"]), reverse=True)
 
 SECTIONS = [parse_section(p) for p in sorted((ROOT / "content/razdely").glob("*.md"))]
 TYPES = {"komu": ("Кому", "/komu/"), "budzhet": ("Бюджет", "/budzhet/"), "povod": ("Повод", "/povod/")}
@@ -388,6 +404,7 @@ def build_assets():
         (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /404.html\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
     sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in PAGES)
+    (OUT / "next_publish.txt").write_text((PENDING[0] if PENDING else "") + "\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
     lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
