@@ -234,7 +234,7 @@ def foot():
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. Плюс бесплатные инструменты: подбор подарка, Тайный Санта и вишлист.</p>
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/katalog/">Каталог</a></div>
+<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/podarochnyj-sertifikat/">Подарочный сертификат</a><a href="/pozdravleniya/">Поздравления</a><a href="/katalog/">Каталог</a></div>
 <div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 <nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
@@ -277,8 +277,8 @@ def build_collection(c):
     path = f"/podborki/{c['slug']}/"
     prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"] if live(ym)] or [0]
     items_html = "".join(card(i + 1, ym, t) for i, (ym, t) in enumerate(c["items"]) if live(ym))
-    item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "numberOfItems": len(c["items"]),
-               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": PRODUCTS[ym]["title"], "url": PRODUCTS[ym]["link"]} for i, (ym, _) in enumerate(c["items"])]}
+    item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "numberOfItems": sum(live(ym) for ym, _ in c["items"]),
+               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": PRODUCTS[ym]["title"], "url": PRODUCTS[ym]["link"]} for i, ym in enumerate(y for y, _ in c["items"] if live(y))]}
     hub_name = HUBS[c["hub"]][0]
     lds = [crumbs_ld([("Главная", "/"), (hub_name, f"/{c['hub']}/"), (c["title"], path)]), item_ld]
     if c["faq"]:
@@ -286,7 +286,7 @@ def build_collection(c):
     faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in c["faq"])
     others = [o for o in COLS if o["slug"] != c["slug"]]
     others.sort(key=lambda o: o["hub"] != c["hub"])
-    jump = "".join(f'<a href="#n{i + 1}">{i + 1}</a>' for i in range(len(c["items"])))
+    jump = "".join(f'<a href="#n{i + 1}">{i + 1}</a>' for i, (ym, _) in enumerate(c["items"]) if live(ym))
     page = head(c["seo_title"], c["description"], path, lds, c.get("og") or img(PRODUCTS[next((y for y, _ in c["items"] if live(y)), c["items"][0][0])]["img"], "orig")) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="/{c['hub']}/">{esc(hub_name)}</a></p></div>
 <section class="col-hero"><div class="wrap col-hero-in"><div>
@@ -420,23 +420,25 @@ def build_quiz():
 
 exec(compile((ROOT / "pages.py").read_text(encoding="utf-8"), "pages.py", "exec"))
 exec(compile((ROOT / "tools.py").read_text(encoding="utf-8"), "tools.py", "exec"))
+exec(compile((ROOT / "cards.py").read_text(encoding="utf-8"), "cards.py", "exec"))
 
 def build_static_pages():
-    about = head("О проекте Дизайним", "Кто собирает подборки Дизайним, как выбираются товары и откуда берутся цены.", "/o-proekte/") + f"""
+    about = head("О проекте Дизайним: кто выбирает товары и откуда цены", "Кто собирает подборки Дизайним, как мы выбираем товары, откуда берутся цены и рейтинги и на чём зарабатывает проект.", "/o-proekte/", [crumbs_ld([("Главная", "/"), ("О проекте", "/o-proekte/")])]) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / О проекте</p></div>
 <section class="pt"><div class="wrap prose"><h1>О проекте</h1>
 <p>Дизайним собирает подборки вещей для дома и подарков. Мы смотрим на рейтинг и отзывы, проверяем, что их можно заказать, и раскладываем по поводам: подарки коллегам, родителям, на Тайного Санту, декор и всё для уборки.</p>
 <p>У каждого товара в подборке свой номер, понравившуюся вещь легко найти. Новые находки выходят в нашем <a href="{CFG["telegram"]}" rel="noopener">Telegram-канале</a> и во <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>.</p>
-<h2>Что ещё здесь есть?</h2><p>Подбор подарка из шести вопросов, <a href="/tajnyj-santa/">жеребьёвка Тайного Санты</a> и <a href="/vishlist/">вишлист</a>, которым можно поделиться ссылкой. Всё бесплатно и без регистрации.</p>
+<h2>Что ещё здесь есть?</h2><p>Подбор подарка из шести вопросов, <a href="/tajnyj-santa/">жеребьёвка Тайного Санты</a> и <a href="/vishlist/">вишлист</a>, которым можно поделиться ссылкой. Ещё можно сделать <a href="/podarochnyj-sertifikat/">подарочный сертификат</a> и выбрать <a href="/pozdravleniya/">текст поздравления</a>. Всё бесплатно и без регистрации.</p>
 <h2>На чём проект зарабатывает?</h2><p>Ссылки на товары партнёрские: если вы покупаете по ним, Маркет платит нам небольшое вознаграждение. Цена для вас от этого не меняется.</p>
 <h2>Откуда цены?</h2><p>Цены и рейтинги мы записываем в день проверки подборки, дата указана на каждой странице. Маркетплейс может менять цену в любой момент, поэтому точную цену и наличие показывает страница товара при переходе по ссылке.</p>
 </div></section>""" + foot()
     write("/o-proekte/", about)
-    conf = head("Конфиденциальность | Дизайним", "Какие данные собирает сайт Дизайним.", "/konfidencialnost/") + """
+    conf = head("Конфиденциальность: какие данные видит сайт | Дизайним", "Что хранится в вашем браузере, что видит Яндекс Метрика и почему имена из Тайного Санты и вишлиста не попадают на сервер.", "/konfidencialnost/", [crumbs_ld([("Главная", "/"), ("Конфиденциальность", "/konfidencialnost/")])]) + """
 <section class="pt"><div class="wrap prose"><h1>Конфиденциальность</h1>
 <p>На сайте нет регистрации, мы не собираем имена, телефоны и адреса.</p>
 <p>Вишлист и жеребьёвка Тайного Санты хранятся в вашем браузере. Когда вы делитесь ссылкой, нужные данные зашиты в саму ссылку, на наш сервер они не отправляются. Очистите данные сайта в браузере, и списки удалятся.</p>
-<p>Для статистики посещений сайт использует Яндекс Метрику. Она сохраняет файлы cookie и обезличенно учитывает просмотры страниц. Имена и пожелания в Тайном Санте и вишлисте скрыты от записи Метрики. Отключить cookie можно в настройках браузера.</p>
+<p>Подарочный сертификат собирается прямо на вашем устройстве. Текст с него никуда не отправляется и не сохраняется.</p>
+<p>Для статистики посещений сайт использует Яндекс Метрику. Она сохраняет файлы cookie и обезличенно учитывает просмотры страниц. Имена и пожелания в Тайном Санте, вишлисте и сертификате скрыты от записи Метрики. Отключить cookie можно в настройках браузера.</p>
 <p>При переходе по ссылке на товар вы попадаете на сайт маркетплейса, где действуют его собственные правила обработки данных.</p>
 </div></section>""" + foot()
     write("/konfidencialnost/", conf)
@@ -463,7 +465,7 @@ def build_assets():
     sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in PAGES)
     (OUT / "next_publish.txt").write_text((PENDING[0] if PENDING else "") + "\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
-    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Размеры одежды]({URL}/razmery-odezhdy/): определитель по меркам и таблицы женских, мужских, детских размеров и обуви", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", "", "## Подборки"]
+    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Размеры одежды]({URL}/razmery-odezhdy/): определитель по меркам и таблицы женских, мужских, детских размеров и обуви", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", f"- [Подарочный сертификат]({URL}/podarochnyj-sertifikat/): двенадцать шаблонов, свой текст, скачать PNG или распечатать", f"- [Поздравления]({URL}/pozdravleniya/): короткие тексты по поводу и получателю", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -498,6 +500,8 @@ if __name__ == "__main__":
     build_godovshchiny()
     build_kolco()
     build_razmery()
+    build_sertifikat()
+    build_pozdravleniya()
     write_gifts()
     build_quiz()
     build_index()

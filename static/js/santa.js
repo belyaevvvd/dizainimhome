@@ -121,7 +121,7 @@
     again.addEventListener("click", function () {
       if (!sure) { sure = true; again.textContent = "Точно заново? Старые ссылки станут не нужны"; return; }
       ppl = state.p.slice(); ex = state.ex.slice(); state = null; rows(); out.hidden = true; form.hidden = false;
-      heads("Тайный Санта онлайн", "Поправьте список, если нужно, и проведите жеребьёвку ещё раз.");
+      heads("Тайный Санта: жеребьёвка онлайн", "Поправьте список, если нужно, и проведите жеребьёвку ещё раз.");
     });
     nav.appendChild(all); nav.appendChild(again); out.appendChild(nav);
     out.appendChild(el("p", "q-hint", "Список сохранён в этом браузере. Можно закрыть страницу и вернуться позже."));

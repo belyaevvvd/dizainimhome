@@ -11,6 +11,8 @@
 
 Сборка: `pip install markdown && python3 build.py`.
 
+SEO-проверка собранного сайта: `python3 tools/seo_check.py` (title, description, H1, ссылки и якоря, сироты, sitemap, canonical, JSON-LD, alt). Перед выкладкой должно быть 0 ошибок.
+
 ## Выкладка
 
 Сайт живёт на общем сервере 85.198.81.5 рядом с kurerim.ru, schetomer.ru и sverimobmen.ru. Код в `/opt/dizainimhome-src`, версии в `/var/www/dizainimhome/releases`, nginx смотрит на `/var/www/dizainimhome/current`. Таймер `dizainimhome-update.timer` каждые 15 минут проверяет main, собирает сайт и сообщает Яндексу о новых страницах (IndexNow).
