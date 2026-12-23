@@ -137,7 +137,7 @@
   }
   function ideas(b) {
     var hi = b || 3000, seen = {};
-    return shuffle((window.GIFTS || []).filter(function (g) { return !g.o && g.p <= hi && g.p >= hi * 0.35 && (g.r || 0) >= 4.6 && ["himiya", "uborka-inventar", "igrushki", "pizhama", "hranenie-kuhnya", "stolik"].indexOf(g.v) < 0 && (g.k.indexOf("kollegam") >= 0 || g.k.indexOf("podruge") >= 0 || g.k.indexOf("drugu") >= 0); }))
+    return shuffle((window.GIFTS || []).filter(function (g) { return !g.o && g.p <= hi && g.p >= hi * 0.35 && (g.r || 0) >= 4.6 && ["himiya", "uborka-inventar", "igrushki", "pizhama", "kigurumi", "igra-para", "pamyat", "rostomer", "hranenie-kuhnya", "stolik"].indexOf(g.v) < 0 && (g.k.indexOf("kollegam") >= 0 || g.k.indexOf("podruge") >= 0 || g.k.indexOf("drugu") >= 0); }))
       .sort(function (a, b) { return b.w - a.w; }).filter(function (g) { if (seen[g.v]) return false; seen[g.v] = 1; return true; }).slice(0, 8);
   }
   function date(d) { var m = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "), a = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ""); return a && m[a[2] - 1] ? +a[3] + " " + m[a[2] - 1] : ""; }

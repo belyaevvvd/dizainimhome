@@ -57,7 +57,7 @@
   function pick() {
     var komu = val("komu") || "podruge", povod = val("povod"), budget = parseInt(val("budget"), 10) || 0;
     var likes = vals("interes"), has = vals("est");
-    var kid = val("vozrast"), NO = { k0: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "mashinka", "kukla", "shkatulka", "magnity"], k3: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "magnity"] };
+    var kid = val("vozrast"), NO = { k0: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "mashinka", "kukla", "shkatulka", "magnity", "opyty", "golovolomka", "ferma", "robot", "kopilka", "igra-para", "karta", "antistress", "foto"], k7: ["igra-para"], k3: ["konstruktor", "pazl", "kartina", "nastolnaya-igra", "magnity", "opyty", "golovolomka", "ferma", "igra-para", "foto"] };
     var list = (window.GIFTS || []).filter(function (g) {
       if (g.o || (NO[kid] || []).indexOf(g.v) >= 0) return false;
       if (komu === "sebe") { if (g.k.indexOf("sebe") < 0 && g.n.indexOf("uyut") < 0 && g.n.indexOf("dekor") < 0) return false; }
