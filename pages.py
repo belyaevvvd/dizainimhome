@@ -53,7 +53,8 @@ def build_index():
            ("Сайт что-то продаёт?", "Нет. Мы собираем подборки и получаем вознаграждение от Маркета, если вы покупаете по нашей ссылке. Цена для вас от этого не растёт.")]
     who = "".join(f'<a href="/chto-podarit/#komu={v}">{t}</a>' for v, t in QUIZ_STEPS[0][3])
     pins = "".join(f'<a class="pin {c}" href="/podborki/kuhnya-kak-v-pinterest/#n{n}" aria-label="{t}">{n}</a>' for c, n, t in HERO_PINS)
-    neob = pick(lambda p: p.get("neob") and p["price"] < 7000 and p["vid"] not in ("igrushki", "posuda", "limonnica"), 14, 2)
+    c0 = next((c for c in COLS if c["slug"] == "neobychnye-podarki"), None)
+    neob = [PRODUCTS[y] for y, _ in c0["items"] if live(y)][:14] if c0 else pick(lambda p: p.get("neob") and p["price"] < 7000, 14, 2)
     ng = pick(lambda p: p["price"] <= 1000 and set(p["komu"]) & {"kollegam", "podruge", "drugu"} and p["vid"] != "igrushki" and not set(p["interes"]) & {"turizm", "rybalka", "dacha"}, 12)
     home = pick(lambda p: "sebe" in p["komu"] and p["vid"] not in ("igrushki", "uborka-inventar", "stolik") and p["price"] < 3500, 12, 2)
     kids = pick(lambda p: "rebenku" in p["komu"] and p["vid"] != "stolik", 10, 2)
@@ -69,7 +70,7 @@ def build_index():
 <a class="hh-cap" href="/podborki/kuhnya-kak-v-pinterest/">Смотреть подборку «Кухня как в Pinterest»</a></div></div></section>
 <section class="doors-s"><div class="wrap"><h2>Что здесь можно сделать</h2>{DOORS}</div></section>
 {soon_block()}
-{rail("Необычные подарки", neob, "/katalog/?sort=neob", "Больше необычного")}
+{rail("Необычные подарки", neob, "/podborki/neobychnye-podarki/", "Вся подборка")}
 {rail("Подарки до 1000 рублей", ng, "/budzhet/do-1000/", "Все до 1000 ₽")}
 <section id="podborki"><div class="wrap"><div class="sec-h"><h2>Свежие подборки</h2><a href="/podborki/">Все подборки</a></div><div class="ccs ccs-m">{"".join(col_card(c) for c in COLS[:6])}</div></div></section>
 {rail("Красиво и для дома", home, "/dom/", "Всё для дома")}
