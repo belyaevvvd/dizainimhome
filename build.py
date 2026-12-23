@@ -234,7 +234,7 @@ def foot():
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. Плюс бесплатные инструменты: подбор подарка, Тайный Санта и вишлист.</p>
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
-<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/katalog/">Каталог</a></div>
+<div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/katalog/">Каталог</a></div>
 <div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 <nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
@@ -412,7 +412,7 @@ def build_quiz():
                 [crumbs_ld([("Главная", "/"), ("Что подарить", path)]), faq_ld(faq)], "/img/og/podbor.jpg") + f"""
 <section class="hero"><div class="wrap hero-c"><h1>Что подарить?</h1><p class="lead">Шесть вопросов, и мы покажем подарки, которые подходят именно этому человеку и вашему бюджету.</p>
 {quiz_form()}</div></section>
-<section><div class="wrap"><h2>Или выберите сами</h2>{chips()}</div></section>
+<section><div class="wrap"><h2>Или выберите сами</h2>{chips()}{komu_more()}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</div></div></section>
 {tg_band()}
 {QUIZ_JS}""" + foot()
@@ -463,7 +463,7 @@ def build_assets():
     sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in PAGES)
     (OUT / "next_publish.txt").write_text((PENDING[0] if PENDING else "") + "\n", encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
-    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", "", "## Подборки"]
+    lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Размеры одежды]({URL}/razmery-odezhdy/): определитель по меркам и таблицы женских, мужских, детских размеров и обуви", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -497,6 +497,7 @@ if __name__ == "__main__":
     build_izbrannoe()
     build_godovshchiny()
     build_kolco()
+    build_razmery()
     write_gifts()
     build_quiz()
     build_index()

@@ -75,7 +75,7 @@ def build_index():
 {rail("Красиво и для дома", home, "/dom/", "Всё для дома")}
 <section><div class="wrap"><h2>Сколько готовы потратить?</h2><div class="buds">{bud}</div></div></section>
 {rail("Детям", kids, "/komu/rebenku/", "Подарки ребёнку")}
-<section><div class="wrap"><h2>Маленькие помощники</h2><div class="mini"><a href="/razmer-kolca/"><b>Размер кольца</b><span>Узнать по нитке или приложить кольцо к экрану</span></a><a href="/godovshchiny-svadby/"><b>Годовщина свадьбы</b><span>Какая по счёту, как называется и что подарить</span></a></div></div></section>
+<section><div class="wrap"><h2>Маленькие помощники</h2><div class="mini"><a href="/razmer-kolca/"><b>Размер кольца</b><span>Узнать по нитке или приложить кольцо к экрану</span></a><a href="/godovshchiny-svadby/"><b>Годовщина свадьбы</b><span>Какая по счёту, как называется и что подарить</span></a><a href="/razmery-odezhdy/"><b>Размер одежды</b><span>По меркам в сантиметрах, для взрослых, детей и обуви</span></a></div></div></section>
 <section><div class="wrap"><h2>Какой повод?</h2>{chips("povod")}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2>{faq_html(faq)}</div></section>
 {tg_band()}""" + foot()
@@ -112,6 +112,12 @@ def tile(href, name, ps, note):
     ims = "".join(f'<img src="{img(p["img"], "200x200")}" alt="" loading="lazy" width="200" height="200">' for p in ps[:3])
     return f'<a class="tile" href="{href}"><span class="tile-im">{ims}</span><b>{esc(name)}</b><span class="tile-n">{esc(note)}</span></a>'
 
+KOMU_MORE = [("chto-podarit-babushke", "Бабушке"), ("podarok-uchitelyu", "Учителю"), ("podarok-malchiku-10-let", "Мальчику 10 лет"), ("podarok-devochke-10-let", "Девочке 10 лет")]
+def komu_more():
+    """Получатели, у которых нет своего раздела, а есть подборка."""
+    have = {c["slug"] for c in COLS}
+    return '<div class="chips komu-more"><div class="chip-row"><b>Ещё ищут</b>' + "".join(f'<a href="/podborki/{s}/">{n}</a>' for s, n in KOMU_MORE if s in have) + "</div></div>"
+
 def build_hubs():
     # все подборки
     path = "/podborki/"
@@ -138,7 +144,7 @@ def build_hubs():
             used |= {p["ym"] for p in ps[:3]}
             tiles.append(tile(sec_path(x), x["name"], ps, note))
         write(path, head(f"{h1.rstrip('?')}: идеи с ценами | Дизайним", desc, path, [crumbs_ld([("Главная", "/"), (name, path)])]) + crumbs(("Главная", "/"), (name, "")) + f"""
-<section class="pt"><div class="wrap"><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><div class="tiles">{"".join(tiles)}</div></div></section>
+<section class="pt"><div class="wrap"><h1>{esc(h1)}</h1><p class="lead">{esc(lead)}</p><div class="tiles">{"".join(tiles)}</div>{komu_more() if t == "komu" else ""}</div></section>
 <section class="txt"><div class="wrap prose">{md(text)}</div></section>
 <section><div class="wrap"><h2>Что ещё пригодится</h2>{DOORS}</div></section>
 {tg_band()}""" + foot())
