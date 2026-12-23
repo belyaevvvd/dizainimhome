@@ -28,8 +28,15 @@ def wrap(d, t, font, maxw):
     out.append(line); return out
 def place(c, cut, box, shadow=True, dark=False):
     x, y, w, h = k(*box); im = Image.open(cut).convert('RGBA'); s = min(w / im.width, h / im.height)
+    if s > 1.1:  # мелкая вырезка: увеличиваем нейросетью (upscale.py), растягивание даёт лесенку и мыло
+        big = os.path.splitext(cut)[0] + '.x4.png'
+        if not os.path.exists(big) or Image.open(big).size[0] < im.width * s * 0.98:
+            import subprocess
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'upscale.py'), cut, big,
+                            str(int(max(im.size) * s + 1))], check=True)
+        print(f'{os.path.basename(cut)}: {im.size} мелко, увеличено нейросетью в {s:.1f} раза')
+        im = Image.open(big).convert('RGBA'); s = min(w / im.width, h / im.height)
     im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    if s > 1: im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     px = x + (w - im.width) // 2; py = y + (h - im.height) // 2
     if shadow:
         sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); d = ImageDraw.Draw(sh); ew = int(im.width * 0.8)
