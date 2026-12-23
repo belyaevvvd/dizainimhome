@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "products": {
   "YM13226497": {
    "ym": "YM13226497",
@@ -33,7 +33,8 @@
     "rabota"
    ],
    "vid": "organaizer",
-   "card": "103806275442"
+   "card": "103806275442",
+   "checked": "2026-12-23"
   },
   "YM13226501": {
    "ym": "YM13226501",
@@ -57,7 +58,7 @@
   "YM13226502": {
    "ym": "YM13226502",
    "link": "https://market.yandex.ru/cc/BsgzPm",
-   "price": 448,
+   "price": 447,
    "rating": 4.7,
    "img": "17639124/2a0000019f5ac14a13b647305a63aba25a27",
    "title": "Портативный ультразвуковой увлажнитель воздуха 3в1 с аромадиффузором и RGB-подсветкой для дома",
@@ -72,7 +73,8 @@
     "uyut"
    ],
    "vid": "uvlazhnitel",
-   "card": "5956850507"
+   "card": "5956850507",
+   "checked": "2026-12-23"
   },
   "YM13226503": {
    "ym": "YM13226503",
@@ -89,7 +91,8 @@
     "rabota"
    ],
    "vid": "lampa",
-   "card": "103806308218"
+   "card": "103806308218",
+   "checked": "2026-12-23"
   },
   "YM13226505": {
    "ym": "YM13226505",
@@ -111,13 +114,14 @@
     "rabota"
    ],
    "vid": "termokruzhka",
-   "card": "5733387111"
+   "card": "5733387111",
+   "out": "2026-12-23"
   },
   "YM13226508": {
    "ym": "YM13226508",
    "link": "https://market.yandex.ru/cc/Bsh2KE",
-   "price": 667,
-   "rating": 4.8,
+   "price": 647,
+   "rating": 4.9,
    "img": "22984464/picfc0f3d84792dc026f6f4c9dee9e08e4f",
    "title": "Плед с рукавами Павлинка 100х115 Три кота желтый детский мягкий пушистый",
    "komu": [
@@ -132,13 +136,14 @@
    ],
    "vid": "pled",
    "card": "5702519536",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226509": {
    "ym": "YM13226509",
    "link": "https://market.yandex.ru/cc/Bsh382",
-   "price": 969,
-   "rating": 4.8,
+   "price": 967,
+   "rating": 4.9,
    "img": "22065462/picd57d666c5c31adc2c4b7e79a5ad93d68",
    "title": "Настольная светодиодная лампа 2 панели, 7 Вт 40 LED аккумуляторная с часами календарем термометром",
    "komu": [
@@ -152,7 +157,8 @@
     "tekhnika"
    ],
    "vid": "lampa",
-   "card": "229143202308579328"
+   "card": "229143202308579328",
+   "checked": "2026-12-23"
   },
   "YM13226511": {
    "ym": "YM13226511",
@@ -172,13 +178,14 @@
     "tekhnika"
    ],
    "vid": "uvlazhnitel",
-   "card": "4696516169"
+   "card": "4696516169",
+   "checked": "2026-12-23"
   },
   "YM13226512": {
    "ym": "YM13226512",
    "link": "https://market.yandex.ru/cc/Bsh3h8",
-   "price": 2056,
-   "rating": 4.6,
+   "price": 2050,
+   "rating": 5.0,
    "img": "17919307/2a0000019f454da2beb346ac316f228f80ff",
    "title": "Подставка для ноутбука складная с охлаждением и подсветкой, с регулировкой по высоте и поворотом на 360",
    "komu": [
@@ -192,12 +199,13 @@
     "tekhnika"
    ],
    "vid": "podstavka",
-   "card": "6026977150"
+   "card": "6026977150",
+   "checked": "2026-12-23"
   },
   "YM13226514": {
    "ym": "YM13226514",
    "link": "https://market.yandex.ru/cc/Bsh3zZ",
-   "price": 2034,
+   "price": 2028,
    "rating": 4.6,
    "img": "16405360/2a0000019bb5ea6fe39850fd96ca8308cfff",
    "title": "Беспроводная зарядка KP EXCLUSIVE, 3 в 1, для iPhone, AirPods, Apple Watch",
@@ -214,13 +222,14 @@
     "tekhnika"
    ],
    "vid": "zaryadka",
-   "card": "103668566524"
+   "card": "103668566524",
+   "checked": "2026-12-23"
   },
   "YM13226515": {
    "ym": "YM13226515",
    "link": "https://market.yandex.ru/cc/Bsh4Ni",
-   "price": 2663,
-   "rating": 4.8,
+   "price": 2636,
+   "rating": 4.9,
    "img": "17779303/2a0000019e6c6aded899cba5c5d0b8132905",
    "title": "BOGGE NeckEasy массажер для шеи и плеч, спины, для ног",
    "komu": [
@@ -234,7 +243,8 @@
     "otdyh"
    ],
    "vid": "massazher",
-   "card": "103589658011"
+   "card": "103589658011",
+   "checked": "2026-12-23"
   },
   "YM13226516": {
    "ym": "YM13226516",
@@ -254,13 +264,14 @@
     "otdyh"
    ],
    "vid": "massazher",
-   "card": "4472335105"
+   "card": "4472335105",
+   "checked": "2026-12-23"
   },
   "YM13226569": {
    "ym": "YM13226569",
    "link": "https://market.yandex.ru/cc/BshegG",
-   "price": 2568,
-   "rating": 4.7,
+   "price": 2552,
+   "rating": 4.8,
    "img": "18797433/picc50976b38a0319e329795faa7f606305",
    "title": "Грелка для рук электрическая Ocoopa UT2s Mini, серая",
    "komu": [
@@ -275,7 +286,8 @@
    ],
    "vid": "grelka",
    "card": "103654735232",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226598": {
    "ym": "YM13226598",
@@ -294,7 +306,8 @@
     "rabota"
    ],
    "vid": "ezhednevnik",
-   "card": "5904882633"
+   "card": "5904882633",
+   "out": "2026-12-23"
   },
   "YM13226601": {
    "ym": "YM13226601",
@@ -313,13 +326,14 @@
     "tekhnika"
    ],
    "vid": "zaryadka",
-   "card": "102193832879"
+   "card": "102193832879",
+   "checked": "2026-12-23"
   },
   "YM13226634": {
    "ym": "YM13226634",
    "link": "https://market.yandex.ru/cc/BsiPPy",
-   "price": 715,
-   "rating": 4.8,
+   "price": 659,
+   "rating": 5.0,
    "img": "13448948/pic1b6d76ab91b5689577b4416ffc8b10a9",
    "title": "Елочная игрушка Козочка Лола с козленком 13 см, стекло, Winter Deco",
    "komu": [
@@ -333,12 +347,13 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "232834155938033664"
+   "card": "232834155938033664",
+   "checked": "2026-12-23"
   },
   "YM13226635": {
    "ym": "YM13226635",
    "link": "https://market.yandex.ru/cc/BsiPgR",
-   "price": 405,
+   "price": 408,
    "rating": 4.8,
    "img": "21622784/picb107bb18052a2c883362cdaeee3d214c",
    "title": "Стеклянная новогодняя елочная игрушка UltraMarin Ежик, 8×6×5 см",
@@ -353,13 +368,14 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "6216250632"
+   "card": "6216250632",
+   "checked": "2026-12-23"
   },
   "YM13226636": {
    "ym": "YM13226636",
    "link": "https://market.yandex.ru/cc/BsiPy8",
-   "price": 653,
-   "rating": 5.0,
+   "price": 650,
+   "rating": 4.9,
    "img": "16699368/2a00000199a47d416f546e32243312e941e3",
    "title": "Елочное украшение ручная роспись Снегирь 7,4 см",
    "komu": [
@@ -373,13 +389,14 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "102296313904"
+   "card": "102296313904",
+   "checked": "2026-12-23"
   },
   "YM13226637": {
    "ym": "YM13226637",
    "link": "https://market.yandex.ru/cc/BsiQJK",
-   "price": 471,
-   "rating": 4.8,
+   "price": 453,
+   "rating": 4.9,
    "img": "12634861/2a000001922414ea827091707db00f114608",
    "title": "Коллекция стеклянных елочных шаров Брызги Шампанского 3,5 см, 16 шт, Winter Deco",
    "komu": [
@@ -393,12 +410,13 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "102466537776"
+   "card": "102466537776",
+   "checked": "2026-12-23"
   },
   "YM13226638": {
    "ym": "YM13226638",
    "link": "https://market.yandex.ru/cc/BsiQYp",
-   "price": 751,
+   "price": 704,
    "rating": 5.0,
    "img": "16388639/2a000001971cecc503942d54c62808055a86",
    "title": "Винтажный елочный шар Bardolino 10 см, стекло, Kaemingk",
@@ -413,12 +431,13 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "4404278088"
+   "card": "4404278088",
+   "checked": "2026-12-23"
   },
   "YM13226639": {
    "ym": "YM13226639",
    "link": "https://market.yandex.ru/cc/BsiQvD",
-   "price": 755,
+   "price": 752,
    "rating": 4.8,
    "img": "20420123/pic6adc54f7c639105d23bcfa1b4a0ec232",
    "title": "Стеклянная елочная игрушка UltraMarin Ретро магнитола, 9×6 см",
@@ -433,7 +452,8 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "248791097063972864"
+   "card": "248791097063972864",
+   "checked": "2026-12-23"
   },
   "YM13226640": {
    "ym": "YM13226640",
@@ -473,12 +493,13 @@
    ],
    "vid": "igrushki",
    "card": "233225618333192192",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226642": {
    "ym": "YM13226642",
    "link": "https://market.yandex.ru/cc/BsiRoo",
-   "price": 979,
+   "price": 878,
    "rating": 5.0,
    "img": "18234312/2a0000019982c48401685f625b8be6160bb7",
    "title": "Елочная игрушка Птица Кардинал 11 см, 4 шт, клипса, Winter Deco",
@@ -494,12 +515,13 @@
    ],
    "vid": "igrushki",
    "card": "4680775060",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226643": {
    "ym": "YM13226643",
    "link": "https://market.yandex.ru/cc/BsiS7K",
-   "price": 551,
+   "price": 490,
    "rating": 4.8,
    "img": "12217350/2a000001962022b0a61a4667cc6c6e7b14ef",
    "title": "Елочное украшение Птичка Сероголовая 12 см, 2 шт, клипса, Kaemingk",
@@ -514,7 +536,8 @@
     "dekor"
    ],
    "vid": "igrushki",
-   "card": "103760476803"
+   "card": "103760476803",
+   "checked": "2026-12-23"
   },
   "YM13226644": {
    "ym": "YM13226644",
@@ -538,7 +561,7 @@
   "YM13226645": {
    "ym": "YM13226645",
    "link": "https://market.yandex.ru/cc/BsiSiT",
-   "price": 1536,
+   "price": 1534,
    "rating": 4.8,
    "img": "20963225/picfe5fd4a70542dbf5bfda264713f8fd61",
    "title": "Стеклянная елочная игрушка UltraMarin Щелкунчик, 14×7×5 см",
@@ -554,7 +577,8 @@
    ],
    "vid": "igrushki",
    "card": "6216250631",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226653": {
    "ym": "YM13226653",
@@ -574,7 +598,8 @@
     "tekhnika"
    ],
    "vid": "kolonka",
-   "card": "6216827683"
+   "card": "6216827683",
+   "checked": "2026-12-23"
   },
   "YM13226655": {
    "ym": "YM13226655",
@@ -596,12 +621,13 @@
     "tekhnika"
    ],
    "vid": "kolonka",
-   "card": "6216543700"
+   "card": "6216543700",
+   "checked": "2026-12-23"
   },
   "YM13226656": {
    "ym": "YM13226656",
    "link": "https://market.yandex.ru/cc/Bsicnf",
-   "price": 5587,
+   "price": 5577,
    "rating": 4.8,
    "img": "19758428/picdd055df12921c28b3059462a6cd92778",
    "title": "Аэрогриль DEMIAND LEOCRISP DK-2500 Wi-Fi 6 л с управлением через приложение, 8 программ",
@@ -614,7 +640,8 @@
     "tekhnika"
    ],
    "vid": "aerogril",
-   "card": "103538833241"
+   "card": "103538833241",
+   "checked": "2026-12-23"
   },
   "YM13226657": {
    "ym": "YM13226657",
@@ -632,7 +659,8 @@
     "tekhnika"
    ],
    "vid": "aerogril",
-   "card": "102216859212"
+   "card": "102216859212",
+   "checked": "2026-12-23"
   },
   "YM13226658": {
    "ym": "YM13226658",
@@ -649,7 +677,8 @@
     "kukhnya"
    ],
    "vid": "multivarka",
-   "card": "103747200755"
+   "card": "103747200755",
+   "checked": "2026-12-23"
   },
   "YM13226662": {
    "ym": "YM13226662",
@@ -724,7 +753,8 @@
     "tekhnika"
    ],
    "vid": "pylesos",
-   "card": "5724575853"
+   "card": "5724575853",
+   "checked": "2026-12-23"
   },
   "YM13226670": {
    "ym": "YM13226670",
@@ -748,8 +778,8 @@
   "YM13226671": {
    "ym": "YM13226671",
    "link": "https://market.yandex.ru/cc/Bsimbv",
-   "price": 7926,
-   "rating": 4.7,
+   "price": 17779,
+   "rating": 5.0,
    "img": "14688699/2a00000196f1a4175c07158d916a300d2d37",
    "title": "Журнальный столик с Винни-Пухом, 33×33×45 см",
    "komu": [
@@ -764,12 +794,13 @@
    ],
    "vid": "stolik",
    "card": "5951034943",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226672": {
    "ym": "YM13226672",
    "link": "https://market.yandex.ru/cc/Bsimqa",
-   "price": 6363,
+   "price": 6259,
    "rating": 4.7,
    "img": "3689399/2a00000195658fa3c08d3bac14a4cc98f159",
    "title": "Напольный столик Сквидвард с подносом, 28×29×100 см",
@@ -785,13 +816,14 @@
    ],
    "vid": "stolik",
    "card": "248326714982645760",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226673": {
    "ym": "YM13226673",
    "link": "https://market.yandex.ru/cc/Bsin6M",
-   "price": 6311,
-   "rating": 4.7,
+   "price": 6242,
+   "rating": 5.0,
    "img": "12485547/2a000001960f31318be7a83ad7b5d8dbcb5b",
    "title": "Журнальный столик с плоской головой Джерри",
    "komu": [
@@ -806,7 +838,8 @@
    ],
    "vid": "stolik",
    "card": "4710932523",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226674": {
    "ym": "YM13226674",
@@ -831,7 +864,7 @@
   "YM13226675": {
    "ym": "YM13226675",
    "link": "https://market.yandex.ru/cc/BsinXP",
-   "price": 5755,
+   "price": 5675,
    "rating": 5.0,
    "img": "15285180/2a0000019893e5eb4c9104e94db1541b5910",
    "title": "Журнальный столик Hello Kitty, высота 45 см",
@@ -847,7 +880,8 @@
    ],
    "vid": "stolik",
    "card": "5881999791",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13226677": {
    "ym": "YM13226677",
@@ -867,13 +901,14 @@
     "dekor"
    ],
    "vid": "stolik",
-   "card": "4743915964"
+   "card": "4743915964",
+   "checked": "2026-12-23"
   },
   "YM13226684": {
    "ym": "YM13226684",
    "link": "https://market.yandex.ru/cc/Bsitrd",
-   "price": 4739,
-   "rating": null,
+   "price": 4687,
+   "rating": 4.9,
    "img": "23241018/picdbc1de230c5cdf3b1fa169433282e8d9",
    "title": "Умная колонка Яндекс Станция Лайт 2 без часов, фиолетовая",
    "komu": [
@@ -889,7 +924,8 @@
     "tekhnika"
    ],
    "vid": "kolonka",
-   "card": "4524694352"
+   "card": "4524694352",
+   "checked": "2026-12-23"
   },
   "YM13226815": {
    "ym": "YM13226815",
@@ -907,13 +943,14 @@
     "uborka"
    ],
    "vid": "shvabra",
-   "card": "103807432210"
+   "card": "103807432210",
+   "checked": "2026-12-23"
   },
   "YM13226818": {
    "ym": "YM13226818",
    "link": "https://market.yandex.ru/cc/BskfQN",
-   "price": 869,
-   "rating": 4.8,
+   "price": 868,
+   "rating": 4.7,
    "img": "23152512/pic33ab8dd9e00a43fa68a52145fa92a476",
    "title": "Очиститель для ванной антиналет STRONG BATHROOM, 1 л",
    "komu": [
@@ -923,13 +960,14 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "102793229371"
+   "card": "102793229371",
+   "checked": "2026-12-23"
   },
   "YM13226821": {
    "ym": "YM13226821",
    "link": "https://market.yandex.ru/cc/Bskfbi",
-   "price": 289,
-   "rating": 4.6,
+   "price": 304,
+   "rating": 4.7,
    "img": "16442410/picc4a6eae1b3c60662840a1a79a9230f1f",
    "title": "Спрей-пена от известковых отложений Антиизвесть Wellroom, 600 мл",
    "komu": [
@@ -939,12 +977,13 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "102943129832"
+   "card": "102943129832",
+   "checked": "2026-12-23"
   },
   "YM13226822": {
    "ym": "YM13226822",
    "link": "https://market.yandex.ru/cc/Bskfoz",
-   "price": 289,
+   "price": 288,
    "rating": 4.6,
    "img": "17863628/pic862e6df5da829b05086b0159fb520f4e",
    "title": "Спрей-пена для ковров, мебели и текстиля Антипятна Wellroom, 600 мл",
@@ -955,13 +994,14 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "6114425082"
+   "card": "6114425082",
+   "checked": "2026-12-23"
   },
   "YM13226823": {
    "ym": "YM13226823",
    "link": "https://market.yandex.ru/cc/BskfzM",
-   "price": 241,
-   "rating": 4.8,
+   "price": 240,
+   "rating": 4.5,
    "img": "20929558/pic7fc7f09e567f07d454bd99a79b26b0ca",
    "title": "Антижир для кухни, плит и духовок LAVR, 400 мл",
    "komu": [
@@ -971,13 +1011,14 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "226584295454711808"
+   "card": "226584295454711808",
+   "checked": "2026-12-23"
   },
   "YM13226824": {
    "ym": "YM13226824",
    "link": "https://market.yandex.ru/cc/BskgFh",
-   "price": 206,
-   "rating": 4.8,
+   "price": 197,
+   "rating": 4.9,
    "img": "20957029/pic678640005e6d2e0ab815dad1479b5e82",
    "title": "Пенный очиститель стекол и зеркал LAVR for home, 400 мл",
    "komu": [
@@ -987,13 +1028,14 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "103775495364"
+   "card": "103775495364",
+   "checked": "2026-12-23"
   },
   "YM13226825": {
    "ym": "YM13226825",
    "link": "https://market.yandex.ru/cc/BskgRR",
-   "price": 952,
-   "rating": 4.7,
+   "price": 833,
+   "rating": 4.9,
    "img": "20428795/2a0000019e6c02133233aef43723d414a72a",
    "title": "Кислородный пятновыводитель Елизар, 3 кг",
    "komu": [
@@ -1003,12 +1045,13 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "103570910932"
+   "card": "103570910932",
+   "checked": "2026-12-23"
   },
   "YM13226826": {
    "ym": "YM13226826",
    "link": "https://market.yandex.ru/cc/Bskgdg",
-   "price": 1829,
+   "price": 1716,
    "rating": 4.8,
    "img": "18734736/pic03c1c3ce3bdba39695e86748707b32cb",
    "title": "Компактный ручной отпариватель для одежды Steemy, белый",
@@ -1023,12 +1066,13 @@
     "uborka"
    ],
    "vid": "otparivatel",
-   "card": "4863166521"
+   "card": "4863166521",
+   "checked": "2026-12-23"
   },
   "YM13229057": {
    "ym": "YM13229057",
    "link": "https://market.yandex.ru/cc/BtD6dF",
-   "price": 2960,
+   "price": 2952,
    "rating": 4.8,
    "img": "20237254/2a0000019e4d35d40d1bf4ef7325f9369024",
    "title": "Спиннинг Maximus RESIDENT JIG 244M, 2,44 м, тест 7–28 г, штекерный",
@@ -1043,12 +1087,13 @@
    ],
    "vid": "spinning",
    "reviews": 176,
-   "card": "103524149621"
+   "card": "103524149621",
+   "checked": "2026-12-23"
   },
   "YM13229064": {
    "ym": "YM13229064",
    "link": "https://market.yandex.ru/cc/BtD8Lt",
-   "price": 4573,
+   "price": 4552,
    "rating": 4.9,
    "img": "16136863/2a0000019960e1485296a0b84bc41d2a198a",
    "title": "Катушка безынерционная Maximus Bankai 3000, 8+1 подшипник",
@@ -1063,7 +1108,8 @@
    ],
    "vid": "katushka",
    "reviews": 19,
-   "card": "4570312853"
+   "card": "4570312853",
+   "checked": "2026-12-23"
   },
   "YM13229073": {
    "ym": "YM13229073",
@@ -1102,12 +1148,13 @@
    ],
    "vid": "yashchik",
    "reviews": 22,
-   "card": "102347327803"
+   "card": "102347327803",
+   "checked": "2026-12-23"
   },
   "YM13229071": {
    "ym": "YM13229071",
    "link": "https://market.yandex.ru/cc/BtDAG6",
-   "price": 1431,
+   "price": 1425,
    "rating": 4.9,
    "img": "1865543/pic112a46a83a8552e1fb780d8bdbd702a4",
    "title": "Ящик рыболовный ударопрочный «Трофей» для снастей, три полки",
@@ -1122,12 +1169,13 @@
    ],
    "vid": "yashchik",
    "reviews": 503,
-   "card": "4335345656"
+   "card": "4335345656",
+   "checked": "2026-12-23"
   },
   "YM13229075": {
    "ym": "YM13229075",
    "link": "https://market.yandex.ru/cc/BtDB46",
-   "price": 17906,
+   "price": 17860,
    "rating": 4.8,
    "img": "22106218/pic855b00815c0951d69211695d479dc616",
    "title": "Палатка на надувном каркасе, 5 мест, двухслойная",
@@ -1141,7 +1189,8 @@
    ],
    "vid": "palatka",
    "reviews": 169,
-   "card": "5706309194"
+   "card": "5706309194",
+   "checked": "2026-12-23"
   },
   "YM13229080": {
    "ym": "YM13229080",
@@ -1160,7 +1209,8 @@
    ],
    "vid": "palatka",
    "reviews": 138,
-   "card": "4511633196"
+   "card": "4511633196",
+   "checked": "2026-12-23"
   },
   "YM13229081": {
    "ym": "YM13229081",
@@ -1179,7 +1229,8 @@
    ],
    "vid": "palatka",
    "reviews": 29,
-   "card": "5006500506"
+   "card": "5006500506",
+   "checked": "2026-12-23"
   },
   "YM13229082": {
    "ym": "YM13229082",
@@ -1198,12 +1249,13 @@
    ],
    "vid": "spalnik",
    "reviews": 82,
-   "card": "5739701327"
+   "card": "5739701327",
+   "checked": "2026-12-23"
   },
   "YM13229083": {
    "ym": "YM13229083",
    "link": "https://market.yandex.ru/cc/BtDD9M",
-   "price": 5307,
+   "price": 5266,
    "rating": 4.9,
    "img": "20779238/pic138b1d75d1f0894c0f7b1ffabbebd65c",
    "title": "Спальный мешок Naturehike U350S до −17 °C, 1,7 кг, собирается в двухместный",
@@ -1217,7 +1269,8 @@
    ],
    "vid": "spalnik",
    "reviews": 132,
-   "card": "102266121828"
+   "card": "102266121828",
+   "checked": "2026-12-23"
   },
   "YM13229086": {
    "ym": "YM13229086",
@@ -1236,12 +1289,13 @@
    ],
    "vid": "gorelka",
    "reviews": 396,
-   "card": "103380265730"
+   "card": "103380265730",
+   "checked": "2026-12-23"
   },
   "YM13229087": {
    "ym": "YM13229087",
    "link": "https://market.yandex.ru/cc/BtDEdA",
-   "price": 1130,
+   "price": 1206,
    "rating": 4.9,
    "img": "11354694/2a00000192a07ab70f899f9f0aa65015e9de",
    "title": "Газовая горелка туристическая с пьезоподжигом и регулятором пламени",
@@ -1255,7 +1309,8 @@
    ],
    "vid": "gorelka",
    "reviews": 27,
-   "card": "103285837615"
+   "card": "103285837615",
+   "checked": "2026-12-23"
   },
   "YM13229088": {
    "ym": "YM13229088",
@@ -1275,7 +1330,8 @@
    "vid": "gorelka",
    "reviews": 130,
    "card": "102681978296",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13229090": {
    "ym": "YM13229090",
@@ -1293,12 +1349,13 @@
    ],
    "vid": "gazonokosilka",
    "reviews": 18,
-   "card": "4997813950"
+   "card": "4997813950",
+   "checked": "2026-12-23"
   },
   "YM13229093": {
    "ym": "YM13229093",
    "link": "https://market.yandex.ru/cc/BtDGYW",
-   "price": 7575,
+   "price": 7556,
    "rating": 4.6,
    "img": "17754668/picd706c8db448664fbcbdda28f26ce55d8",
    "title": "Газонокосилка электрическая «Полесад» ГК-1800Э, 1800 Вт, ширина скашивания 32 см",
@@ -1311,7 +1368,8 @@
    ],
    "vid": "gazonokosilka",
    "reviews": 219,
-   "card": "103613192406"
+   "card": "103613192406",
+   "checked": "2026-12-23"
   },
   "YM13229094": {
    "ym": "YM13229094",
@@ -1329,7 +1387,8 @@
    ],
    "vid": "gazonokosilka",
    "reviews": 21,
-   "card": "4998701154"
+   "card": "4998701154",
+   "checked": "2026-12-23"
   },
   "YM13229097": {
    "ym": "YM13229097",
@@ -1347,7 +1406,8 @@
    ],
    "vid": "trimmer",
    "reviews": 447,
-   "card": "103767417365"
+   "card": "103767417365",
+   "checked": "2026-12-23"
   },
   "YM13229098": {
    "ym": "YM13229098",
@@ -1365,12 +1425,13 @@
    ],
    "vid": "trimmer",
    "reviews": 155,
-   "card": "103579452882"
+   "card": "103579452882",
+   "checked": "2026-12-23"
   },
   "YM13229099": {
    "ym": "YM13229099",
    "link": "https://market.yandex.ru/cc/BtDJZn",
-   "price": 7207,
+   "price": 7186,
    "rating": 4.7,
    "img": "22316614/pic08f9f381e407d0e3c0f3bc4e7e27265c",
    "title": "Мангал Dukke переносной разборный с крышкой, сталь 4 мм",
@@ -1385,7 +1446,8 @@
    ],
    "vid": "mangal",
    "reviews": 102,
-   "card": "4559447810"
+   "card": "4559447810",
+   "checked": "2026-12-23"
   },
   "YM13229100": {
    "ym": "YM13229100",
@@ -1409,7 +1471,7 @@
   "YM13229101": {
    "ym": "YM13229101",
    "link": "https://market.yandex.ru/cc/BtDKPi",
-   "price": 1426,
+   "price": 1422,
    "rating": 4.9,
    "img": "19302002/2a0000019ff57198b4c7af9796e14614da8a",
    "title": "Мангал «Сибирский пикник» разборный, 53×24×16,5 см",
@@ -1424,12 +1486,13 @@
    ],
    "vid": "mangal",
    "reviews": 372,
-   "card": "103050675042"
+   "card": "103050675042",
+   "checked": "2026-12-23"
   },
   "YM13229109": {
    "ym": "YM13229109",
    "link": "https://market.yandex.ru/cc/BtDMug",
-   "price": 6630,
+   "price": 6614,
    "rating": 4.9,
    "img": "17990065/2a0000019b5db23f24418ca62e17ef6e9403",
    "title": "Кресло карповое CARP PRO Torus с подлокотниками",
@@ -1445,12 +1508,13 @@
    ],
    "vid": "kreslo",
    "reviews": 61,
-   "card": "103199622545"
+   "card": "103199622545",
+   "checked": "2026-12-23"
   },
   "YM13229112": {
    "ym": "YM13229112",
    "link": "https://market.yandex.ru/cc/BtDNKR",
-   "price": 2592,
+   "price": 2597,
    "rating": 4.9,
    "img": "20807752/picb7e21292abc3e1a3a9b60262a3f1af29",
    "title": "Стул складной туристический",
@@ -1466,12 +1530,13 @@
    ],
    "vid": "kreslo",
    "reviews": 234,
-   "card": "103711055727"
+   "card": "103711055727",
+   "checked": "2026-12-23"
   },
   "YM13229114": {
    "ym": "YM13229114",
    "link": "https://market.yandex.ru/cc/BtDNgz",
-   "price": 1333,
+   "price": 1331,
    "rating": 4.8,
    "img": "5234026/pic88b562aaec683bb88c79a3413f139717",
    "title": "Фонарь налобный аккумуляторный GOOD2GO с магнитом и индикатором заряда",
@@ -1487,12 +1552,13 @@
    ],
    "vid": "fonar",
    "reviews": 793,
-   "card": "4342148229"
+   "card": "4342148229",
+   "checked": "2026-12-23"
   },
   "YM13229117": {
    "ym": "YM13229117",
    "link": "https://market.yandex.ru/cc/BtDP3Y",
-   "price": 1086,
+   "price": 1130,
    "rating": 4.8,
    "img": "20477850/pic9ea521ce4da63865be66844265622c09",
    "title": "Термос с кружкой MIKU 510 мл, вакуумный, нержавеющая сталь",
@@ -1508,7 +1574,8 @@
    ],
    "vid": "termos",
    "reviews": 281,
-   "card": "4571934720"
+   "card": "4571934720",
+   "checked": "2026-12-23"
   },
   "YM13241339": {
    "ym": "YM13241339",
@@ -1529,7 +1596,8 @@
    ],
    "vid": "lampa",
    "card": "4794240285",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241340": {
    "ym": "YM13241340",
@@ -1549,7 +1617,8 @@
    ],
    "vid": "massazher",
    "card": "4732630108",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241343": {
    "ym": "YM13241343",
@@ -1567,7 +1636,8 @@
     "tekhnika"
    ],
    "vid": "fen",
-   "card": "102328320443"
+   "card": "102328320443",
+   "checked": "2026-12-23"
   },
   "YM13241344": {
    "ym": "YM13241344",
@@ -1586,12 +1656,13 @@
     "dekor"
    ],
    "vid": "shkatulka",
-   "card": "103187011272"
+   "card": "103187011272",
+   "checked": "2026-12-23"
   },
   "YM13241346": {
    "ym": "YM13241346",
    "link": "https://market.yandex.ru/cc/BtdHnW",
-   "price": 2036,
+   "price": 2035,
    "rating": 4.8,
    "img": "5246132/2a0000018df921c4bd360b79ccd8b945219e",
    "title": "Шкатулка \"Музыкальная Балерина\", комод с ящиками, зеркало, бархат, 5 отделений",
@@ -1606,7 +1677,8 @@
    ],
    "vid": "shkatulka",
    "card": "102822752244",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241347": {
    "ym": "YM13241347",
@@ -1627,7 +1699,8 @@
    ],
    "vid": "nochnik",
    "card": "6215337057",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241351": {
    "ym": "YM13241351",
@@ -1646,7 +1719,8 @@
     "uyut"
    ],
    "vid": "pled",
-   "card": "103155133539"
+   "card": "103155133539",
+   "checked": "2026-12-23"
   },
   "YM13241352": {
    "ym": "YM13241352",
@@ -1665,7 +1739,8 @@
     "uyut"
    ],
    "vid": "massazher",
-   "card": "4669509129"
+   "card": "4669509129",
+   "checked": "2026-12-23"
   },
   "YM13241353": {
    "ym": "YM13241353",
@@ -1685,7 +1760,8 @@
    ],
    "vid": "myagkaya-igrushka",
    "card": "102578522959",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241354": {
    "ym": "YM13241354",
@@ -1705,7 +1781,8 @@
    ],
    "vid": "myagkaya-igrushka",
    "card": "4422573699",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241355": {
    "ym": "YM13241355",
@@ -1725,12 +1802,13 @@
     "otdyh"
    ],
    "vid": "termokruzhka",
-   "card": "103198228740"
+   "card": "103198228740",
+   "checked": "2026-12-23"
   },
   "YM13241356": {
    "ym": "YM13241356",
    "link": "https://market.yandex.ru/cc/BtdMz6",
-   "price": 1611,
+   "price": 1592,
    "rating": 4.8,
    "img": "23226855/pic0f54fe3fa0b1a2b57fede39010ee67d0",
    "title": "Подарочный медведь \"Розы\" с LED-гирляндой в прозрачной коробке",
@@ -1743,7 +1821,8 @@
     "dekor"
    ],
    "vid": "dekor",
-   "card": "6058626316"
+   "card": "6058626316",
+   "checked": "2026-12-23"
   },
   "YM13243664": {
    "ym": "YM13243664",
@@ -1764,7 +1843,8 @@
     "dekor"
    ],
    "vid": "svecha",
-   "card": "103810384009"
+   "card": "103810384009",
+   "checked": "2026-12-23"
   },
   "YM13243748": {
    "ym": "YM13243748",
@@ -1786,7 +1866,8 @@
     "uyut"
    ],
    "vid": "kruzhka",
-   "card": "103648180976"
+   "card": "103648180976",
+   "checked": "2026-12-23"
   },
   "YM13243681": {
    "ym": "YM13243681",
@@ -1804,7 +1885,8 @@
     "kukhnya"
    ],
    "vid": "tekstil-kuhnya",
-   "card": "5220864040"
+   "card": "5220864040",
+   "checked": "2026-12-23"
   },
   "YM13243694": {
    "ym": "YM13243694",
@@ -1821,7 +1903,8 @@
     "kukhnya"
    ],
    "vid": "doska",
-   "card": "242897517665087488"
+   "card": "242897517665087488",
+   "checked": "2026-12-23"
   },
   "YM13243703": {
    "ym": "YM13243703",
@@ -1842,7 +1925,8 @@
     "kukhnya"
    ],
    "vid": "melnica",
-   "card": "5873822900"
+   "card": "5873822900",
+   "checked": "2026-12-23"
   },
   "YM13243709": {
    "ym": "YM13243709",
@@ -1861,7 +1945,8 @@
     "kukhnya"
    ],
    "vid": "fartuk",
-   "card": "103816772103"
+   "card": "103816772103",
+   "checked": "2026-12-23"
   },
   "YM13243715": {
    "ym": "YM13243715",
@@ -1883,7 +1968,8 @@
     "rabota"
    ],
    "vid": "termokruzhka",
-   "card": "5008335092"
+   "card": "5008335092",
+   "checked": "2026-12-23"
   },
   "YM13243722": {
    "ym": "YM13243722",
@@ -1903,7 +1989,8 @@
     "uyut"
    ],
    "vid": "pled",
-   "card": "101989933771"
+   "card": "101989933771",
+   "checked": "2026-12-23"
   },
   "YM13244128": {
    "ym": "YM13244128",
@@ -1919,13 +2006,14 @@
     "uborka"
    ],
    "vid": "himiya",
-   "card": "102940164735"
+   "card": "102940164735",
+   "checked": "2026-12-23"
   },
   "YM13244172": {
    "ym": "YM13244172",
    "link": "https://market.yandex.ru/cc/Btog6c",
-   "price": 164,
-   "rating": 4.8,
+   "price": 166,
+   "rating": 5.0,
    "img": "14464463/2a0000019910848d310769c6dc218f35c455",
    "title": "Узкая щётка для швов и щелей «Рыжий Кот»",
    "komu": [
@@ -1935,7 +2023,8 @@
     "uborka"
    ],
    "vid": "uborka-inventar",
-   "card": "103280662194"
+   "card": "103280662194",
+   "checked": "2026-12-23"
   },
   "YM13244146": {
    "ym": "YM13244146",
@@ -1951,7 +2040,8 @@
     "uborka"
    ],
    "vid": "uborka-inventar",
-   "card": "6256096740"
+   "card": "6256096740",
+   "checked": "2026-12-23"
   },
   "YM13241486": {
    "ym": "YM13241486",
@@ -1968,7 +2058,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "103181676378"
+   "card": "103181676378",
+   "checked": "2026-12-23"
   },
   "YM13241493": {
    "ym": "YM13241493",
@@ -1985,7 +2076,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "102579020635"
+   "card": "102579020635",
+   "checked": "2026-12-23"
   },
   "YM13241610": {
    "ym": "YM13241610",
@@ -2004,7 +2096,8 @@
     "kukhnya"
    ],
    "vid": "maslenka",
-   "card": "103318196488"
+   "card": "103318196488",
+   "checked": "2026-12-23"
   },
   "YM13241613": {
    "ym": "YM13241613",
@@ -2023,7 +2116,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "5035656191"
+   "card": "5035656191",
+   "checked": "2026-12-23"
   },
   "YM13241614": {
    "ym": "YM13241614",
@@ -2041,7 +2135,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "4511192337"
+   "card": "4511192337",
+   "checked": "2026-12-23"
   },
   "YM13241491": {
    "ym": "YM13241491",
@@ -2057,7 +2152,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "101796489796"
+   "card": "101796489796",
+   "checked": "2026-12-23"
   },
   "YM13241494": {
    "ym": "YM13241494",
@@ -2073,7 +2169,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "101913020527"
+   "card": "101913020527",
+   "checked": "2026-12-23"
   },
   "YM13241487": {
    "ym": "YM13241487",
@@ -2090,7 +2187,8 @@
     "kukhnya"
    ],
    "vid": "hranenie-kuhnya",
-   "card": "102406324092"
+   "card": "102406324092",
+   "checked": "2026-12-23"
   },
   "YM13241498": {
    "ym": "YM13241498",
@@ -2110,7 +2208,8 @@
     "kukhnya"
    ],
    "vid": "magnity",
-   "card": "5849561510"
+   "card": "5849561510",
+   "checked": "2026-12-23"
   },
   "YM13241633": {
    "ym": "YM13241633",
@@ -2130,7 +2229,8 @@
     "kukhnya"
    ],
    "vid": "limonnica",
-   "card": "102218892508"
+   "card": "102218892508",
+   "checked": "2026-12-23"
   },
   "YM13241630": {
    "ym": "YM13241630",
@@ -2149,12 +2249,13 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "4605332120"
+   "card": "4605332120",
+   "checked": "2026-12-23"
   },
   "YM13241631": {
    "ym": "YM13241631",
    "link": "https://market.yandex.ru/cc/BtiVrL",
-   "price": 557,
+   "price": 655,
    "rating": 4.9,
    "img": "11771522/pic244b8692210d6afdd13bde0d5dbe51f2",
    "title": "Рифлёные стаканы Pragma Rugam, 2 шт. по 430 мл",
@@ -2169,7 +2270,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "103678950571"
+   "card": "103678950571",
+   "checked": "2026-12-23"
   },
   "YM13241629": {
    "ym": "YM13241629",
@@ -2188,7 +2290,8 @@
     "kukhnya"
    ],
    "vid": "maslenka",
-   "card": "103553418580"
+   "card": "103553418580",
+   "checked": "2026-12-23"
   },
   "YM13241635": {
    "ym": "YM13241635",
@@ -2209,7 +2312,8 @@
    ],
    "vid": "limonnica",
    "card": "103833499461",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241638": {
    "ym": "YM13241638",
@@ -2229,7 +2333,8 @@
    ],
    "vid": "posuda",
    "card": "103578944987",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241637": {
    "ym": "YM13241637",
@@ -2250,7 +2355,8 @@
    ],
    "vid": "posuda",
    "card": "103775334271",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241632": {
    "ym": "YM13241632",
@@ -2270,7 +2376,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "103186779846"
+   "card": "103186779846",
+   "checked": "2026-12-23"
   },
   "YM13241671": {
    "ym": "YM13241671",
@@ -2290,7 +2397,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "6175301796"
+   "card": "6175301796",
+   "checked": "2026-12-23"
   },
   "YM13241659": {
    "ym": "YM13241659",
@@ -2309,13 +2417,14 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "103199032803"
+   "card": "103199032803",
+   "checked": "2026-12-23"
   },
   "YM13241670": {
    "ym": "YM13241670",
    "link": "https://market.yandex.ru/cc/Btj3HU",
-   "price": 669,
-   "rating": 4.8,
+   "price": 667,
+   "rating": 5.0,
    "img": "20036630/2a0000019df2f49cc3eae08302c7327c80a5",
    "title": "Молочник из керамики в крапинку, 290 мл",
    "komu": [
@@ -2328,7 +2437,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "102598098633"
+   "card": "102598098633",
+   "checked": "2026-12-23"
   },
   "YM13241673": {
    "ym": "YM13241673",
@@ -2347,13 +2457,14 @@
     "kukhnya"
    ],
    "vid": "tekstil-kuhnya",
-   "card": "5979047384"
+   "card": "5979047384",
+   "checked": "2026-12-23"
   },
   "YM13241656": {
    "ym": "YM13241656",
    "link": "https://market.yandex.ru/cc/BtiqXc",
-   "price": 663,
-   "rating": 4.6,
+   "price": 670,
+   "rating": 4.9,
    "img": "12219175/2a0000019a164e25f32ac232457359dce6c7",
    "title": "Салфетка сервировочная Tkano с вышитым бантиком",
    "komu": [
@@ -2366,7 +2477,8 @@
     "kukhnya"
    ],
    "vid": "tekstil-kuhnya",
-   "card": "4656255986"
+   "card": "4656255986",
+   "checked": "2026-12-23"
   },
   "YM13241657": {
    "ym": "YM13241657",
@@ -2386,12 +2498,13 @@
    ],
    "vid": "posuda",
    "card": "6008904253",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241658": {
    "ym": "YM13241658",
    "link": "https://market.yandex.ru/cc/BtirGf",
-   "price": 266,
+   "price": 326,
    "rating": 4.7,
    "img": "16435911/2a00000199f116cdd2283109a7c9c9abe214",
    "title": "Высокие столовые свечи, жёлтые, 4 шт.",
@@ -2406,7 +2519,8 @@
     "dekor"
    ],
    "vid": "svecha",
-   "card": "4710016253"
+   "card": "4710016253",
+   "checked": "2026-12-23"
   },
   "YM13241674": {
    "ym": "YM13241674",
@@ -2426,7 +2540,8 @@
    ],
    "vid": "posuda",
    "card": "5736492738",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13241676": {
    "ym": "YM13241676",
@@ -2448,13 +2563,14 @@
     "uyut"
    ],
    "vid": "kruzhka",
-   "card": "103033653037"
+   "card": "103033653037",
+   "checked": "2026-12-23"
   },
   "YM13241677": {
    "ym": "YM13241677",
    "link": "https://market.yandex.ru/cc/Btj5JK",
-   "price": 1429,
-   "rating": 4.9,
+   "price": 1428,
+   "rating": 5.0,
    "img": "15521812/2a00000199b97962594036ecee4d88c2a3a0",
    "title": "Тарелка «Времена года» с волнистым краем, терракот",
    "komu": [
@@ -2466,7 +2582,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "4694094460"
+   "card": "4694094460",
+   "checked": "2026-12-23"
   },
   "YM13241679": {
    "ym": "YM13241679",
@@ -2484,7 +2601,8 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "101467438421"
+   "card": "101467438421",
+   "checked": "2026-12-23"
   },
   "YM13241680": {
    "ym": "YM13241680",
@@ -2503,13 +2621,14 @@
     "kukhnya"
    ],
    "vid": "posuda",
-   "card": "4301010195"
+   "card": "4301010195",
+   "checked": "2026-12-23"
   },
   "YM13241681": {
    "ym": "YM13241681",
    "link": "https://market.yandex.ru/cc/Btj6NB",
-   "price": 651,
-   "rating": 4.8,
+   "price": 621,
+   "rating": 4.7,
    "img": "22097366/picd003387ec20d45cc98748fe2cc5dd99c",
    "title": "Кухонные полотенца YERRNA, хлопок, 4 шт.",
    "komu": [
@@ -2521,7 +2640,8 @@
     "kukhnya"
    ],
    "vid": "tekstil-kuhnya",
-   "card": "5906325947"
+   "card": "5906325947",
+   "checked": "2026-12-23"
   },
   "YM13241661": {
    "ym": "YM13241661",
@@ -2541,7 +2661,8 @@
     "kukhnya"
    ],
    "vid": "doska",
-   "card": "102183883732"
+   "card": "102183883732",
+   "checked": "2026-12-23"
   },
   "YM13246798": {
    "ym": "YM13246798",
@@ -2562,7 +2683,8 @@
    ],
    "vid": "konstruktor",
    "card": "103570951838",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246799": {
    "ym": "YM13246799",
@@ -2579,7 +2701,8 @@
    ],
    "vid": "konstruktor",
    "card": "232803360133578752",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246806": {
    "ym": "YM13246806",
@@ -2599,13 +2722,14 @@
    ],
    "vid": "nastolnaya-igra",
    "card": "4308755344",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246807": {
    "ym": "YM13246807",
    "link": "https://market.yandex.ru/cc/BtroNc",
-   "price": 1234,
-   "rating": 4.8,
+   "price": 1233,
+   "rating": 4.9,
    "img": "17924656/2a0000019eb85eec6fd3eb1f63a302e04ed3",
    "title": "Ночник-проектор «Робот» со звёздным небом",
    "komu": [
@@ -2617,12 +2741,13 @@
    ],
    "vid": "nochnik",
    "card": "5737288238",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246808": {
    "ym": "YM13246808",
    "link": "https://market.yandex.ru/cc/BtroY6",
-   "price": 548,
+   "price": 547,
    "rating": 4.7,
    "img": "12591611/2a00000195a4339ffdeb590d2d7d5b038512",
    "title": "Ночник-проектор «Космонавт» со звёздным небом",
@@ -2638,7 +2763,8 @@
    ],
    "vid": "nochnik",
    "card": "103822177450",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246810": {
    "ym": "YM13246810",
@@ -2657,7 +2783,8 @@
     "dekor"
    ],
    "vid": "shkatulka",
-   "card": "249517522062569472"
+   "card": "249517522062569472",
+   "checked": "2026-12-23"
   },
   "YM13246811": {
    "ym": "YM13246811",
@@ -2680,7 +2807,8 @@
     "uyut"
    ],
    "vid": "chaj",
-   "card": "4978829594"
+   "card": "4978829594",
+   "checked": "2026-12-23"
   },
   "YM13246812": {
    "ym": "YM13246812",
@@ -2701,12 +2829,13 @@
    ],
    "vid": "multitul",
    "card": "103060958642",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246813": {
    "ym": "YM13246813",
    "link": "https://market.yandex.ru/cc/BtrpSC",
-   "price": 942,
+   "price": 941,
    "rating": 4.9,
    "img": "12371932/2a00000195ebf3eb35136461bd79f9fb49a2",
    "title": "Мультитул с молотком в чехле, 14 см",
@@ -2722,7 +2851,8 @@
    ],
    "vid": "multitul",
    "card": "4298175899",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246817": {
    "ym": "YM13246817",
@@ -2743,12 +2873,13 @@
    ],
    "vid": "girlyanda",
    "card": "102816694788",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246819": {
    "ym": "YM13246819",
    "link": "https://market.yandex.ru/cc/Btrpx2",
-   "price": 745,
+   "price": 744,
    "rating": 4.8,
    "img": "15282130/2a00000197d4b17e0f3e71b2683422659d84",
    "title": "Органайзер для косметики и мелочей с ящиками, белый",
@@ -2762,7 +2893,8 @@
     "dekor"
    ],
    "vid": "organaizer",
-   "card": "4498341350"
+   "card": "4498341350",
+   "checked": "2026-12-23"
   },
   "YM13246820": {
    "ym": "YM13246820",
@@ -2783,12 +2915,13 @@
     "dekor"
    ],
    "vid": "svecha",
-   "card": "226071919424872448"
+   "card": "226071919424872448",
+   "checked": "2026-12-23"
   },
   "YM13246821": {
    "ym": "YM13246821",
    "link": "https://market.yandex.ru/cc/BtrqKj",
-   "price": 723,
+   "price": 722,
    "rating": 4.9,
    "img": "19857898/pica62366feaa70796a8697f78c84544e56",
    "title": "Деревянный пазл с рамкой Vintage Puzzle Posters",
@@ -2806,12 +2939,13 @@
    ],
    "vid": "pazl",
    "card": "4559424709",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246824": {
    "ym": "YM13246824",
    "link": "https://market.yandex.ru/cc/BtrqXA",
-   "price": 901,
+   "price": 890,
    "rating": 4.9,
    "img": "20197730/2a0000019d19f45dd22660ad4e317ef1acf6",
    "title": "Фотоальбом Brauberg на 200 фото 10×15",
@@ -2825,7 +2959,8 @@
     "dekor"
    ],
    "vid": "fotoalbom",
-   "card": "5138894633"
+   "card": "5138894633",
+   "checked": "2026-12-23"
   },
   "YM13246826": {
    "ym": "YM13246826",
@@ -2844,12 +2979,13 @@
     "dekor"
    ],
    "vid": "kosmetichka",
-   "card": "102493340769"
+   "card": "102493340769",
+   "checked": "2026-12-23"
   },
   "YM13246827": {
    "ym": "YM13246827",
    "link": "https://market.yandex.ru/cc/BtrqnU",
-   "price": 1036,
+   "price": 1037,
    "rating": 4.9,
    "img": "11763878/pic7dcb5e3f8170a58a7d7656a482505ef8",
    "title": "Женская пижама «Базовая коллекция»",
@@ -2863,7 +2999,8 @@
     "uyut"
    ],
    "vid": "pizhama",
-   "card": "228420100879892480"
+   "card": "228420100879892480",
+   "checked": "2026-12-23"
   },
   "YM13246829": {
    "ym": "YM13246829",
@@ -2885,7 +3022,8 @@
    ],
    "vid": "kartina",
    "card": "231730765627736064",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246831": {
    "ym": "YM13246831",
@@ -2902,7 +3040,8 @@
    ],
    "vid": "mashinka",
    "card": "4606780078",
-   "neob": 1
+   "neob": 1,
+   "out": "2026-12-23"
   },
   "YM13246832": {
    "ym": "YM13246832",
@@ -2918,12 +3057,13 @@
     "otdyh"
    ],
    "vid": "kukla",
-   "card": "103627483632"
+   "card": "103627483632",
+   "checked": "2026-12-23"
   },
   "YM13246834": {
    "ym": "YM13246834",
    "link": "https://market.yandex.ru/cc/BtrreV",
-   "price": 825,
+   "price": 1577,
    "rating": 5.0,
    "img": "20438864/2a0000019d91e6e318d894fd5768720fb2fb",
    "title": "Плюшевая обезьяна-подушка, 80 см",
@@ -2937,7 +3077,8 @@
    ],
    "vid": "myagkaya-igrushka",
    "card": "5625481156",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246836": {
    "ym": "YM13246836",
@@ -2953,7 +3094,8 @@
     "otdyh"
    ],
    "vid": "ryukzak",
-   "card": "103151486675"
+   "card": "103151486675",
+   "checked": "2026-12-23"
   },
   "YM13246837": {
    "ym": "YM13246837",
@@ -2976,12 +3118,13 @@
     "turizm"
    ],
    "vid": "powerbank",
-   "card": "4757821133"
+   "card": "4757821133",
+   "checked": "2026-12-23"
   },
   "YM13246839": {
    "ym": "YM13246839",
    "link": "https://market.yandex.ru/cc/Btrs8A",
-   "price": 1018,
+   "price": 1019,
    "rating": 5.0,
    "img": "17779303/2a0000019f2ce909c2334d44dcc49340094f",
    "title": "Настольные часы с термометром и гигрометром, белые",
@@ -2997,7 +3140,8 @@
     "rabota"
    ],
    "vid": "chasy",
-   "card": "5912375769"
+   "card": "5912375769",
+   "checked": "2026-12-23"
   },
   "YM13246840": {
    "ym": "YM13246840",
@@ -3018,7 +3162,8 @@
     "kukhnya"
    ],
    "vid": "kruzhka",
-   "card": "4640673246"
+   "card": "4640673246",
+   "checked": "2026-12-23"
   },
   "YM13246842": {
    "ym": "YM13246842",
@@ -3039,7 +3184,8 @@
     "kukhnya"
    ],
    "vid": "kruzhka",
-   "card": "4300703115"
+   "card": "4300703115",
+   "checked": "2026-12-23"
   },
   "YM13246843": {
    "ym": "YM13246843",
@@ -3061,7 +3207,8 @@
     "uyut"
    ],
    "vid": "chaj",
-   "card": "103318317995"
+   "card": "103318317995",
+   "checked": "2026-12-23"
   },
   "YM13246844": {
    "ym": "YM13246844",
@@ -3080,12 +3227,13 @@
     "turizm"
    ],
    "vid": "mangal-nabor",
-   "card": "103821936593"
+   "card": "103821936593",
+   "checked": "2026-12-23"
   },
   "YM13246845": {
    "ym": "YM13246845",
    "link": "https://market.yandex.ru/cc/BtrsyP",
-   "price": 1332,
+   "price": 1331,
    "rating": 4.8,
    "img": "5234026/pic88b562aaec683bb88c79a3413f139717",
    "title": "Налобный аккумуляторный фонарь с магнитом и индикатором заряда",
@@ -3100,7 +3248,8 @@
     "dacha"
    ],
    "vid": "fonar",
-   "card": "4342148229"
+   "card": "4342148229",
+   "checked": "2026-12-23"
   },
   "YM13246846": {
    "ym": "YM13246846",
@@ -3118,7 +3267,8 @@
     "rabota"
    ],
    "vid": "koshelek",
-   "card": "4734404157"
+   "card": "4734404157",
+   "checked": "2026-12-23"
   },
   "YM13246847": {
    "ym": "YM13246847",
@@ -3137,7 +3287,8 @@
     "uyut"
    ],
    "vid": "korzina",
-   "card": "5219624412"
+   "card": "5219624412",
+   "checked": "2026-12-23"
   },
   "YM13246848": {
    "ym": "YM13246848",
@@ -3155,12 +3306,13 @@
     "dekor"
    ],
    "vid": "dekor",
-   "card": "4328455347"
+   "card": "4328455347",
+   "checked": "2026-12-23"
   },
   "YM13246851": {
    "ym": "YM13246851",
    "link": "https://market.yandex.ru/cc/Btrtfx",
-   "price": 491,
+   "price": 492,
    "rating": 4.9,
    "img": "11520282/2a0000018e7ba5e6e93a4c238c9d77b0b929",
    "title": "Искусственные пионы, букет 50 см, розовые",
@@ -3174,7 +3326,8 @@
     "dekor"
    ],
    "vid": "dekor",
-   "card": "102895058700"
+   "card": "102895058700",
+   "checked": "2026-12-23"
   },
   "YM13246854": {
    "ym": "YM13246854",
@@ -3194,7 +3347,8 @@
    ],
    "vid": "poster",
    "card": "6143378007",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246858": {
    "ym": "YM13246858",
@@ -3214,7 +3368,8 @@
    ],
    "vid": "poster",
    "card": "4708923951",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-23"
   },
   "YM13246860": {
    "ym": "YM13246860",
@@ -3232,12 +3387,13 @@
     "dekor"
    ],
    "vid": "chasy",
-   "card": "103188775369"
+   "card": "103188775369",
+   "checked": "2026-12-23"
   },
   "YM13246862": {
    "ym": "YM13246862",
    "link": "https://market.yandex.ru/cc/BtrubM",
-   "price": 1678,
+   "price": 1675,
    "rating": 4.9,
    "img": "12225808/2a00000194ed223c804458738ee0539c0f7f",
    "title": "Набор автомобилиста с огнетушителем",
@@ -3251,12 +3407,13 @@
     "tekhnika"
    ],
    "vid": "avto",
-   "card": "6114889883"
+   "card": "6114889883",
+   "checked": "2026-12-23"
   },
   "YM13246863": {
    "ym": "YM13246863",
    "link": "https://market.yandex.ru/cc/Btrun7",
-   "price": 420,
+   "price": 415,
    "rating": 5.0,
    "img": "12503234/2a0000019b118161b5707c6ca0ef46289600",
    "title": "Магнитные шахматы «Золотая сказка», 19×19 см",
@@ -3270,7 +3427,8 @@
     "otdyh"
    ],
    "vid": "nastolnaya-igra",
-   "card": "4699838385"
+   "card": "4699838385",
+   "checked": "2026-12-23"
   },
   "YM13246867": {
    "ym": "YM13246867",
@@ -3291,7 +3449,8 @@
     "rabota"
    ],
    "vid": "butylka",
-   "card": "5047815843"
+   "card": "5047815843",
+   "checked": "2026-12-23"
   },
   "YM13247603": {
    "ym": "YM13247603",
@@ -3966,6 +4125,66 @@
    "vid": "nochnik",
    "card": "6267186981",
    "neob": 1
+  },
+  "YM13247661": {
+   "ym": "YM13247661",
+   "link": "https://market.yandex.ru/cc/Btz2mA",
+   "price": 554,
+   "rating": 4.8,
+   "img": "20276372/2a0000019f2c80d99487c4d8a07da6b82828",
+   "title": "Ежедневник в стиле Хобоничи. Сочные вишни (А6, недельная разметка, датированный на 2027 год)",
+   "komu": [
+    "kollegam",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "rabota"
+   ],
+   "vid": "ezhednevnik",
+   "card": "5904882636",
+   "checked": "2026-12-23"
+  },
+  "YM13247663": {
+   "ym": "YM13247663",
+   "link": "https://market.yandex.ru/cc/Btz3Rm",
+   "price": 450,
+   "rating": 4.7,
+   "img": "13526260/2a000001985e1f88697e8137e623ad5fe1f8",
+   "title": "Термокружка для кофе Good Sale, 510 мл, черная, нержавеющая сталь, с силиконовой вставкой",
+   "komu": [
+    "kollegam",
+    "pape",
+    "podruge",
+    "muzhu",
+    "drugu",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "rabota"
+   ],
+   "vid": "termokruzhka",
+   "card": "103666623240",
+   "checked": "2026-12-23"
+  },
+  "YM13247664": {
+   "ym": "YM13247664",
+   "link": "https://market.yandex.ru/cc/Btz3tW",
+   "price": 1192,
+   "rating": 4.7,
+   "img": "4397559/2a00000199dd84237a3be2246878ccf32faf",
+   "title": "Машинка на пульте управления, внедорожник-вездеход на радиоуправлении, красный",
+   "komu": [
+    "rebenku"
+   ],
+   "interes": [
+    "tekhnika"
+   ],
+   "vid": "mashinka",
+   "card": "4704183199",
+   "checked": "2026-12-23"
   }
  }
 }
