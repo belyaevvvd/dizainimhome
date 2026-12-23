@@ -5,7 +5,7 @@
   var q = $("q"), k = $("f-k"), p = $("f-p"), n = $("f-n"), s = $("f-s");
   function norm(t) { return t.toLowerCase().replace(/ё/g, "е"); }
   var items = Array.prototype.map.call(ul.children, function (li, i) {
-    return { li: li, i: i, t: norm(li.querySelector("h3").textContent), k: " " + li.getAttribute("data-k") + " ", n: " " + li.getAttribute("data-n") + " ", p: +li.getAttribute("data-p"), r: +li.getAttribute("data-r") };
+    return { li: li, i: i, t: norm(li.querySelector("h3").textContent), k: " " + li.getAttribute("data-k") + " ", n: " " + li.getAttribute("data-n") + " ", p: +li.getAttribute("data-p"), r: +li.getAttribute("data-r"), w: li.hasAttribute("data-w") ? 1 : 0 };
   });
   // простая основа слова: «кружки» найдёт «кружка»
   function stem(w) { return w.length > 4 ? w.slice(0, w.length > 6 ? -2 : -1) : w; }
@@ -23,7 +23,7 @@
   }
   function sort() {
     var v = s.value;
-    items.slice().sort(function (a, b) { return v === "p" ? a.p - b.p : v === "-p" ? b.p - a.p : v === "-r" ? b.r - a.r || a.i - b.i : a.i - b.i; }).forEach(function (x) { ul.appendChild(x.li); });
+    items.slice().sort(function (a, b) { return v === "p" ? a.p - b.p : v === "-p" ? b.p - a.p : v === "-r" ? b.r - a.r || a.i - b.i : v === "neob" ? b.w - a.w || a.i - b.i : a.i - b.i; }).forEach(function (x) { ul.appendChild(x.li); });
   }
   var u = new URLSearchParams(location.search);
   if (location.hash === "#poisk") q.focus({ preventScroll: true });

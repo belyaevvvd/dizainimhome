@@ -23,12 +23,12 @@ def faq_html(qa):
 def gift_li(p, eager=False):
     """Компактная карточка: главная, каталог. Сердечко добавляет app.js по data-ym."""
     r = f'<span>★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
-    data = f' data-k="{" ".join(p.get("komu", []))}" data-n="{" ".join(p.get("interes", []))}" data-p="{p["price"]}" data-r="{p.get("rating") or 0}"'
+    data = f' data-k="{" ".join(p.get("komu", []))}" data-n="{" ".join(p.get("interes", []))}" data-p="{p["price"]}" data-r="{p.get("rating") or 0}"{" data-w" if p.get("neob") else ""}'
     return f"""<li class="gift" data-ym="{p["ym"]}"{data}><a class="gift-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "300x400")}" alt="{esc(p["title"])}" width="300" height="400" loading="{"eager" if eager else "lazy"}"></a><h3>{esc(p["title"])}</h3><p class="gift-meta"><b>{rub(p["price"])}</b>{r}</p><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></li>"""
 
 def pick(cond, n, per=1):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and live(p["ym"]) and (p.get("rating") or 0) >= 4.6 and p.get("vid") != "himiya" and cond(p)]
-    ps.sort(key=lambda p: (-(p.get("rating") or 0), p["ym"]))
+    ps.sort(key=lambda p: (wow(p), -(p.get("rating") or 0), p["ym"]))
     return cap_kinds(ps, per)[:n]
 
 def rail(title, ps, href, more):
@@ -53,6 +53,7 @@ def build_index():
            ("Сайт что-то продаёт?", "Нет. Мы собираем подборки и получаем вознаграждение от Маркета, если вы покупаете по нашей ссылке. Цена для вас от этого не растёт.")]
     who = "".join(f'<a href="/chto-podarit/#komu={v}">{t}</a>' for v, t in QUIZ_STEPS[0][3])
     pins = "".join(f'<a class="pin {c}" href="/podborki/kuhnya-kak-v-pinterest/#n{n}" aria-label="{t}">{n}</a>' for c, n, t in HERO_PINS)
+    neob = pick(lambda p: p.get("neob") and p["price"] < 7000 and p["vid"] not in ("igrushki", "posuda", "limonnica"), 14, 2)
     ng = pick(lambda p: p["price"] <= 1000 and set(p["komu"]) & {"kollegam", "podruge", "drugu"} and p["vid"] != "igrushki" and not set(p["interes"]) & {"turizm", "rybalka", "dacha"}, 12)
     home = pick(lambda p: "sebe" in p["komu"] and p["vid"] not in ("igrushki", "uborka-inventar", "stolik") and p["price"] < 3500, 12, 2)
     kids = pick(lambda p: "rebenku" in p["komu"] and p["vid"] != "stolik", 10, 2)
@@ -68,6 +69,7 @@ def build_index():
 <a class="hh-cap" href="/podborki/kuhnya-kak-v-pinterest/">Смотреть подборку «Кухня как в Pinterest»</a></div></div></section>
 <section class="doors-s"><div class="wrap"><h2>Что здесь можно сделать</h2>{DOORS}</div></section>
 {soon_block()}
+{rail("Необычные подарки", neob, "/katalog/?sort=neob", "Больше необычного")}
 {rail("Подарки до 1000 рублей", ng, "/budzhet/do-1000/", "Все до 1000 ₽")}
 <section id="podborki"><div class="wrap"><div class="sec-h"><h2>Свежие подборки</h2><a href="/podborki/">Все подборки</a></div><div class="ccs ccs-m">{"".join(col_card(c) for c in COLS[:6])}</div></div></section>
 {rail("Красиво и для дома", home, "/dom/", "Всё для дома")}
@@ -144,7 +146,7 @@ def build_hubs():
 def build_katalog():
     path = "/katalog/"
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and live(p["ym"])]
-    ps = sorted(ps, key=lambda p: (p.get("vid") == "himiya", -(p.get("rating") or 0), p["ym"]))
+    ps = sorted(ps, key=lambda p: (p.get("vid") == "himiya", wow(p), -(p.get("rating") or 0), p["ym"]))
     # чередуем типы вещей, чтобы рядом не стояло десять ёлочных шаров
     groups, order = {}, []
     for p in ps:
@@ -162,7 +164,7 @@ def build_katalog():
 <label><span>Кому</span><select id="f-k"><option value="">Всем</option>{komu}</select></label>
 <label><span>Бюджет</span><select id="f-p"><option value="">Любой</option><option value="500">до 500 ₽</option><option value="1000">до 1000 ₽</option><option value="3000">до 3000 ₽</option><option value="10000">до 10 000 ₽</option></select></label>
 <label><span>Что любит</span><select id="f-n"><option value="">Неважно</option>{inter}</select></label>
-<label><span>Сначала</span><select id="f-s"><option value="">вперемешку</option><option value="p">дешевле</option><option value="-p">дороже</option><option value="-r">с высоким рейтингом</option></select></label></div>
+<label><span>Сначала</span><select id="f-s"><option value="">вперемешку</option><option value="neob">необычные</option><option value="p">дешевле</option><option value="-p">дороже</option><option value="-r">с высоким рейтингом</option></select></label></div>
 <p class="flt-n"><span id="cnt" aria-live="polite">{goods(len(order))}</span>, цены на {ru_date(CHECKED)}</p>
 <ul class="gifts g4" id="kat">{"".join(gift_li(p, i < 4) for i, p in enumerate(order))}</ul>
 <div class="res-empty" id="none" hidden><h2>Ничего не нашлось</h2><p>Попробуйте слово короче или снимите часть фильтров. Если нужен подарок под конкретного человека, поможет <a href="/chto-podarit/">подбор из шести вопросов</a>.</p></div></div></section>

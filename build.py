@@ -137,12 +137,17 @@ def cap_kinds(ps, n):
             out.append(p)
     return out
 
+# Типичные подарки, которые есть везде: в разделах, рейлах, опроснике и Тайном Санте идут последними. Поле neob:1 у товара поднимает его наверх.
+TYPICAL = {"kruzhka", "svecha", "pled", "tekstil-kuhnya", "doska", "chaj", "termokruzhka", "organaizer", "podstavka", "kosmetichka", "butylka", "ezhednevnik", "lampa", "zaryadka", "chasy", "hranenie-kuhnya", "uborka-inventar"}
+def wow(p):
+    return 0 if p.get("neob") else 2 if p.get("vid") in TYPICAL else 1
+
 def mixkey(sec, p):
     """Порядок в разделе: сначала вещи, которые подходят именно этому человеку (меньше адресатов), внутри свой порядок у каждого раздела,
     чтобы разделы не начинались с одних и тех же товаров. Слабый рейтинг уходит вниз."""
     import hashlib
     h = int(hashlib.md5((sec["key"] + p["ym"]).encode()).hexdigest()[:6], 16)
-    return ((p.get("rating") or 4.6) < 4.6, len(p.get("komu", [])) // 2 if sec["type"] == "komu" else 0, h)
+    return ((p.get("rating") or 4.6) < 4.6, wow(p), len(p.get("komu", [])) // 2 if sec["type"] == "komu" else 0, h)
 
 def section_products(sec):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
@@ -385,7 +390,7 @@ def quiz_form():
 LP, IP = "https://market.yandex.ru/cc/", "https://avatars.mds.yandex.net/get-mpic/"  # общие начала ссылок и фото: файл вдвое легче
 def write_gifts():
     data = [{"ym": p["ym"], "t": p["title"], "p": p["price"], "r": p.get("rating"), "l": p["link"],
-             "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", ""), **({"o": 1} if p.get("out") else {})}
+             "i": img(p["img"], "300x400"), "k": p.get("komu", []), "n": p.get("interes", []), "v": p.get("vid", ""), "w": 2 - wow(p), **({"o": 1} if p.get("out") else {})}
             for p in PRODUCTS.values() if p["ym"] in DESC]
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js/gifts.js").write_text("window.GIFTS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(LP, "").replace(IP, "").replace("/300x400", "")

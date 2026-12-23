@@ -77,6 +77,7 @@
         + ((povod === "23" && ["rybalka", "turizm", "dacha"].some(function (x) { return g.n.indexOf(x) >= 0; })) ? 3 : 0)
         + ((povod === "novoselye" || povod === "svadba") && ["kukhnya", "uborka", "uyut", "tekhnika"].some(function (x) { return g.n.indexOf(x) >= 0; }) ? 3 : 0)
         + (povod === "uchitel" && ["rabota", "uyut"].some(function (x) { return g.n.indexOf(x) >= 0; }) ? 3 : 0)
+        + (g.w || 0) * 4 // необычное выше типичного
         + (g.r || 4);
     });
     list.sort(function (a, b) { return b.s - a.s || b.p - a.p; });
