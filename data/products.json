@@ -1331,7 +1331,7 @@
    "reviews": 130,
    "card": "102681978296",
    "neob": 1,
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   "YM13229090": {
    "ym": "YM13229090",
@@ -2814,7 +2814,7 @@
   "YM13246812": {
    "ym": "YM13246812",
    "link": "https://market.yandex.ru/cc/BtrpFr",
-   "price": 2788,
+   "price": 2856,
    "rating": 4.9,
    "img": "10567286/2a00000199805ac3bbe84eb684e14485d946",
    "title": "Мультитул Ganzo G303",
@@ -2831,7 +2831,7 @@
    "vid": "multitul",
    "card": "103060958642",
    "neob": 1,
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   "YM13246813": {
    "ym": "YM13246813",
@@ -3584,7 +3584,7 @@
   "YM13247613": {
    "ym": "YM13247613",
    "link": "https://market.yandex.ru/cc/BtyixS",
-   "price": 3600,
+   "price": 3519,
    "rating": 4.9,
    "img": "16341797/2a0000019c6a7f9c0665ee06ef2f4c884a2a",
    "title": "Механическая кибер-рука EWA из дерева, 448 деталей",
@@ -3600,7 +3600,8 @@
    ],
    "vid": "konstruktor",
    "card": "5146400252",
-   "neob": 1
+   "neob": 1,
+   "checked": "2026-12-24"
   },
   "YM13247614": {
    "ym": "YM13247614",
@@ -4617,6 +4618,179 @@
    "vid": "lego",
    "card": "6058006321",
    "checked": "2026-12-24"
+  },
+  "YM13261549": {
+   "ym": "YM13261549",
+   "link": "https://market.yandex.ru/cc/Buizv2",
+   "price": 10837,
+   "rating": 4.7,
+   "img": "22302582/pic3cc7f906abfd84a623e2e96c9ae4a25c",
+   "title": "Портативный мини-проектор Dangbei N2 mini, 200 люмен, поворотная подставка на 190°",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "tekhnika",
+    "otdyh"
+   ],
+   "vid": "proektor",
+   "reviews": 820,
+   "card": "4824567005",
+   "checked": "2026-12-24",
+   "neob": 1
+  },
+  "YM13261568": {
+   "ym": "YM13261568",
+   "link": "https://market.yandex.ru/cc/Buj3G5",
+   "price": 1754,
+   "rating": 4.6,
+   "img": "7547708/2a00000197ef02d633aceadf980a1f06f2b8",
+   "title": "Дымогенератор для холодного копчения Kitfort КТ-4024",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu"
+   ],
+   "interes": [
+    "kukhnya",
+    "dacha",
+    "rybalka"
+   ],
+   "vid": "koptilnya",
+   "reviews": 466,
+   "card": "102173599814",
+   "checked": "2026-12-24",
+   "neob": 1
+  },
+  "YM13261576": {
+   "ym": "YM13261576",
+   "link": "https://market.yandex.ru/cc/Buj3kE",
+   "price": 4316,
+   "rating": 4.9,
+   "img": "6175789/img_id4766909866722776728.jpeg",
+   "title": "Подвесная левитирующая лампа FireFly, металл, чёрная",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu",
+    "rukovoditelyu"
+   ],
+   "interes": [
+    "dekor",
+    "tekhnika"
+   ],
+   "vid": "lampa-dekor",
+   "reviews": 39,
+   "card": "101372521883",
+   "checked": "2026-12-24",
+   "neob": 1
+  },
+  "YM13261600": {
+   "ym": "YM13261600",
+   "link": "https://market.yandex.ru/cc/Buj5Lv",
+   "price": 4068,
+   "rating": 4.9,
+   "img": "22034777/pic9c221c415169c48f46aafb957663c8ad",
+   "title": "Пусковое устройство для автомобиля 12 В, пусковой ток 600 А, для бензиновых двигателей до 6,5 л",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu"
+   ],
+   "interes": [
+    "tekhnika"
+   ],
+   "vid": "avto",
+   "reviews": 497,
+   "card": "225390998221148160",
+   "checked": "2026-12-24",
+   "neob": 1
+  },
+  "YM13261609": {
+   "ym": "YM13261609",
+   "link": "https://market.yandex.ru/cc/Buj5nn",
+   "price": 2267,
+   "rating": 4.7,
+   "img": "16330102/2a0000019a25da61eae8bdb92521c65f8f48",
+   "title": "Перкуссионный массажёр Kitfort КТ-5928, 6 скоростей",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu",
+    "zhene"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "massazher",
+   "reviews": 2152,
+   "card": "103676485893",
+   "checked": "2026-12-24"
+  },
+  "YM13261616": {
+   "ym": "YM13261616",
+   "link": "https://market.yandex.ru/cc/Buj6JC",
+   "price": 3254,
+   "rating": 4.6,
+   "img": "5220903/2a000001956a7490a011dca7cc69c16855bc",
+   "title": "Набор инструментов для автомобиля БелАК БАК.07010, 110 предметов",
+   "komu": [
+    "muzhu",
+    "pape"
+   ],
+   "interes": [
+    "tekhnika",
+    "dacha"
+   ],
+   "vid": "instrument",
+   "reviews": 3007,
+   "card": "103249557765",
+   "checked": "2026-12-24"
+  },
+  "YM13261635": {
+   "ym": "YM13261635",
+   "link": "https://market.yandex.ru/cc/Buj7bS",
+   "price": 1475,
+   "rating": 4.8,
+   "img": "5316009/2a00000199ce6bb445f756c2c7897da0f0bc",
+   "title": "Аккумуляторная отвёртка Kitfort КТ-6508, 6 бит, кейс",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu"
+   ],
+   "interes": [
+    "tekhnika"
+   ],
+   "vid": "instrument",
+   "reviews": 1074,
+   "card": "4609873871",
+   "checked": "2026-12-24"
+  },
+  "YM13261642": {
+   "ym": "YM13261642",
+   "link": "https://market.yandex.ru/cc/Buj9SA",
+   "price": 1420,
+   "rating": 4.9,
+   "img": "23232275/pic34e3fa1e155382e93cde2e4c80e0a9ba",
+   "title": "Лазерная рулетка SNDWAY SW-MS50, до 50 метров",
+   "komu": [
+    "muzhu",
+    "pape",
+    "drugu"
+   ],
+   "interes": [
+    "tekhnika"
+   ],
+   "vid": "instrument",
+   "reviews": 1153,
+   "card": "102575840847",
+   "checked": "2026-12-24",
+   "neob": 1
   }
  }
 }
