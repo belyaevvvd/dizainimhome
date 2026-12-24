@@ -235,7 +235,7 @@ def foot():
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
 <div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/podarochnyj-sertifikat/">Подарочный сертификат</a><a href="/pozdravleniya/">Поздравления</a><a href="/katalog/">Каталог</a></div>
-<div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
+<div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/stati/">Статьи</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 <nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
 </body></html>"""
@@ -421,6 +421,7 @@ def build_quiz():
 exec(compile((ROOT / "pages.py").read_text(encoding="utf-8"), "pages.py", "exec"))
 exec(compile((ROOT / "tools.py").read_text(encoding="utf-8"), "tools.py", "exec"))
 exec(compile((ROOT / "cards.py").read_text(encoding="utf-8"), "cards.py", "exec"))
+exec(compile((ROOT / "stati.py").read_text(encoding="utf-8"), "stati.py", "exec"))
 
 def build_static_pages():
     about = head("О проекте Дизайним: кто выбирает товары и откуда цены", "Кто собирает подборки Дизайним, как мы выбираем товары, откуда берутся цены и рейтинги и на чём зарабатывает проект.", "/o-proekte/", [crumbs_ld([("Главная", "/"), ("О проекте", "/o-proekte/")])]) + f"""
@@ -467,6 +468,7 @@ def build_assets():
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
     lines = ["# Дизайним", "", "> Подборки товаров для дома и подарков с ценами и ссылками на Яндекс Маркет.", "", "## Инструменты", f"- [Подбор подарка]({URL}/chto-podarit/): шесть вопросов и список подарков под человека и бюджет", f"- [Тайный Санта онлайн]({URL}/tajnyj-santa/): жеребьёвка без регистрации, каждому участнику своя ссылка", f"- [Вишлист]({URL}/vishlist/): список желаний, которым делятся ссылкой", f"- [Размер кольца]({URL}/razmer-kolca/): калькулятор по обхвату пальца и таблица размеров России, Европы и США", f"- [Размеры одежды]({URL}/razmery-odezhdy/): определитель по меркам и таблицы женских, мужских, детских размеров и обуви", f"- [Годовщины свадьбы]({URL}/godovshchiny-svadby/): названия по годам, калькулятор по дате и идеи подарков", f"- [Подарочный сертификат]({URL}/podarochnyj-sertifikat/): двенадцать шаблонов, свой текст, скачать PNG или распечатать", f"- [Поздравления]({URL}/pozdravleniya/): короткие тексты по поводу и получателю", "", "## Подборки"]
     lines += [f"- [{c['title']}]({URL}/podborki/{c['slug']}/): {c['description']}" for c in COLS]
+    if STATI: lines += ["", "## Статьи"] + [f"- [{a['title']}]({URL}/stati/{a['slug']}/): {a['description']}" for a in STATI]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def checks():
@@ -502,6 +504,7 @@ if __name__ == "__main__":
     build_razmery()
     build_sertifikat()
     build_pozdravleniya()
+    build_stati()
     write_gifts()
     build_quiz()
     build_index()
