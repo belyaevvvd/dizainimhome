@@ -228,7 +228,7 @@
   "YM13226515": {
    "ym": "YM13226515",
    "link": "https://market.yandex.ru/cc/Bsh4Ni",
-   "price": 2636,
+   "price": 2631,
    "rating": 4.9,
    "img": "17779303/2a0000019e6c6aded899cba5c5d0b8132905",
    "title": "BOGGE NeckEasy массажер для шеи и плеч, спины, для ног",
@@ -244,7 +244,8 @@
    ],
    "vid": "massazher",
    "card": "103589658011",
-   "checked": "2026-12-23"
+   "checked": "2026-12-25",
+   "reviews": 1754
   },
   "YM13226516": {
    "ym": "YM13226516",
@@ -2836,7 +2837,7 @@
   "YM13246813": {
    "ym": "YM13246813",
    "link": "https://market.yandex.ru/cc/BtrpSC",
-   "price": 941,
+   "price": 936,
    "rating": 4.9,
    "img": "12371932/2a00000195ebf3eb35136461bd79f9fb49a2",
    "title": "Мультитул с молотком в чехле, 14 см",
@@ -2853,7 +2854,8 @@
    "vid": "multitul",
    "card": "4298175899",
    "neob": 1,
-   "checked": "2026-12-23"
+   "checked": "2026-12-25",
+   "reviews": 82
   },
   "YM13246817": {
    "ym": "YM13246817",
@@ -3456,7 +3458,7 @@
   "YM13247603": {
    "ym": "YM13247603",
    "link": "https://market.yandex.ru/cc/Btyg6C",
-   "price": 3256,
+   "price": 3249,
    "rating": 4.8,
    "img": "12371932/2a0000019be5a9144803c38c0acda1573fda",
    "title": "Лава-лампа Amperia Tube, 39 см, красный воск в фиолетовой жидкости",
@@ -3473,7 +3475,9 @@
    ],
    "vid": "lampa-dekor",
    "card": "103668511389",
-   "neob": 1
+   "neob": 1,
+   "reviews": 278,
+   "checked": "2026-12-25"
   },
   "YM13247606": {
    "ym": "YM13247606",
@@ -3502,7 +3506,7 @@
   "YM13247608": {
    "ym": "YM13247608",
    "link": "https://market.yandex.ru/cc/BtygrK",
-   "price": 4682,
+   "price": 4678,
    "rating": 5.0,
    "img": "16460090/2a00000198ffceb1b9307889f9f2cf275f88",
    "title": "Муравьиная ферма AntFarmsNsk, макси",
@@ -3516,7 +3520,9 @@
    ],
    "vid": "ferma",
    "card": "102652660920",
-   "neob": 1
+   "neob": 1,
+   "reviews": 23,
+   "checked": "2026-12-25"
   },
   "YM13247609": {
    "ym": "YM13247609",
@@ -3606,7 +3612,7 @@
   "YM13247614": {
    "ym": "YM13247614",
    "link": "https://market.yandex.ru/cc/BtyjJy",
-   "price": 512,
+   "price": 509,
    "rating": 4.9,
    "img": "15530825/2a0000019a69cc6337343f110c703516a6aa",
    "title": "Деревянный джип EWA с заводным механизмом, 82 детали",
@@ -3622,7 +3628,9 @@
    ],
    "vid": "konstruktor",
    "card": "4754509878",
-   "neob": 1
+   "neob": 1,
+   "reviews": 43,
+   "checked": "2026-12-25"
   },
   "YM13247615": {
    "ym": "YM13247615",
@@ -3726,7 +3734,7 @@
   "YM13247620": {
    "ym": "YM13247620",
    "link": "https://market.yandex.ru/cc/BtymbH",
-   "price": 298,
+   "price": 295,
    "rating": 4.8,
    "img": "20245362/2a0000019d77a8917e0696c42a2712c07ea8",
    "title": "Шоколадный набор «Чековая книжка романтических желаний»",
@@ -3740,7 +3748,9 @@
    ],
    "vid": "igra-para",
    "card": "103105574684",
-   "neob": 1
+   "neob": 1,
+   "reviews": 136,
+   "checked": "2026-12-25"
   },
   "YM13247621": {
    "ym": "YM13247621",
@@ -3843,8 +3853,8 @@
   "YM13247634": {
    "ym": "YM13247634",
    "link": "https://market.yandex.ru/cc/BtyqDR",
-   "price": 722,
-   "rating": 4.7,
+   "price": 719,
+   "rating": 4.8,
    "img": "18329881/2a0000019cda85ef1195833d486696b99ca7",
    "title": "Карта звёздного неба, светится в темноте",
    "komu": [
@@ -3858,7 +3868,9 @@
    ],
    "vid": "karta",
    "card": "440848645",
-   "neob": 1
+   "neob": 1,
+   "reviews": 104,
+   "checked": "2026-12-25"
   },
   "YM13247636": {
    "ym": "YM13247636",
@@ -3886,7 +3898,7 @@
   "YM13247639": {
    "ym": "YM13247639",
    "link": "https://market.yandex.ru/cc/BtyqwK",
-   "price": 874,
+   "price": 884,
    "rating": 4.9,
    "img": "17394233/2a0000019a1042ec73b979119b3b45591f34",
    "title": "Книга-сейф «Алиса в Стране чудес» с кодовым замком",
@@ -3902,7 +3914,9 @@
    ],
    "vid": "sejf",
    "card": "4314936792",
-   "neob": 1
+   "neob": 1,
+   "reviews": 361,
+   "checked": "2026-12-25"
   },
   "YM13247640": {
    "ym": "YM13247640",
@@ -4024,8 +4038,8 @@
   "YM13247649": {
    "ym": "YM13247649",
    "link": "https://market.yandex.ru/cc/Btytwe",
-   "price": 663,
-   "rating": 4.9,
+   "price": 652,
+   "rating": 4.8,
    "img": "17649863/pica6545629dfdfd82b01a6da357c6b5daf",
    "title": "Игра для пар «Думай как я 2.0»",
    "komu": [
@@ -4040,7 +4054,9 @@
    ],
    "vid": "nastolnaya-igra",
    "card": "103538991218",
-   "neob": 1
+   "neob": 1,
+   "reviews": 226,
+   "checked": "2026-12-25"
   },
   "YM13247650": {
    "ym": "YM13247650",
@@ -4109,7 +4125,7 @@
   "YM13247653": {
    "ym": "YM13247653",
    "link": "https://market.yandex.ru/cc/BtyvRV",
-   "price": 12431,
+   "price": 12290,
    "rating": 4.7,
    "img": "22046906/picc5c2f8265f5d5cfc9f79a5c57cb562b5",
    "title": "Домашний планетарий Shakachu Vega BT-360",
@@ -4126,7 +4142,9 @@
    ],
    "vid": "nochnik",
    "card": "6267186981",
-   "neob": 1
+   "neob": 1,
+   "reviews": 204,
+   "checked": "2026-12-25"
   },
   "YM13247661": {
    "ym": "YM13247661",
