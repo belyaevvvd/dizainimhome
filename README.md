@@ -21,4 +21,8 @@ SEO-проверка собранного сайта: `python3 tools/seo_check.p
 
     install -d -m 755 -o deploy -g deploy /opt/dizainimhome-src && sudo -u deploy git clone -q https://github.com/belyaevvvd/dizainimhome.git /opt/dizainimhome-src && bash /opt/dizainimhome-src/deploy/add_site.sh
 
+Бронь подарков в вишлисте (`server/bron.py`) ставится отдельно, тоже один раз от root. Скрипт проверяет службу и конфиг nginx, при ошибке возвращает всё как было:
+
+    bash /opt/dizainimhome-src/deploy/add_bron.sh
+
 После запуска: Вебмастер, счётчик Метрики, вписать `metrika_id` и `yandex_verification` в `config.json`.
