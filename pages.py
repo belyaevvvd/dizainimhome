@@ -292,6 +292,8 @@ def build_rss():
     from email.utils import format_datetime
     items = []
     for c in COLS:
+        if c.get("cover"):  # мужские сюда не идут: лента кормит женские Pinterest и читалки
+            continue
         t = datetime.fromisoformat(c.get("publish_at") or c["date"] + "T12:00").replace(tzinfo=timezone(timedelta(hours=5)))
         pic = img(PRODUCTS[next((y for y, _ in c["items"] if live(y)), c["items"][0][0])]["img"], "orig")
         u = f'{URL}/podborki/{c["slug"]}/'

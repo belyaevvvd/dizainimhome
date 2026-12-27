@@ -20,6 +20,7 @@ esc = html.escape
 HUBS = {
     "podarki": ("Подарки", "Подборки подарков по поводам и получателям: коллегам, родителям, на Тайного Санту и праздники."),
     "dom": ("Для дома", "Красивые и полезные вещи для дома: декор, мебель с характером, всё для уборки и уюта."),
+    "muzhchinam": ("Мужчинам", "Подборки для мужчин: баня, машина, рыбалка, мангал, кухня, спорт и смешные находки. С ценами и рейтингом."),
 }
 
 def ver(rel):
@@ -40,8 +41,10 @@ def ic(name):
     return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 def md(text):
+    """Markdown в HTML. Ссылка на подборку, которая ещё не вышла, остаётся просто текстом и включится сама в день выхода."""
     import markdown
-    return markdown.markdown(text, extensions=["tables"])
+    h = markdown.markdown(text, extensions=["tables"])
+    return re.sub(r'<a href="/podborki/([a-z0-9-]+)/(?:#[^"]*)?">(.*?)</a>', lambda m: m[2] if m[1] in HIDDEN else m[0], h)
 
 def rub(n):
     return f"{n:,}".replace(",", "\u00a0") + "\u00a0₽"
@@ -113,7 +116,10 @@ def _due(c):
     v = (c.get("publish_at") or "").strip()
     return not v or datetime.fromisoformat(v) <= NOW_EKB
 PENDING = sorted(c["publish_at"].strip() for c in _ALL_COLS if not _due(c))
-COLS = sorted((c for c in _ALL_COLS if _due(c)), key=lambda c: (c.get("date", ""), c["slug"]), reverse=True)
+HIDDEN = {c["slug"] for c in _ALL_COLS if not _due(c)}
+# порядок по времени выхода: женские подборки выходят вечером, мужские днём, поэтому в списках они чередуются
+COLS = sorted((c for c in _ALL_COLS if _due(c)), key=lambda c: (c.get("publish_at") or c.get("date", ""), c["slug"]), reverse=True)
+HUB_TXT = {p.stem[4:]: parse_section(p) for p in (ROOT / "content").glob("hub-*.md")}  # свой текст у страницы раздела /<ключ>/
 
 SECTIONS = [parse_section(p) for p in sorted((ROOT / "content/razdely").glob("*.md"))]
 TYPES = {"komu": ("Кому", "/komu/"), "budzhet": ("Бюджет", "/budzhet/"), "povod": ("Повод", "/povod/")}
@@ -235,7 +241,7 @@ def foot():
 <p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
 <div><b>Подборки</b>{links}</div>
 <div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/podarochnyj-sertifikat/">Подарочный сертификат</a><a href="/pozdravleniya/">Поздравления</a><a href="/katalog/">Каталог</a></div>
-<div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/stati/">Статьи</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
+<div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/stati/">Статьи</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/muzhchinam/">Мужчинам</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>
 </div></footer>
 <nav class="tabs" aria-label="Разделы сайта">{TABBAR}</nav>
 </body></html>"""
@@ -250,6 +256,10 @@ def card(n, ym, text):
 <div class="pc-act"><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></div></div></li>"""
 
 def cover(c, cls="cov"):
+    if c.get("cover"):  # своя обложка: <адрес>.webp для страницы и <адрес>-k.webp для карточки
+        if "big" in cls:
+            return f'<div class="{cls} own"><img src="{c["cover"]}.webp" alt="{esc(c.get("cover_alt", c["title"]))}" width="900" height="1125"></div>'
+        return f'<div class="{cls} own"><img src="{c["cover"]}-k.webp" alt="" loading="lazy" width="640" height="640"></div>'
     ims = "".join(f'<img src="{img(PRODUCTS[ym]["img"], "300x400")}" alt="" loading="lazy" width="300" height="300">' for ym, _ in [x for x in c["items"] if live(x[0])][:4])
     return f'<div class="{cls}">{ims}</div>'
 
@@ -258,7 +268,11 @@ def col_card(c):
     return f"""<a class="cc" href="/podborki/{c["slug"]}/">{cover(c)}<div class="cc-tx"><span class="cc-tag">{esc(HUBS[c["hub"]][0])}</span>
 <h3>{esc(c["title"])}</h3><p>{goods(sum(live(ym) for ym, _ in c["items"]))}, от {rub(min(prices))}</p></div></a>"""
 
-def tg_band():
+def tg_band(men=False):
+    if men:  # мужские страницы зовут в мужской канал
+        return f"""<section class="band"><div class="wrap band-in"><div><h2>Мужские подборки раньше всех</h2>
+<p>В Telegram-канале «Мужицкое Логово» новая подборка каждый день: баня, машина, кухня и вещи, над которыми смешно.</p></div>
+<a class="btn btn-lt" href="{CFG["telegram_men"]}" rel="noopener">Подписаться в Telegram</a></div></section>"""
     return f"""<section class="band"><div class="wrap band-in"><div><h2>Новые подборки раньше всех</h2>
 <p>В Telegram выходят свежие подборки под ближайшие праздники и просто красивые вещи для дома. </p></div>
 <a class="btn btn-lt" href="{CFG["telegram"]}" rel="noopener">Подписаться в Telegram</a></div></section>"""
@@ -278,7 +292,7 @@ def build_collection(c):
     prices = [PRODUCTS[ym]["price"] for ym, _ in c["items"] if live(ym)] or [0]
     items_html = "".join(card(i + 1, ym, t) for i, (ym, t) in enumerate(c["items"]) if live(ym))
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "numberOfItems": sum(live(ym) for ym, _ in c["items"]),
-               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": PRODUCTS[ym]["title"], "url": PRODUCTS[ym]["link"]} for i, ym in enumerate(y for y, _ in c["items"] if live(y))]}
+               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": PRODUCTS[ym]["title"], "url": f"{URL}{path}#n{n}"} for i, (n, ym) in enumerate((n, y) for n, (y, _) in enumerate(c["items"], 1) if live(y))]}
     hub_name = HUBS[c["hub"]][0]
     lds = [crumbs_ld([("Главная", "/"), (hub_name, f"/{c['hub']}/"), (c["title"], path)]), item_ld]
     if c["faq"]:
@@ -291,7 +305,7 @@ def build_collection(c):
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="/{c['hub']}/">{esc(hub_name)}</a></p></div>
 <section class="col-hero"><div class="wrap col-hero-in"><div>
 <h1>{esc(c["h1"])}</h1><p class="lead">{esc(c["lead"])}</p>
-<ul class="facts"><li>{goods(sum(live(ym) for ym, _ in c["items"]), True)}</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
+<ul class="facts"><li>{goods(sum(live(ym) for ym, _ in c["items"]), True)}</li><li>от <b>{rub(min(prices))}</b></li><li>цены на <b>{ru_date(prices_day(c))}</b></li></ul>
 <div class="cta"><button class="btn" type="button" data-share hidden>{ic("share")}Поделиться</button></div>
 <p class="hint">Нажмите на сердечко, чтобы сохранить вещь в <a href="/vishlist/">вишлист</a>. Товар можно открыть кнопкой или найти по артикулу YM в поиске Маркета.</p></div>
 {cover(c, "cov big")}</div></section>
@@ -299,14 +313,36 @@ def build_collection(c):
 <section><div class="wrap"><ol class="pcs">{items_html}</ol></div></section>
 <section class="txt"><div class="wrap prose">{md(c["body"])}</div></section>
 {f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
-{tg_band()}
+{tg_band(c.get("cover", "").startswith("/img/men/"))}
 <section><div class="wrap"><h2>Ещё подборки</h2><div class="ccs">{"".join(col_card(o) for o in others[:3])}</div></div></section>
 <section><div class="wrap"><h2>Подарки по разделам</h2>{chips()}</div></section>""" + foot()
     write(path, page, c.get("date"))
 
+def prices_day(c):
+    """Дата цен на странице: самая старая проверка среди её товаров, но не раньше общей."""
+    return max(CHECKED, min((PRODUCTS[y].get("checked") or CHECKED for y, _ in c["items"] if live(y)), default=CHECKED))
+
+MEN = {"muzhu", "pape", "drugu"}
+def for_men(c):
+    who = set(c.get("komu", "").split())
+    return bool(who & MEN) and who <= MEN | {"kollegam", "rukovoditelyu"}
+
 def build_hub(key):
     name, desc = HUBS[key]
     path = f"/{key}/"
+    if key in HUB_TXT:  # раздел со своим текстом: content/hub-<ключ>.md
+        x = HUB_TXT[key]
+        cols = [c for c in COLS if c["hub"] == key or (key == "muzhchinam" and for_men(c))]
+        lds = [crumbs_ld([("Главная", "/"), (name, path)])] + ([faq_ld(x["faq"])] if x["faq"] else [])
+        faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in x["faq"])
+        write(path, head(x["seo_title"], x["description"], path, lds) + f"""
+<div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(name)}</p></div>
+<section class="pt"><div class="wrap"><h1>{esc(x["h1"])}</h1><p class="lead">{esc(x["lead"])}</p><div class="ccs ccs-m">{"".join(col_card(c) for c in cols)}</div></div></section>
+<section class="txt"><div class="wrap prose">{md(x["body"])}</div></section>
+{f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
+<section><div class="wrap"><h2>Подарки по разделам</h2>{chips()}</div></section>
+{tg_band(True)}""" + foot(), max((c.get("date", CHECKED) for c in cols), default=CHECKED))
+        return
     cols = [c for c in COLS if c["hub"] == key]
     page = head(f"{name}: подборки товаров с ценами | Дизайним", desc, path, [crumbs_ld([("Главная", "/"), (name, path)])]) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(name)}</p></div>
@@ -320,6 +356,8 @@ def chips(only=""):
         if only and t != only:
             continue
         links = "".join(f'<a href="{sec_path(x)}">{esc(x["name"])}</a>' for x in SECTIONS if x["type"] == t)
+        if t == "komu" and "muzhchinam" in HUB_TXT:
+            links += '<a href="/muzhchinam/">Мужчине</a>'
         out.append(f'<div class="chip-row">{"" if only else f"<b>{name}</b>"}{links}</div>')
     if only:
         return '<div class="chips">' + "".join(out) + "</div>"
@@ -338,7 +376,7 @@ def build_section(sec):
         grid = '<ol class="pcs">' + "".join(card(i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps)) + "</ol>"
         cnt = goods(len(ps))
         item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(ps),
-                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["link"]} for i, p in enumerate(ps)]}
+                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": f"{URL}{path}#n{i + 1}"} for i, p in enumerate(ps)]}
         cols = ([c for c in COLS if sec["key"] in c.get("komu", "").split()] if sec["type"] == "komu" else
                 [c for c in COLS if c.get("povod") == sec["key"]] if sec["type"] == "povod" else [])
     lds = [crumbs_ld([("Главная", "/"), (HUBTYPE[sec["type"]][0], TYPES[sec["type"]][1]), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
