@@ -4,7 +4,7 @@
 Подборки лежат в content/podborki/*.md (шапка + список товаров + текст + FAQ),
 товары в data/products.json (ключ: уникальный артикул YM). Сборка: python3 build.py [--out dist].
 Проверки в конце сборки останавливают выкладку, если что-то сломано."""
-import html, json, re, shutil, sys
+import html, json, re, shutil, sys, hashlib
 from datetime import date
 from pathlib import Path
 
@@ -199,12 +199,23 @@ BADGE = '<i class="cnt" data-count hidden></i>'
 OG_DEFAULT = "/img/og/main.jpg"
 
 ver_ = ver
+def metrika_js():
+    """Счётчик Метрики. Браузер с отметкой «это я» (dz_ya в localStorage) счётчик не загружает.
+    Ставит отметку адрес /#eto-ya или кнопка на странице «Конфиденциальность», снимает /#eto-ne-ya."""
+    mid = CFG["metrika_id"]
+    return (ROOT / "static/js/ya.js").read_text(encoding="utf-8") + (
+        "if(!window.DZ_YA){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();"
+        "for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}"
+        "k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})"
+        f"(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={mid}','ym');"
+        f"ym({mid},'init',{{defer:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true}});"
+        f"ym({mid},'hit',location.origin+location.pathname+location.search);}}\n")
 def head(title, desc, path, lds=(), og_img=""):
     ver = f'<meta name="yandex-verification" content="{CFG["yandex_verification"]}">' if CFG.get("yandex_verification") else ""
     if CFG.get("google_verification"): ver += f'<meta name="google-site-verification" content="{CFG["google_verification"]}">'
     if CFG.get("zen_verification"): ver += f'<meta name="zen-verification" content="{CFG["zen_verification"]}">'
     if CFG.get("pinterest_verification"): ver += f'<meta name="p:domain_verify" content="{CFG["pinterest_verification"]}">'
-    metrika = '<script src="/js/m.js" defer></script>' if CFG.get("metrika_id") else ""
+    metrika = '<script src="/js/m.js?v=' + hashlib.md5(metrika_js().encode()).hexdigest()[:8] + '" defer></script>' if CFG.get("metrika_id") else ""
     og_img = og_img or OG_DEFAULT
     if og_img.startswith("/"):
         og = f'<meta property="og:image" content="{URL}{og_img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
@@ -482,6 +493,7 @@ def build_static_pages():
 <p>Приглашение на праздник устроено так же: имена, дата, адрес и список подарков лежат в ссылке, и прочитать их может тот, кому вы её отправили.</p>
 <p>Подарочный сертификат собирается прямо на вашем устройстве. Текст с него никуда не отправляется и не сохраняется.</p>
 <p>Для статистики посещений сайт использует Яндекс Метрику. Она сохраняет файлы cookie и обезличенно учитывает просмотры страниц. Имена и пожелания в Тайном Санте, вишлисте, приглашении и сертификате скрыты от записи Метрики. Отключить cookie можно в настройках браузера.</p>
+<div data-ya></div>
 <p>При переходе по ссылке на товар вы попадаете на сайт маркетплейса, где действуют его собственные правила обработки данных.</p>
 </div></section>""" + foot()
     if CFG.get("bron"): conf = conf.replace("<p>Подарочный сертификат собирается", "<p>Когда гость бронирует подарок из вишлиста, на сервере сохраняются случайный номер списка, номер подарка и время. Имени, названия подарка и самого списка там нет, а запись удаляется через 400 дней.</p>\n<p>Подарочный сертификат собирается", 1)
@@ -493,15 +505,8 @@ def build_static_pages():
 def build_assets():
     shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
     if CFG.get("metrika_id"):
-        mid = CFG["metrika_id"]
         (OUT / "js").mkdir(exist_ok=True)
-        (OUT / "js/m.js").write_text(
-            "(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();"
-            "for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}"
-            "k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})"
-            f"(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={mid}','ym');"
-            f"ym({mid},'init',{{defer:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true}});"
-            f"ym({mid},'hit',location.origin+location.pathname+location.search);\n", encoding="utf-8")
+        (OUT / "js/m.js").write_text(metrika_js(), encoding="utf-8")
     key = CFG.get("indexnow_key")
     if key:
         (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
