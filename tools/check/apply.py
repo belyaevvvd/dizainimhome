@@ -24,7 +24,7 @@ for line in Path(sys.argv[1]).read_text(encoding='utf-8').splitlines():
     elif kind == 'ERR':
         manual.append(f'{ym} ошибка {rest}')
 for p in prods.values():
-    if p.get('card') and not p.get('out'): p['checked'] = day
+    if p.get('card') and not p.get('out') and not p.get('men'): p['checked'] = day  # мужские (men) проверяет чат Димы
 data['checked'] = day
 P.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(f'цены обновлены: {upd}; выбыли: {len(out)}'); print('ВЫБЫЛИ:', ' '.join(out)); print('ПРОВЕРИТЬ РУКАМИ:', '; '.join(manual))
