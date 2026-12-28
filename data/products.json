@@ -4840,12 +4840,12 @@
     "dekor"
    ],
    "vid": "stolik",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "YM13325459": {
    "ym": "YM13325459",
    "link": "https://market.yandex.ru/cc/BwUzHA",
-   "price": 3748,
+   "price": 3749,
    "rating": 4.6,
    "reviews": 34,
    "img": "15258748/2a00000198b40a32369bad6d9b0d23e4e8b7",
@@ -4863,12 +4863,12 @@
     "dekor"
    ],
    "vid": "stolik",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "YM13325460": {
    "ym": "YM13325460",
    "link": "https://market.yandex.ru/cc/BwUzcb",
-   "price": 6025,
+   "price": 5966,
    "rating": 4.9,
    "reviews": 61,
    "img": "15339463/2a000001965e90f7b971039411e010bc7123",
@@ -4885,7 +4885,7 @@
     "dekor"
    ],
    "vid": "stolik",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "YM13247016": {
    "ym": "YM13247016",
@@ -7180,6 +7180,162 @@
    "checked": "2026-12-27",
    "neob": 1,
    "men": 1
+  },
+  "YM13327884": {
+   "ym": "YM13327884",
+   "link": "https://market.yandex.ru/cc/Bx6TFF",
+   "price": 8053,
+   "rating": 4.6,
+   "reviews": 24,
+   "img": "17878411/2a000001995aec42dff0ee8a0784853daebe",
+   "title": "Журнальный столик «Модерн» со стеклянной столешницей на деревянной треугольной опоре, диаметр 70 см",
+   "card": "4667753821",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28",
+   "neob": 1
+  },
+  "YM13327885": {
+   "ym": "YM13327885",
+   "link": "https://market.yandex.ru/cc/Bx6Vcb",
+   "price": 3190,
+   "rating": 4.9,
+   "reviews": 83,
+   "img": "20237254/2a0000019d24c8deffa27415d62601f42601",
+   "title": "Журнальный стол MetalDesign из шпона ореха и дымчатого стекла на тонких ножках, 48×48×45 см",
+   "card": "5409099790",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28",
+   "neob": 1
+  },
+  "YM13327886": {
+   "ym": "YM13327886",
+   "link": "https://market.yandex.ru/cc/Bx6Vuf",
+   "price": 5698,
+   "rating": 4.8,
+   "reviews": 55,
+   "img": "21508389/pic4e0bfc366a304a2e71c79833b2e42c41",
+   "title": "Приставной столик из красного металла, 41×28×67,5 см",
+   "card": "4619658385",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28"
+  },
+  "YM13327891": {
+   "ym": "YM13327891",
+   "link": "https://market.yandex.ru/cc/Bx6YoS",
+   "price": 4044,
+   "rating": 5.0,
+   "reviews": 23,
+   "img": "23019742/picedd99d62f860f5c3c08919759f99f5e2",
+   "title": "Приставной столик Eanna L из чёрного металла, 65,5×42×28 см",
+   "card": "4303308861",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28"
+  },
+  "YM13327892": {
+   "ym": "YM13327892",
+   "link": "https://market.yandex.ru/cc/Bx6Z3g",
+   "price": 4667,
+   "rating": 4.8,
+   "reviews": 132,
+   "img": "16146676/pica714ca570a94d924d5f41ab784c5c6e6",
+   "title": "Круглый столик Sheffilton SHT-CT94 на рифлёной опоре, чёрный, 50×50×45 см",
+   "card": "103728362738",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28"
+  },
+  "YM13327893": {
+   "ym": "YM13327893",
+   "link": "https://market.yandex.ru/cc/Bx6ZHE",
+   "price": 1395,
+   "rating": 4.9,
+   "reviews": 224,
+   "img": "20908133/pic194f70b55084fd665f99a78c628deaef",
+   "title": "Круглый журнальный столик SOMI, белая столешница на бежевых ножках, диаметр 50 см",
+   "card": "5392021461",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28"
+  },
+  "YM13327894": {
+   "ym": "YM13327894",
+   "link": "https://market.yandex.ru/cc/Bx6ZZJ",
+   "price": 6239,
+   "rating": 4.9,
+   "reviews": 73,
+   "img": "15256585/2a000001966a275b753a1b70aac057ba0256",
+   "title": "Приставной столик Wow Board под натуральный дуб, 45×35×65 см",
+   "card": "4336400002",
+   "komu": [
+    "sebe",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "stolik",
+   "checked": "2026-12-28"
   }
  }
 }
