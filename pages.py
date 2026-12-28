@@ -45,7 +45,9 @@ DOORS = f"""<ul class="doors">
 HERO_PINS = [("p1", 1, "Лимонница с гусями"), ("p2", 2, "Капустный лист"), ("p3", 3, "Маслёнка с лимонами"), ("p4", 4, "Блюдо-лимон"), ("p5", 5, "Рифлёные стаканы"), ("p7", 7, "Бутылка для молока"), ("p22", 22, "Мельница для специй"), ("p23", 23, "Бежевые кружки")]
 
 def build_index():
-    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "url": URL + "/",
+    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "Дизайним", "alternateName": ["dizainimhome", "Dizainim Home", "dizainimhome.ru"], "url": URL + "/",
+           "publisher": {"@type": "Organization", "name": "Дизайним", "alternateName": "dizainimhome", "url": URL + "/", "logo": URL + "/apple-touch-icon.png",
+                         "sameAs": [CFG["telegram"], CFG["vk"], CFG["dzen"], CFG["pinterest"], CFG["ok"]]},
            "potentialAction": {"@type": "SearchAction", "target": URL + "/katalog/?q={q}", "query-input": "required name=q"}}
     faq = [("Что это за сайт?", "Дизайним помогает выбрать подарок и красивые вещи для дома. Здесь есть подбор подарка из шести вопросов, готовые подборки с ценами, жеребьёвка Тайного Санты и вишлист. Всё бесплатно и без регистрации."),
            ("Как купить то, что понравилось?", "Кнопка на карточке ведёт на страницу товара на Яндекс Маркете. Там вы видите точную цену, наличие и срок доставки и оформляете заказ как обычно."),
