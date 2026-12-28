@@ -396,12 +396,17 @@ def build_section(sec):
     lds = [crumbs_ld([("Главная", "/"), (HUBTYPE[sec["type"]][0], TYPES[sec["type"]][1]), (sec["h1"], path)])] + ([item_ld] if item_ld else []) + ([faq_ld(sec["faq"])] if sec["faq"] else [])
     faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in sec["faq"])
     related = cols if (sec["type"] != "povod" or item_ld) else []
+    # «tovary: YM1 YM2 | заголовок»: товары с кнопкой «На Маркет» сразу под шапкой раздела («да» Даниила 28.12.2026)
+    picks, _, picks_h = (x.strip() for x in sec.get("tovary", "").partition("|"))
+    picks = [ym for ym in picks.split() if live(ym)]
+    goods_top = (f'<section><div class="wrap"><h2>{esc(picks_h)}</h2><ol class="pcs">{"".join(card(i + 1, ym, DESC.get(ym, "")) for i, ym in enumerate(picks))}</ol></div></section>'
+                 if picks else "")
     page = head(sec["seo_title"], sec["description"], path, lds) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="{TYPES[sec["type"]][1]}">{esc(HUBTYPE[sec["type"]][0])}</a> / {esc(sec["name"])}</p></div>
 <section class="pt"><div class="wrap"><h1>{esc(sec["h1"])}</h1><p class="lead">{esc(sec["lead"])}</p>
 <ul class="facts"><li><b>{cnt}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
 <div class="cta">{f'<a class="btn btn-dk" href="/podborki/{main_slug}/">{esc(main_text)}</a>' if main_slug else '<a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок по интересам</a>'}</div></div></section>
-<section><div class="wrap">{grid}</div></section>
+{goods_top}<section><div class="wrap">{"<h2>Все подборки к празднику</h2>" if picks else ""}{grid}</div></section>
 {f'<section><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in related)}</div></div></section>' if related else ""}
 <section class="txt"><div class="wrap prose">{md(sec["body"])}</div></section>
 {f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
