@@ -7,6 +7,7 @@ lead: Возьмите маленькую бытовую радость, нап�
 date: 2026-12-27
 publish_at: 2026-12-27T18:19
 cover: /img/og/shutochnye-sertifikaty.jpg
+podborka: smeshnye-podarki | Смешные подарки с ценами
 tool: /podarochnyj-sertifikat/ | Бланк для сертификата | Поменяйте заголовок, впишите шутку, скачайте картинку или распечатайте.
 items:
 ---

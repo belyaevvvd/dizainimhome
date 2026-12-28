@@ -1,5 +1,5 @@
 # Раздел «Статьи»: /stati/ и /stati/<адрес>/ из content/stati/*.md. Файл выполняется внутри build.py.
-# Шапка: title, seo_title, description, h1, lead, date, updated, publish_at (по желанию), tool: /адрес/ | Название | Подпись, cover: /img/og/….jpg (по желанию), items: товары из data/products.json.
+# Шапка: title, seo_title, description, h1, lead, date, updated, publish_at (по желанию), tool: /адрес/ | Название | Подпись, cover: /img/og/….jpg (по желанию), podborka: адрес | текст кнопки (кнопка под вводкой, ведёт к товарам), items: товары из data/products.json.
 
 def _stati():
     d = ROOT / "content/stati"
@@ -32,11 +32,13 @@ def build_stati():
         if a.get("tool"):
             h, n, t = (x.strip() for x in a["tool"].split("|"))
             tool = f'<div class="st-tool"><b>{esc(n)}</b><p>{esc(t)}</p><a class="btn btn-dk" href="{h}">Открыть</a></div>'
+        slug, _, label = (x.strip() for x in a.get("podborka", "").partition("|"))
+        go = f'<div class="cta"><a class="btn btn-dk" href="/podborki/{slug}/">{esc(label)}</a></div>' if any(c["slug"] == slug for c in COLS) else ""
         ps = [PRODUCTS[y] for y, _ in a["items"] if live(y)][:3]
         goods_ = "<b class=\"st-h\">Идеи подарков</b>" + "".join(f'<a class="st-g" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "200x200")}" alt="" loading="lazy" width="72" height="72"><span>{esc(p["title"])}<b>{rub(p["price"])}</b></span></a>' for p in ps) if ps else ""
         more = [x for x in STATI if x["slug"] != a["slug"]][:3]
         write(path, head(a["seo_title"], a["description"], path, lds, pic) + crumbs(("Главная", "/"), ("Статьи", "/stati/"), (a["title"], "")) + f"""
-<section class="pt"><div class="wrap"><h1>{esc(a["h1"])}</h1><p class="lead">{esc(a["lead"])}</p><p class="st-d">Обновлено {ru_date(upd)}</p></div></section>
+<section class="pt"><div class="wrap"><h1>{esc(a["h1"])}</h1><p class="lead">{esc(a["lead"])}</p><p class="st-d">Обновлено {ru_date(upd)}</p>{go}</div></section>
 <section class="txt"><div class="wrap st"><article class="prose">{md(a["body"])}</article><aside class="st-a">{tool}{goods_}</aside></div></section>
 {f'<section><div class="wrap"><h2>Частые вопросы</h2>{faq_html(a["faq"])}</div></section>' if a["faq"] else ""}
 {f'<section><div class="wrap"><div class="sec-h"><h2>Ещё статьи</h2><a href="/stati/">Все статьи</a></div><div class="ccs">{"".join(st_card(x) for x in more)}</div></div></section>' if more else ""}

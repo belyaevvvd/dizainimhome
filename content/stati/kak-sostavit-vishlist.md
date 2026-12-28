@@ -7,6 +7,7 @@ lead: Запишите 8–12 желаний разной цены, к кажд�
 date: 2026-12-25
 publish_at: 2026-12-25T17:04
 cover: /img/og/vishlist-st.jpg
+podborka: neobychnye-podarki | Идеи для вишлиста с ценами
 tool: /vishlist/ | Вишлист онлайн | Впишите желания и отправьте друзьям одну ссылку. Без регистрации.
 items:
 ---

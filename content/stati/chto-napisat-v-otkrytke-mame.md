@@ -7,6 +7,7 @@ lead: Хватит трёх строк: обращение, одно живое 
 date: 2026-12-28
 publish_at: 2026-12-28T19:11
 cover: /img/og/otkrytka-mame.jpg
+podborka: chto-podarit-mame-na-8-marta | Подарки маме с ценами
 tool: /pozdravleniya/ | Ещё тексты для мамы | Выберите повод и получателя, скопируйте короткое поздравление.
 items:
 ---
