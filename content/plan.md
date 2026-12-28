@@ -10,6 +10,7 @@
 
 | Чат | Что делает | Какие файлы | С какого числа |
 |---|---|---|---|
+| Даниила | Подборки к праздникам: мальчикам в класс на 23 февраля, коллегам на 23 февраля (для всего отдела сразу), коллегам на 8 марта | content/podborki/podarki-malchikam-na-23-fevralya.md, podarki-kollegam-na-23-fevralya.md, podarki-kollegam-na-8-marta.md, content/razdely/povod-*.md, data/products.json | 28.12.2026 |
 | Димы | Бронь подарков в вишлисте: код готов, ждёт команды на сервере (см. заметку ниже), потом включаем `"bron": true` | config.json, static/js/podarki.js, server/, deploy/add_bron.sh | 27.12.2026 |
 
 ## Заметки другому чату
