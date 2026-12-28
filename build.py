@@ -376,10 +376,12 @@ def chips(only=""):
     return '<div class="chips">' + "".join(out) + '<div class="chip-row"><b>Не знаете?</b><a class="hot" href="/chto-podarit/">Подобрать подарок</a></div></div>'
 
 def build_section(sec):
+    """В шапке раздела можно указать «glavnaya: slug | текст кнопки»: эта подборка встанет первой, кнопка вверху поведёт на неё."""
+    main_slug, _, main_text = (x.strip() for x in sec.get("glavnaya", "").partition("|"))
     path = sec_path(sec)
     tname = TYPES[sec["type"]][0]
     if sec["type"] == "povod" and not section_products(sec):
-        cols = [c for c in COLS if c.get("povod") == sec["key"]]
+        cols = sorted((c for c in COLS if c.get("povod") == sec["key"]), key=lambda c: c["slug"] != main_slug)
         grid = f'<div class="ccs">{"".join(col_card(c) for c in cols)}</div>'
         cnt = f"{len(cols)} {plural(len(cols), 'подборка', 'подборки', 'подборок')}"
         item_ld = None
@@ -398,7 +400,7 @@ def build_section(sec):
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / <a href="{TYPES[sec["type"]][1]}">{esc(HUBTYPE[sec["type"]][0])}</a> / {esc(sec["name"])}</p></div>
 <section class="pt"><div class="wrap"><h1>{esc(sec["h1"])}</h1><p class="lead">{esc(sec["lead"])}</p>
 <ul class="facts"><li><b>{cnt}</b></li><li>цены на <b>{ru_date(CHECKED)}</b></li></ul>
-<div class="cta"><a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок по интересам</a></div></div></section>
+<div class="cta">{f'<a class="btn btn-dk" href="/podborki/{main_slug}/">{esc(main_text)}</a>' if main_slug else '<a class="btn btn-dk" href="/chto-podarit/">Подобрать подарок по интересам</a>'}</div></div></section>
 <section><div class="wrap">{grid}</div></section>
 {f'<section><div class="wrap"><h2>Готовые подборки</h2><div class="ccs">{"".join(col_card(c) for c in related)}</div></div></section>' if related else ""}
 <section class="txt"><div class="wrap prose">{md(sec["body"])}</div></section>
