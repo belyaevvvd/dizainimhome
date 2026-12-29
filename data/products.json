@@ -1665,7 +1665,7 @@
   "YM13241346": {
    "ym": "YM13241346",
    "link": "https://market.yandex.ru/cc/BtdHnW",
-   "price": 2035,
+   "price": 2027,
    "rating": 4.8,
    "img": "5246132/2a0000018df921c4bd360b79ccd8b945219e",
    "title": "Шкатулка \"Музыкальная Балерина\", комод с ящиками, зеркало, бархат, 5 отделений",
@@ -1681,7 +1681,8 @@
    "vid": "shkatulka",
    "card": "102822752244",
    "neob": 1,
-   "checked": "2026-12-23"
+   "checked": "2026-12-29",
+   "reviews": 317
   },
   "YM13241347": {
    "ym": "YM13241347",
@@ -3576,8 +3577,8 @@
   "YM13247612": {
    "ym": "YM13247612",
    "link": "https://market.yandex.ru/cc/Btyibj",
-   "price": 292,
-   "rating": 4.9,
+   "price": 273,
+   "rating": 4.8,
    "img": "19352045/pic3e5c9109614360f1373dc4f440569920",
    "title": "Набор «Вырасти цветущую сакуру» из кристаллов",
    "komu": [
@@ -3590,7 +3591,9 @@
    ],
    "vid": "opyty",
    "card": "103763667218",
-   "neob": 1
+   "neob": 1,
+   "reviews": 52,
+   "checked": "2026-12-29"
   },
   "YM13247613": {
    "ym": "YM13247613",
@@ -3797,8 +3800,8 @@
   "YM13247629": {
    "ym": "YM13247629",
    "link": "https://market.yandex.ru/cc/Btyp5e",
-   "price": 825,
-   "rating": 4.9,
+   "price": 818,
+   "rating": 5.0,
    "img": "11919271/2a00000195a43489444c576498d551b032da",
    "title": "Копилка-сейф с кодом и отпечатком пальца, розовая",
    "komu": [
@@ -3810,7 +3813,9 @@
    ],
    "vid": "kopilka",
    "card": "103822178679",
-   "neob": 1
+   "neob": 1,
+   "reviews": 60,
+   "checked": "2026-12-29"
   },
   "YM13247632": {
    "ym": "YM13247632",
@@ -4112,7 +4117,7 @@
   "YM13247652": {
    "ym": "YM13247652",
    "link": "https://market.yandex.ru/cc/Btyv3D",
-   "price": 955,
+   "price": 954,
    "rating": 4.6,
    "img": "23216272/pic1f1ab814a2d8de5ffa34101713372798",
    "title": "Ночник-сфера с медузами",
@@ -4129,7 +4134,8 @@
    "vid": "nochnik",
    "card": "4612878116",
    "neob": 1,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29",
+   "reviews": 98
   },
   "YM13247653": {
    "ym": "YM13247653",
@@ -7374,7 +7380,7 @@
    "vid": "antistress",
    "card": "6082239305",
    "reviews": 48,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "YM13328637": {
    "ym": "YM13328637",
@@ -7449,6 +7455,162 @@
    "card": "6082239312",
    "reviews": 38,
    "checked": "2026-12-28"
+  },
+  "YM13329837": {
+   "ym": "YM13329837",
+   "link": "https://market.yandex.ru/cc/BxbCsk",
+   "price": 350,
+   "rating": 5.0,
+   "img": "12252129/2a00000194e0737ccd6e5e1a4d3272cdcc06",
+   "title": "Набор для творчества Школа талантов «Плетём браслет», от 5 лет",
+   "komu": [
+    "rebenku"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "braslet",
+   "card": "103545334313",
+   "reviews": 22,
+   "checked": "2026-12-29"
+  },
+  "YM13329838": {
+   "ym": "YM13329838",
+   "link": "https://market.yandex.ru/cc/BxbDzQ",
+   "price": 356,
+   "rating": 4.9,
+   "img": "11483501/2a00000197f40e04138156c66130456a36a0",
+   "title": "Пенал мягкий Brauberg Pastel, 2 отделения, розовый, 21×9,5×5 см",
+   "komu": [
+    "rebenku"
+   ],
+   "interes": [
+    "rabota"
+   ],
+   "vid": "penal",
+   "card": "102992499054",
+   "reviews": 101,
+   "checked": "2026-12-29"
+  },
+  "YM13329839": {
+   "ym": "YM13329839",
+   "link": "https://market.yandex.ru/cc/BxbEPE",
+   "price": 211,
+   "rating": 4.8,
+   "img": "17640514/2a000001993ddf7090b6b59f246eac740b5a",
+   "title": "Косметичка на молнии с ручками «Кошачьи лапки», 7×12×21 см",
+   "komu": [
+    "rebenku",
+    "podruge",
+    "devushke"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "kosmetichka",
+   "card": "4651188753",
+   "reviews": 537,
+   "checked": "2026-12-29"
+  },
+  "YM13329842": {
+   "ym": "YM13329842",
+   "link": "https://market.yandex.ru/cc/BxbFaZ",
+   "price": 575,
+   "rating": 4.9,
+   "img": "12387925/2a000001997db8419d2d4aacb0931a793d40",
+   "title": "Ручки гелевые Пифагор «Радуга», 30 цветов, линия 0,5 мм",
+   "komu": [
+    "rebenku"
+   ],
+   "interes": [
+    "rabota"
+   ],
+   "vid": "ruchki",
+   "card": "102104648018",
+   "reviews": 179,
+   "checked": "2026-12-29"
+  },
+  "YM13329844": {
+   "ym": "YM13329844",
+   "link": "https://market.yandex.ru/cc/BxbG5K",
+   "price": 248,
+   "rating": 4.9,
+   "img": "20954341/pice436bbc7076916f66d939bbb0a26c24e",
+   "title": "Наклейки для девочек «Принцессы» Дисней, 3 альбома, 450 штук",
+   "komu": [
+    "rebenku"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "naklejki",
+   "card": "101997895177",
+   "reviews": 146,
+   "checked": "2026-12-29"
+  },
+  "YM13329847": {
+   "ym": "YM13329847",
+   "link": "https://market.yandex.ru/cc/BxbHSB",
+   "price": 918,
+   "rating": 4.8,
+   "img": "6879515/2a00000193069d5e2548f12bffbaea86af32",
+   "title": "Блокнот с кодовым замком, жёлтый",
+   "komu": [
+    "rebenku",
+    "podruge",
+    "devushke"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "bloknot",
+   "card": "102103646017",
+   "reviews": 45,
+   "checked": "2026-12-29",
+   "neob": 1
+  },
+  "YM13329848": {
+   "ym": "YM13329848",
+   "link": "https://market.yandex.ru/cc/BxbHtz",
+   "price": 1335,
+   "rating": 4.9,
+   "img": "3609127/2a00000199139ad28be3fd7e9a1b4f0ec2ee",
+   "title": "Маленькая музыкальная квадратная шкатулка с выдвижным отделением",
+   "komu": [
+    "rebenku",
+    "podruge",
+    "devushke",
+    "zhene"
+   ],
+   "interes": [
+    "dekor"
+   ],
+   "vid": "shkatulka",
+   "card": "4623008922",
+   "reviews": 145,
+   "checked": "2026-12-29",
+   "neob": 1
+  },
+  "YM13329849": {
+   "ym": "YM13329849",
+   "link": "https://market.yandex.ru/cc/BxbJcL",
+   "price": 565,
+   "rating": 4.8,
+   "img": "12363834/pic064bd6d2c216334aa714e5a0277641c3",
+   "title": "Набор для создания парных браслетов с азбукой Морзе",
+   "komu": [
+    "rebenku",
+    "podruge",
+    "devushke"
+   ],
+   "interes": [
+    "otdyh"
+   ],
+   "vid": "braslet",
+   "card": "102673314404",
+   "reviews": 308,
+   "checked": "2026-12-29",
+   "neob": 1
   }
  }
 }
