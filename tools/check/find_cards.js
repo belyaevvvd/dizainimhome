@@ -5,7 +5,7 @@
 // Итог: window.FIND_OUT = {ym: "номер" | null}, прогресс window.FIND_DONE, копия в localStorage "dz_cards".
 (function () {
   const items = window.FIND_ITEMS || []; window.FIND_OUT = {}; window.FIND_DONE = 0;
-  const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-3000px;width:1300px;height:2000px'; document.body.appendChild(fr);
+  const fr = document.createElement('iframe'); fr.setAttribute('sandbox', 'allow-scripts allow-same-origin'); /* без sandbox выдача в iframe иногда уводит саму вкладку на другую страницу и обрывает скрипты */ fr.style.cssText = 'position:fixed;left:-3000px;width:1300px;height:2000px'; document.body.appendChild(fr);
   const find = async (q, code) => {
     fr.src = '/search?text=' + encodeURIComponent(q);
     await new Promise(r => { fr.onload = r; setTimeout(r, 15000); });
