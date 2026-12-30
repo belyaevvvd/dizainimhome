@@ -243,13 +243,13 @@ def head(title, desc, path, lds=(), og_img=""):
 <main>"""
 
 TABBAR = "".join(f'<a href="{h}">{ic(i)}<span>{t}</span>{BADGE if h == "/vishlist/" else ""}</a>' for h, i, t in TABS)
-def foot():
+def foot(note=""):
     links = "".join(f'<a href="/podborki/{c["slug"]}/">{esc(c["title"])}</a>' for c in COLS[:6])
     return f"""</main>
 <footer class="ftr"><div class="wrap ftr-in">
 <div><a class="logo" href="/"><span class="logo-d">d</span><span>дизайним</span></a>
 <p>Подборки красивых, полезных и иногда смешных вещей для дома. Плюс бесплатные инструменты: подбор подарка, Тайный Санта и вишлист.</p>
-<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p></div>
+<p><a href="{CFG["telegram"]}" rel="noopener">Telegram</a>, <a href="{CFG["vk"]}" rel="noopener">ВКонтакте</a>, <a href="{CFG["dzen"]}" rel="noopener">Дзен</a></p>{note}</div>
 <div><b>Подборки</b>{links}</div>
 <div><b>Инструменты</b><a href="/chto-podarit/">Подобрать подарок</a><a href="/tajnyj-santa/">Тайный Санта онлайн</a><a href="/vishlist/">Создать вишлист</a><a href="/priglashenie/">Приглашение на праздник</a><a href="/razmer-kolca/">Размер кольца</a><a href="/razmery-odezhdy/">Размеры одежды</a><a href="/godovshchiny-svadby/">Годовщины свадьбы</a><a href="/podarochnyj-sertifikat/">Подарочный сертификат</a><a href="/pozdravleniya/">Поздравления</a><a href="/remont/">Калькуляторы ремонта</a><a href="/katalog/">Каталог</a></div>
 <div><b>Разделы</b><a href="/podborki/">Все подборки</a><a href="/stati/">Статьи</a><a href="/komu/">Кому подарок</a><a href="/povod/">По поводу</a><a href="/budzhet/">По бюджету</a><a href="/dom/">Для дома</a><a href="/muzhchinam/">Мужчинам</a><a href="/o-proekte/">О проекте</a><a href="/konfidencialnost/">Конфиденциальность</a></div>

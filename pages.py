@@ -60,7 +60,8 @@ def build_index():
     kids = pick(lambda p: "rebenku" in p["komu"] and p["vid"] != "stolik", 10, 2)
     ps = lambda k: next(x for x in SECTIONS if x["type"] == "budzhet" and x["key"] == k)
     bud = "".join(f'<a href="{sec_path(ps(k))}"><b>{esc(ps(k)["name"])}</b></a>' for k in ORDER["budzhet"])
-    page = head("Дизайним: что подарить, Тайный Санта онлайн, вишлист и вещи для дома", "Подберите подарок за полминуты, проведите Тайного Санту онлайн, соберите вишлист и смотрите готовые подборки вещей для дома с ценами. Бесплатно и без регистрации.", "/", [org, faq_ld(faq)]) + f"""
+    code = CFG.get("market_blog_code", "")  # код проверки блога в реферальной программе Маркета, после проверки убрать из config.json
+    page = head("Дизайним: что подарить, Тайный Санта онлайн, вишлист и вещи для дома", "Подберите подарок за полминуты, проведите Тайного Санту онлайн, соберите вишлист и смотрите готовые подборки вещей для дома с ценами. Бесплатно и без регистрации." + (f" {code}" if code else ""), "/", [org, faq_ld(faq)]) + f"""
 <section class="home-hero"><div class="wrap hh"><div class="hh-tx">
 <h1>Поможем выбрать подарок и красивые вещи для дома</h1>
 <p class="lead">Скажите, кому дарите, ответьте ещё на пять коротких вопросов и получите список под свой бюджет. Займёт полминуты.</p>
@@ -80,7 +81,7 @@ def build_index():
 {st_band()}
 <section><div class="wrap"><h2>Какой повод?</h2>{chips("povod")}</div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2>{faq_html(faq)}</div></section>
-{tg_band()}""" + foot()
+{tg_band()}""" + foot(f"<p><small>{esc(code)}</small></p>" if code else "")
     write("/", page)
 
 def _nth_sunday(y, m, n):
