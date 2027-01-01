@@ -120,18 +120,36 @@
     location.replace("/vishlist/" + (sh.length ? "#w=" + D.pack({ n: "", i: sh.map(function (y) { return y.replace(/^YM/, ""); }) }) : ""));
   }
 
-  // ближайшие праздники: дни считаются в браузере, чтобы блок не устаревал между сборками
+  // ближайшие праздники: дни считаются в браузере, чтобы блок не устаревал между сборками.
+  // Вкладку держат открытой сутками без перезагрузки, поэтому пересчитываем при возврате на неё и раз в 10 минут
   var soon = document.querySelector("[data-soon]");
-  if (soon) {
-    var shown = 0, seen = {};
+  function days() {
+    var shown = 0, seen = {}, n = new Date(), t0 = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
     soon.querySelectorAll(".soon-c").forEach(function (c) {
-      var p = c.getAttribute("data-date").split("-"), n = new Date(), h = c.getAttribute("href");
-      var d = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5), ok = d >= 0 && shown < 3 && !seen[h];
+      var p = c.getAttribute("data-date").split("-"), h = c.getAttribute("href");
+      var d = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - t0) / 864e5), ok = d >= 0 && shown < 3 && !seen[h];
       c.hidden = !ok; if (!ok) return;
       shown++; seen[h] = 1;
       c.querySelector(".soon-d").textContent = d === 0 ? "сегодня" : d === 1 ? "завтра" : "через " + D.plural(d, "день", "дня", "дней");
     });
   }
+  if (soon) {
+    days();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) days(); });
+    window.addEventListener("pageshow", days);
+    setInterval(days, 6e5);
+  }
+
+  // картинка не дошла из-за обрыва связи: просим её ещё дважды, через 2 и 6 секунд, и при возврате на вкладку
+  function again(i) {
+    var n = +i.getAttribute("data-rt") || 0; if (n > 1) return;
+    i.setAttribute("data-rt", n + 1);
+    setTimeout(function () { i.src = i.src; }, n ? 6000 : 2000);
+  }
+  function broken() { return [].filter.call(document.images, function (i) { return i.getAttribute("src") && i.complete && !i.naturalWidth; }); }
+  document.addEventListener("error", function (e) { if (e.target.tagName === "IMG" && e.target.getAttribute("src")) again(e.target); }, true);
+  broken().forEach(again);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) broken().forEach(function (i) { i.removeAttribute("data-rt"); again(i); }); });
 
   // активная вкладка нижнего меню
   document.querySelectorAll(".tabs a").forEach(function (a) {
