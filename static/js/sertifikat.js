@@ -225,6 +225,13 @@
     root.querySelector('input[name="d"][value="' + LK[m[2]] + '"]').checked = true;
   } catch (e) {}
 
+  // готовая идея из статьи: #w=что&z=заголовок&k=кому&o=от кого&p=пожелание&d=оформление
+  if (/^#w=/.test(location.hash)) try {
+    var q = new URLSearchParams(location.hash.slice(1).replace(/\+/g, "%2B"));
+    [["w", "c-what", 70], ["z", "c-head", 40], ["k", "c-to", 40], ["o", "c-from", 40], ["p", "c-wish", 260]].forEach(function (f) { var t = q.get(f[0]); if (t) $(f[1]).value = t.slice(0, f[2]); });
+    if (Object.prototype.hasOwnProperty.call(DS, q.get("d"))) root.querySelector('input[name="d"][value="' + q.get("d") + '"]').checked = true;
+  } catch (e) {}
+
   document.body.classList.add("pr-cert");
   window.CERT = { paint: paint, keys: Object.keys(DS) };
   var F = ["600 40px Playfair", "600 40px Caveat", "400 40px Inter", "600 40px Inter", "800 40px Inter"];

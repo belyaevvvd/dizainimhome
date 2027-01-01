@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Картинки для /podarochnyj-sertifikat/ и превью ссылок: рисует их тот же static/js/sertifikat.js, что и на сайте.
 Запуск после правки оформлений: python3 build.py, затем в dist поднять python3 -m http.server 8165 и python3 tools/cert_img.py http://127.0.0.1:8165"""
-import base64, io, sys
+import base64, io, json, sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -24,6 +24,9 @@ with sync_playwright() as p:
     for k, (h, w, t) in DEMO.items():
         s = g.evaluate("([k,h,w,t])=>{var c=document.createElement('canvas');CERT.paint(c,k,false,{head:h,what:w,to:t,wish:'',from:'Ваше имя',till:''});return c.toDataURL('image/png').split(',')[1]}", [k, h, w, t]); big[k] = s
         Image.open(io.BytesIO(base64.b64decode(s))).convert("RGB").resize((420, 296), Image.LANCZOS).save(ROOT / f"static/img/sertifikat/{k}.webp", quality=82, method=6)
+    for k, e in json.loads((ROOT / "data/obrazcy-sertifikatov.json").read_text(encoding="utf-8")).items():  # образцы для статьи
+        s = g.evaluate("([k,e])=>{var c=document.createElement('canvas');CERT.paint(c,e.d,false,{head:e.z||'',what:e.w,to:e.k||'',wish:e.p||'',from:e.o||'',till:''});return c.toDataURL('image/png').split(',')[1]}", [k, e])
+        Image.open(io.BytesIO(base64.b64decode(s))).convert("RGB").resize((1050, 740), Image.LANCZOS).save(ROOT / f"static/img/sertifikat/{k}.webp", quality=84, method=6)
     g = b.new_page(viewport={"width": 1200, "height": 630})  # чистая страница без CSP сайта
     def shot(html, name):
         g.set_content(html); g.wait_for_timeout(500)

@@ -7,8 +7,12 @@ lead: Возьмите маленькую бытовую радость, нап�
 date: 2026-12-27
 publish_at: 2026-12-27T18:19
 cover: /img/og/shutochnye-sertifikaty.jpg
-podborka: smeshnye-podarki | Смешные подарки с ценами
+updated: 2027-01-01
 tool: /podarochnyj-sertifikat/ | Бланк для сертификата | Поменяйте заголовок, впишите шутку, скачайте картинку или распечатайте.
+knopka: Сделать сертификат | Бесплатно и без регистрации. У каждой идеи ниже есть кнопка «Сделать»: текст сам встанет на бланк.
+obrazcy: shutochnyj-tishina shutochnyj-pokupka shutochnyj-mame
+idei: bilet konfetti serdce kot
+ryadom: Подарки к сертификату | smeshnye-podarki YM13314337 | kollegam YM13314358 | mame YM13241674 | pape YM13314334 | muzhu YM13325152 | zhene YM13241346 | drugu YM13247076 | rebenku YM13247646
 items:
 ---
 ## Из чего складывается смешной сертификат?
