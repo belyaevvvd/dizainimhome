@@ -8,6 +8,8 @@ hub: podarki
 tags: 8 марта, учителю, от класса
 povod: 8-marta
 komu: kollegam
+cover: /img/podborki/podarok-uchitelyu-na-8-marta
+cover_alt: Вещи из подборки на белом фоне, надпись «Учителю на 8 марта»
 date: 2027-01-03
 publish_at: 2027-01-03T23:19
 items:

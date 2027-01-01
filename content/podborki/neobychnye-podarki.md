@@ -8,6 +8,8 @@ hub: podarki
 tags: необычные, прикольные, для друзей
 povod: novyj-god
 komu: drugu podruge muzhu devushke
+cover: /img/podborki/neobychnye-podarki
+cover_alt: Вещи из подборки на белом фоне, надпись «Необычные подарки»
 date: 2026-12-23
 items:
 - YM13247603 | Лава-лампа высотой 39 см: красный воск медленно всплывает в фиолетовой жидкости. Смотреть можно вместо сериала.

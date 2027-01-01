@@ -7,6 +7,8 @@ lead: Снаряжение для походов и выездов на прир
 hub: podarki
 povod: 23-fevralya
 komu: pape drugu muzhu
+cover: /img/podborki/podarok-turistu
+cover_alt: Вещи из подборки на белом фоне, надпись «Туристу в поход»
 date: 2026-12-21
 items:
 - YM13229075 | Палатка на надувном каркасе на пять мест ставится без дуг и подойдёт для семейного кемпинга.

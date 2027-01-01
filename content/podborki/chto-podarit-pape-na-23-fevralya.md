@@ -8,6 +8,8 @@ hub: podarki
 tags: 23 февраля, папе, отцу
 povod: 23-fevralya
 komu: pape muzhu drugu
+cover: /img/podborki/chto-podarit-pape-na-23-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Папе на 23 февраля»
 date: 2026-12-27
 publish_at: 2026-12-27T20:11
 items:

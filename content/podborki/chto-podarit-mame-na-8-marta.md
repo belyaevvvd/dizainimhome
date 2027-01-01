@@ -8,6 +8,8 @@ hub: podarki
 tags: 8 марта, маме, коллегам
 povod: 8-marta
 komu: mame zhene kollegam
+cover: /img/podborki/chto-podarit-mame-na-8-marta
+cover_alt: Вещи из подборки на белом фоне, надпись «Маме на 8 марта»
 date: 2026-12-23
 publish_at: 2026-12-23T18:25
 items:

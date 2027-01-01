@@ -8,6 +8,8 @@ hub: podarki
 tags: 14 февраля, парню, мужу
 povod: 14-fevralya
 komu: muzhu drugu
+cover: /img/podborki/chto-podarit-parnyu-na-14-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Парню на 14 февраля»
 date: 2026-12-25
 publish_at: 2026-12-25T18:30
 items:

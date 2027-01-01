@@ -8,6 +8,8 @@ hub: podarki
 tags: 23 февраля, дедушке, от внуков
 povod: 23-fevralya
 komu: pape
+cover: /img/podborki/podarok-dedushke-na-23-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Дедушке на 23 февраля»
 date: 2027-01-04
 publish_at: 2027-01-04T22:05
 items:

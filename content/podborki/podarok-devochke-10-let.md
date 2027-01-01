@@ -8,6 +8,8 @@ hub: podarki
 tags: день рождения, Новый год, детям, 10 лет
 povod: novyj-god
 komu: rebenku
+cover: /img/podborki/podarok-devochke-10-let
+cover_alt: Вещи из подборки на белом фоне, надпись «Девочке 10 лет»
 date: 2026-12-24
 items:
 - YM13251945 | Водяные лилии, новинка июня 2026 года, от 9 лет.

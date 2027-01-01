@@ -8,6 +8,8 @@ hub: podarki
 tags: 23 февраля, мужу, коллегам
 povod: 23-fevralya
 komu: muzhu pape drugu kollegam
+cover: /img/podborki/podarok-muzhu-na-23-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Мужу на 23 февраля»
 date: 2026-12-24
 publish_at: 2026-12-24T23:43
 items:

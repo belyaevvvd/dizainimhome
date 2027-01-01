@@ -8,6 +8,8 @@ hub: podarki
 tags: мужчине, мужу, папе, другу
 povod: novyj-god
 komu: muzhu pape drugu kollegam
+cover: /img/podborki/nedorogoj-podarok-muzhchine
+cover_alt: Вещи из подборки на белом фоне, надпись «Мужчине и недорого»
 date: 2026-12-23
 items:
 - YM13246813 | Мультитул с молотком в чехле: плоскогубцы, отвёртки и молоток в одной ручке.

@@ -8,6 +8,8 @@ hub: podarki
 tags: подруге, девушке, недорого
 povod: novyj-god
 komu: podruge devushke
+cover: /img/podborki/chto-podarit-podruge-nedorogo
+cover_alt: Вещи из подборки на белом фоне, надпись «Подруге и недорого»
 date: 2026-12-23
 items:
 - YM13246820 | Свеча «Коньячная груша» на кокосовом воске. Пахнет десертом, стоит меньше похода в кофейню.

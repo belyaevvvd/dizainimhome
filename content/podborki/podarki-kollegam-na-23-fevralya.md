@@ -8,6 +8,8 @@ hub: podarki
 tags: 23 февраля, коллегам, недорого
 povod: 23-fevralya
 komu: kollegam
+cover: /img/podborki/podarki-kollegam-na-23-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Коллегам на 23 февраля»
 date: 2026-12-30
 publish_at: 2026-12-30T20:11
 items:

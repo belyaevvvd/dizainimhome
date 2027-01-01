@@ -9,6 +9,8 @@ tags: Новый год, родителям, маме, папе
 povod: novyj-god
 komu: mame pape
 og: /img/og/roditeli.jpg
+cover: /img/podborki/podarki-roditelyam-na-novyj-god
+cover_alt: Вещи из подборки на белом фоне, надпись «Родителям на Новый год»
 date: 2026-12-23
 items:
 - YM13226656 | Аэрогриль DEMIAND на 6 литров с управлением со смартфона, чтобы жарить без масла и без брызг по всей кухне.

@@ -8,6 +8,8 @@ hub: dom
 tags: кухня, хранение, для дома
 komu: sebe mame
 og: /img/og/holodilnik.jpg
+cover: /img/podborki/organajzery-dlya-holodilnika
+cover_alt: Вещи из подборки на белом фоне, надпись «Порядок в холодильнике»
 date: 2026-12-23
 publish_at: 2026-12-26T20:10
 items:

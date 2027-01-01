@@ -7,6 +7,8 @@ lead: Девять вещей, которые меняют старую ванн
 hub: dom
 tags: ванная, без ремонта, для дома
 komu: sebe
+cover: /img/podborki/kak-uluchshit-vannuyu
+cover_alt: Вещи из подборки на белом фоне, надпись «Ванная без ремонта»
 date: 2026-12-31
 publish_at: 2026-12-31T18:40
 items:

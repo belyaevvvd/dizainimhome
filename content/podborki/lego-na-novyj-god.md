@@ -8,6 +8,8 @@ hub: podarki
 tags: Новый год, детям, LEGO
 povod: novyj-god
 komu: rebenku
+cover: /img/podborki/lego-na-novyj-god
+cover_alt: Вещи из подборки на белом фоне, надпись «Лего на Новый год»
 date: 2026-12-24
 items:
 - YM13251875 | Скелет из Minecraft, новинка июня 2026 года: 502 детали, от 10 лет.

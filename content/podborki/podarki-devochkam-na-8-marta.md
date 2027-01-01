@@ -8,6 +8,8 @@ hub: podarki
 tags: 8 марта, девочкам, в класс
 povod: 8-marta
 komu: rebenku
+cover: /img/podborki/podarki-devochkam-na-8-marta
+cover_alt: Вещи из подборки на белом фоне, надпись «Девочкам на 8 марта»
 date: 2026-12-29
 publish_at: 2026-12-29T19:50
 items:

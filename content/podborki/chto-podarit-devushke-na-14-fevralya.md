@@ -8,6 +8,8 @@ hub: podarki
 tags: 14 февраля, девушке, жене
 povod: 14-fevralya
 komu: devushke zhene podruge
+cover: /img/podborki/chto-podarit-devushke-na-14-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Девушке на 14 февраля»
 date: 2026-12-22
 publish_at: 2026-12-22T19:38
 items:

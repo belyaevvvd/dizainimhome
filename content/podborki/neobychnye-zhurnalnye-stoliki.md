@@ -8,6 +8,8 @@ hub: dom
 tags: мебель, гостиная, спальня, необычное
 povod: novoselye
 komu: sebe podruge devushke zhene
+cover: /img/podborki/neobychnye-zhurnalnye-stoliki
+cover_alt: Вещи из подборки на белом фоне, надпись «Столики с характером»
 date: 2026-12-28
 publish_at: 2026-12-28T20:04
 items:

@@ -8,6 +8,8 @@ hub: podarki
 tags: 8 марта, коллегам, недорого
 povod: 8-marta
 komu: kollegam
+cover: /img/podborki/podarki-kollegam-na-8-marta
+cover_alt: Вещи из подборки на белом фоне, надпись «Коллегам на 8 марта»
 date: 2027-01-01
 publish_at: 2027-01-01T20:11
 items:

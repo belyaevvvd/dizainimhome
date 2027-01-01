@@ -7,6 +7,8 @@ lead: Снасти и вещи для долгих часов на берегу,
 hub: podarki
 povod: 23-fevralya
 komu: pape drugu muzhu
+cover: /img/podborki/podarok-rybaku
+cover_alt: Вещи из подборки на белом фоне, надпись «Рыбаку на удачу»
 date: 2026-12-21
 items:
 - YM13229057 | Штекерный спиннинг длиной 2,44 м с тестом 7–28 г подходит для ловли щуки и окуня джигом.

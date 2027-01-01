@@ -8,6 +8,8 @@ hub: dom
 tags: кухня, посуда, декор
 komu: sebe mame zhene podruge
 og: /img/og/kuhnya.jpg
+cover: /img/podborki/kuhnya-kak-v-pinterest
+cover_alt: Вещи из подборки на белом фоне, надпись «Кухня как из Pinterest»
 date: 2026-12-23
 items:
 - YM13241635 | Лимонница с гусями. Половинка лимона под крышкой не сохнет, а гуси просто поднимают настроение.

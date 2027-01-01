@@ -8,6 +8,8 @@ hub: podarki
 tags: Тайный Санта, до 1000 ₽, Новый год
 povod: novyj-god
 komu: kollegam podruge
+cover: /img/podborki/tajnyj-santa-do-1000-rublej
+cover_alt: Вещи из подборки на белом фоне, надпись «Тайный Санта до 1000 рублей»
 date: 2026-12-21
 items:
 - YM13226598 | Ежедневник в стиле Хобоничи на 2027 год с недельной разметкой, формат А6.

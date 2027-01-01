@@ -8,6 +8,8 @@ hub: podarki
 tags: Новый год, день рождения, бабушке
 povod: novyj-god
 komu: mame
+cover: /img/podborki/chto-podarit-babushke
+cover_alt: Вещи из подборки на белом фоне, надпись «Бабушке с любовью»
 date: 2026-12-24
 items:
 - YM13247618 | Книга-открытка о бабушке, которую заполняет тот, кто дарит.

@@ -8,6 +8,8 @@ hub: dom
 tags: мебель, гостиная, детская, необычное
 povod:
 komu: podruge
+cover: /img/podborki/zhurnalnye-stoliki-personazhi
+cover_alt: Вещи из подборки на белом фоне, надпись «Столики из мультиков»
 date: 2026-12-21
 items:
 - YM13226670 | На плоскую голову Тома удобно ставить кружку.

@@ -8,6 +8,8 @@ hub: podarki
 tags: Новый год, детям, 10 лет
 povod: novyj-god
 komu: rebenku
+cover: /img/podborki/podarok-malchiku-10-let
+cover_alt: Вещи из подборки на белом фоне, надпись «Мальчику 10 лет»
 date: 2026-12-24
 items:
 - YM13251875 | Скелет из Minecraft, новинка июня 2026 года: 502 детали, от 10 лет.

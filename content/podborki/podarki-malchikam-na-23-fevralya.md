@@ -8,6 +8,8 @@ hub: podarki
 tags: 23 февраля, мальчикам, в класс
 povod: 23-fevralya
 komu: rebenku
+cover: /img/podborki/podarki-malchikam-na-23-fevralya
+cover_alt: Вещи из подборки на белом фоне, надпись «Мальчикам на 23 февраля»
 date: 2027-01-02
 publish_at: 2027-01-02T20:11
 items:

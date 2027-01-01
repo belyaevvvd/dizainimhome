@@ -8,6 +8,8 @@ hub: podarki
 tags: Новый год, детям
 povod: novyj-god
 komu: rebenku
+cover: /img/podborki/chto-podarit-rebenku-na-novyj-god
+cover_alt: Вещи из подборки на белом фоне, надпись «Ребёнку на Новый год»
 date: 2026-12-23
 items:
 - YM13246799 | Магнитные палочки и шарики, 72 детали. Собирать можно фигуры, домики и всё, что придумается.

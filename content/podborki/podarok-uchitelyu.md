@@ -8,6 +8,8 @@ hub: podarki
 tags: Новый год, учителю
 povod: novyj-god
 komu: kollegam
+cover: /img/podborki/podarok-uchitelyu
+cover_alt: Вещи из подборки на белом фоне, надпись «Спасибо учителю»
 date: 2026-12-24
 items:
 - YM13247606 | Картина с движущимся песком, 25 см: песок пересыпается и складывается в новый рисунок.

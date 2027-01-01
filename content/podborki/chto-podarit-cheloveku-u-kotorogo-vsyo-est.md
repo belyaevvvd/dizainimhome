@@ -7,6 +7,8 @@ lead: Вещей у него хватает. Поэтому дарим восп�
 hub: podarki
 tags: у которого всё есть, необычные
 komu: mame pape rukovoditelyu muzhu zhene
+cover: /img/podborki/chto-podarit-cheloveku-u-kotorogo-vsyo-est
+cover_alt: Вещи из подборки на белом фоне, надпись «Для тех, у кого всё есть»
 date: 2026-12-23
 items:
 - YM13247644 | Фоторамка на 10 дюймов с Wi-Fi. Внуки и дети в другом городе остаются на виду.

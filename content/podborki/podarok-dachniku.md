@@ -7,6 +7,8 @@ lead: Техника для ухода за участком и мангалы �
 hub: podarki
 povod: 23-fevralya
 komu: pape muzhu
+cover: /img/podborki/podarok-dachniku
+cover_alt: Вещи из подборки на белом фоне, надпись «Дачнику в хозяйство»
 date: 2026-12-21
 items:
 - YM13229090 | Электрическая газонокосилка Huter мощностью 1400 Вт с травосборником на 35 литров.

@@ -7,6 +7,8 @@ lead: Свет, стены и текстиль. Три вещи, которые 
 hub: dom
 tags: комната, декор, для дома
 komu: sebe podruge devushke
+cover: /img/podborki/veshchi-dlya-komnaty-kak-v-pinterest
+cover_alt: Вещи из подборки на белом фоне, надпись «Комната как из Pinterest»
 date: 2026-12-23
 publish_at: 2026-12-24T19:20
 items:
