@@ -1618,7 +1618,8 @@
    "vid": "lampa",
    "card": "4794240285",
    "neob": 1,
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "out": "2027-01-02"
   },
   "YM13241340": {
    "ym": "YM13241340",
@@ -1743,7 +1744,7 @@
    "vid": "pled",
    "card": "103155133539",
    "checked": "2026-12-23",
-   "out": "2026-12-29"
+   "out": "2027-01-02"
   },
   "YM13241352": {
    "ym": "YM13241352",
@@ -2946,7 +2947,7 @@
    "vid": "svecha",
    "card": "226071919424872448",
    "checked": "2026-12-23",
-   "out": "2026-12-29"
+   "out": "2027-01-02"
   },
   "YM13246821": {
    "ym": "YM13246821",
@@ -3853,7 +3854,8 @@
    "card": "103822178679",
    "neob": 1,
    "reviews": 60,
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "out": "2027-01-02"
   },
   "YM13247632": {
    "ym": "YM13247632",
@@ -4250,7 +4252,8 @@
    ],
    "vid": "termokruzhka",
    "card": "103666623240",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "out": "2027-01-02"
   },
   "YM13247664": {
    "ym": "YM13247664",
@@ -4373,7 +4376,8 @@
    ],
    "vid": "lego",
    "card": "4507616022",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "out": "2027-01-02"
   },
   "YM13251937": {
    "ym": "YM13251937",
@@ -4442,7 +4446,8 @@
    ],
    "vid": "lego",
    "card": "4844320481",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "out": "2027-01-02"
   },
   "YM13251961": {
    "ym": "YM13251961",
@@ -5708,7 +5713,8 @@
    "card": "102247634797",
    "checked": "2026-12-27",
    "neob": 1,
-   "men": 1
+   "men": 1,
+   "out": "2027-01-02"
   },
   "YM13314051": {
    "ym": "YM13314051",
@@ -6701,7 +6707,8 @@
    "reviews": 1968,
    "card": "102185689396",
    "checked": "2026-12-27",
-   "men": 1
+   "men": 1,
+   "out": "2027-01-02"
   },
   "YM13246961": {
    "ym": "YM13246961",
@@ -6770,7 +6777,8 @@
    "reviews": 166,
    "card": "4757909251",
    "checked": "2026-12-27",
-   "men": 1
+   "men": 1,
+   "out": "2027-01-02"
   },
   "YM13314209": {
    "ym": "YM13314209",
@@ -7974,6 +7982,493 @@
    "vid": "ruchka",
    "card": "4544194249",
    "checked": "2026-12-30"
+  },
+  "YM13344863": {
+   "ym": "YM13344863",
+   "link": "https://market.yandex.ru/cc/BzRTqi",
+   "price": 362,
+   "rating": 4.8,
+   "img": "17024330/piccade395f2606baaef532b5f81cbe7910",
+   "title": "Свеча «Ванильное печенье», кокосовый воск, 100 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "svecha",
+   "card": "226071315096907776",
+   "checked": "2027-01-02"
+  },
+  "YM13344953": {
+   "ym": "YM13344953",
+   "link": "https://market.yandex.ru/cc/BzRWsj",
+   "price": 191,
+   "rating": 4.7,
+   "img": "20342844/picd238f4d095b3adf55ca9f330c3b9731d",
+   "title": "Диффузор с палочками «Пион», 50 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "diffuzor",
+   "card": "6192539159",
+   "checked": "2027-01-02"
+  },
+  "YM13344958": {
+   "ym": "YM13344958",
+   "link": "https://market.yandex.ru/cc/BzRWz4",
+   "price": 467,
+   "rating": 4.7,
+   "img": "20004663/2a0000019ddaa41a55de2a382e61cdb51ea8",
+   "title": "Два диффузора с палочками: хлопок и пион, по 50 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "diffuzor",
+   "card": "103661265486",
+   "checked": "2027-01-02"
+  },
+  "YM13344964": {
+   "ym": "YM13344964",
+   "link": "https://market.yandex.ru/cc/BzRX77",
+   "price": 1334,
+   "rating": 4.6,
+   "img": "18761856/2a0000019e6e6eadcb539ec974640216b38f",
+   "title": "Диффузор с палочками «Пион», BAGO home, 50 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "diffuzor",
+   "card": "4706857130",
+   "checked": "2027-01-02"
+  },
+  "YM13344973": {
+   "ym": "YM13344973",
+   "link": "https://market.yandex.ru/cc/BzRXUQ",
+   "price": 537,
+   "rating": 4.8,
+   "img": "21698208/picd293091d88b85777227657a380d5674f",
+   "title": "Ароматическое саше для шкафа, 5 шт.",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "sashe",
+   "card": "102205443450",
+   "checked": "2027-01-02"
+  },
+  "YM13344976": {
+   "ym": "YM13344976",
+   "link": "https://market.yandex.ru/cc/BzRXao",
+   "price": 262,
+   "rating": 4.7,
+   "img": "16447100/pic1d0b7605774c8fdb2fc2408f822a0d6e",
+   "title": "Диффузор «Лесная сказка», 28 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "diffuzor",
+   "card": "4605644315",
+   "checked": "2027-01-02"
+  },
+  "YM13344982": {
+   "ym": "YM13344982",
+   "link": "https://market.yandex.ru/cc/BzRXgx",
+   "price": 756,
+   "rating": 4.6,
+   "img": "15243415/2a00000197c68ca61afe651b7ac0d60bf372",
+   "title": "Диффузор WHALEWAY «Еловые шишки и хвоя», 50 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "diffuzor",
+   "card": "4491885406",
+   "checked": "2027-01-02"
+  },
+  "YM13344985": {
+   "ym": "YM13344985",
+   "link": "https://market.yandex.ru/cc/BzRXoP",
+   "price": 232,
+   "rating": 4.6,
+   "img": "5254754/2a00000190ef167d31640ee54a28a0628423",
+   "title": "Свеча «Вишнёвый мусс», 100 мл",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "svecha",
+   "card": "103258153154",
+   "checked": "2027-01-02"
+  },
+  "YM13344989": {
+   "ym": "YM13344989",
+   "link": "https://market.yandex.ru/cc/BzRXv4",
+   "price": 130,
+   "rating": 4.8,
+   "img": "17648084/2a0000019d33207b1fa8debe9028d4c66b38",
+   "title": "Благовония-конусы HEM «Ладан и мирра»",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "blagovoniya",
+   "card": "5455486631",
+   "checked": "2027-01-02"
+  },
+  "YM13344994": {
+   "ym": "YM13344994",
+   "link": "https://market.yandex.ru/cc/BzRY2X",
+   "price": 1226,
+   "rating": 4.9,
+   "img": "11393104/pic5c1ec43d4b688208c149411e110b0546",
+   "title": "Большая свеча Pragma Malvi: шафран, уд и ветивер, 450 г",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "svecha",
+   "card": "4405633280",
+   "checked": "2027-01-02"
+  },
+  "YM13344996": {
+   "ym": "YM13344996",
+   "link": "https://market.yandex.ru/cc/BzRY98",
+   "price": 960,
+   "rating": 4.9,
+   "img": "17639124/pic4b1f6398d994277459444239aa942af5",
+   "title": "Свеча Pragma Laspa: перец, амбра и сандал, 170 г",
+   "komu": [
+    "mame",
+    "zhene",
+    "podruge",
+    "devushke",
+    "kollegam"
+   ],
+   "interes": [
+    "uyut",
+    "dekor"
+   ],
+   "vid": "svecha",
+   "card": "4405639764",
+   "checked": "2027-01-02"
+  },
+  "YM13345002": {
+   "ym": "YM13345002",
+   "link": "https://market.yandex.ru/cc/BzRYGZ",
+   "price": 921,
+   "rating": 4.9,
+   "img": "11318716/2a0000019681c7b2e3c727bdb6b8f3e1a50d",
+   "title": "Розовый коврик на стол BOOZO",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "kovrik",
+   "card": "101979734624",
+   "checked": "2027-01-02"
+  },
+  "YM13345006": {
+   "ym": "YM13345006",
+   "link": "https://market.yandex.ru/cc/BzRYQ8",
+   "price": 2662,
+   "rating": 4.9,
+   "img": "15419534/2a0000019736d1ae2be194d45c573cc69936",
+   "title": "Розовые клавиатура и мышь MOFii с котиками, русская раскладка",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "klaviatura",
+   "card": "103793089276",
+   "checked": "2027-01-02"
+  },
+  "YM13345010": {
+   "ym": "YM13345010",
+   "link": "https://market.yandex.ru/cc/BzRYXJ",
+   "price": 1303,
+   "rating": 4.9,
+   "img": "20636464/pic7f55a6c53314cde74e0c68cb3fd979c0",
+   "title": "Настольная лампа-гриб с регулировкой яркости",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "lampa",
+   "card": "4621600131",
+   "checked": "2027-01-02"
+  },
+  "YM13345015": {
+   "ym": "YM13345015",
+   "link": "https://market.yandex.ru/cc/BzRYeG",
+   "price": 220,
+   "rating": 5.0,
+   "img": "18524694/2a0000019e7cd5a0ce916bae5725e410acf2",
+   "title": "Стакан-органайзер для ручек на 120 предметов",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "organajzer",
+   "card": "103445536601",
+   "checked": "2027-01-02"
+  },
+  "YM13345017": {
+   "ym": "YM13345017",
+   "link": "https://market.yandex.ru/cc/BzRYmJ",
+   "price": 289,
+   "rating": 5.0,
+   "img": "11900957/2a00000190996c9cbb63b26e0b24b338ad5b",
+   "title": "Органайзер для мелочей с шестью ящичками",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "organajzer",
+   "card": "102664374484",
+   "checked": "2027-01-02"
+  },
+  "YM13345023": {
+   "ym": "YM13345023",
+   "link": "https://market.yandex.ru/cc/BzRYu9",
+   "price": 788,
+   "rating": 4.9,
+   "img": "14579750/2a0000019736cbbee4043e0deff965165655",
+   "title": "Розовая мышка-зайка MOFii, бесшумная",
+   "komu": [
+    "podruge",
+    "devushke",
+    "kollegam",
+    "sebe"
+   ],
+   "interes": [
+    "rabota",
+    "tekhnika"
+   ],
+   "vid": "mysh",
+   "card": "103792238644",
+   "checked": "2027-01-02"
+  },
+  "YM13345027": {
+   "ym": "YM13345027",
+   "link": "https://market.yandex.ru/cc/BzRZ2t",
+   "price": 2434,
+   "rating": 4.8,
+   "img": "20319421/pic6bf4247ea68ddbd77d76d905fbaae440",
+   "title": "Юбка плиссе миди",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "yubka",
+   "card": "5481884911",
+   "checked": "2027-01-02"
+  },
+  "YM13345030": {
+   "ym": "YM13345030",
+   "link": "https://market.yandex.ru/cc/BzRZA9",
+   "price": 1636,
+   "rating": 4.9,
+   "img": "22096050/pic36b4b707c55dcb615e18a9cd13784072",
+   "title": "Кардиган на пуговицах, бордовый",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "kardigan",
+   "card": "234359981419094016",
+   "checked": "2027-01-02"
+  },
+  "YM13345036": {
+   "ym": "YM13345036",
+   "link": "https://market.yandex.ru/cc/BzRZGm",
+   "price": 1639,
+   "rating": 4.9,
+   "img": "22304369/pic5049d773c482283ceb8a0b5491c0f2e1",
+   "title": "Чёрная сумка-тоут среднего размера",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "sumka",
+   "card": "4979218978",
+   "checked": "2027-01-02"
+  },
+  "YM13345039": {
+   "ym": "YM13345039",
+   "link": "https://market.yandex.ru/cc/BzRZPF",
+   "price": 195,
+   "rating": 4.7,
+   "img": "20008748/2a0000019f45df3a6816dbb1ad15dd959d13",
+   "title": "Чёрные ободки «Амелия», 5 шт.",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "obodki",
+   "card": "5640615957",
+   "checked": "2027-01-02"
+  },
+  "YM13345044": {
+   "ym": "YM13345044",
+   "link": "https://market.yandex.ru/cc/BzRZUx",
+   "price": 302,
+   "rating": 5.0,
+   "img": "17990003/2a0000019c75c38491d28a041bb11675041a",
+   "title": "Хлопковые гольфы",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "golfy",
+   "card": "5098945376",
+   "checked": "2027-01-02"
+  },
+  "YM13345049": {
+   "ym": "YM13345049",
+   "link": "https://market.yandex.ru/cc/BzRZbb",
+   "price": 1077,
+   "rating": 4.9,
+   "img": "18234312/pic1bc61a0851c11eef68fd153507c1ff4c",
+   "title": "Чёрный вельветовый рюкзак ZALUCHE для ноутбука",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "ryukzak",
+   "card": "5871589743",
+   "checked": "2027-01-02"
+  },
+  "YM13345051": {
+   "ym": "YM13345051",
+   "link": "https://market.yandex.ru/cc/BzRZhd",
+   "price": 390,
+   "rating": 4.7,
+   "img": "17665904/2a0000019cadc689f091bda3e86ae9970a02",
+   "title": "Чёрный галстук на резинке с подвеской",
+   "komu": [
+    "devushke",
+    "podruge",
+    "sebe"
+   ],
+   "interes": [],
+   "vid": "galstuk",
+   "card": "102317305560",
+   "checked": "2027-01-02"
   }
  }
 }
