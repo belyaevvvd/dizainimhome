@@ -11,6 +11,7 @@
 | Чат | Что делает | Какие файлы | С какого числа |
 |---|---|---|---|
 | Димы | Бронь подарков в вишлисте: код готов, ждёт команды на сервере (см. заметку ниже), потом включаем `"bron": true` | config.json, static/js/podarki.js, server/, deploy/add_bron.sh | 27.12.2026 |
+| Даниила | Статья «Что написать в подарочном сертификате» и Дзен про вишлист | content/stati/chto-napisat-v-podarochnom-sertifikate.md, dzen-img/vishlist-bez-nenuzhnogo/ | 01.01.2027 |
 
 ## Заметки другому чату
 
