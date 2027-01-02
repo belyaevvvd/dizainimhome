@@ -43,8 +43,35 @@ def url_of(f):
     r = "/" + f.relative_to(OUT).as_posix()
     return r[:-len("index.html")] if r.endswith("/index.html") else r
 
+WORDS = "девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать".split()
+SKIP = set("набор подарок подарка подароч подставк настольн портативн деревянн красн черн чёрн розов белы сталь металл работ ручная ручной режим режима режимов подсветк голосов сенсорн экраном управлен новогодн ароматич иску машинк прозрачн".split())
+
+def gone_goods():
+    """Подборки: в тексте не должно быть вещей, которые распроданы и пропали из списка, а число в заголовке должно совпадать с числом карточек.
+    Сравнение по началу слов из названия, поэтому это подсказка человеку: замечание, сборку не останавливает."""
+    goods = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))["products"]
+    goods = {p["ym"]: p for p in goods} if isinstance(goods, list) else goods
+    stems = lambda t: {w[:6] for w in re.findall(r"[а-яёa-z]{5,}", t.lower())}
+    out = []
+    for f in sorted((ROOT / "content/podborki").glob("*.md")):
+        head, text = f.read_text(encoding="utf-8").split("---\n", 2)[1:]
+        items = [(ym, t) for ym, t in re.findall(r"(?m)^- (YM\d+) \|(.*)$", head) if ym in goods]
+        live = [(ym, t) for ym, t in items if not goods[ym].get("out")]
+        meta = " ".join(re.findall(r"(?m)^(?:seo_title|description|h1|lead): (.*)$", head))
+        have = set().union(*[stems(goods[ym]["title"] + " " + t) for ym, t in live]) if live else set()
+        said = stems(re.sub(r"\]\([^)]*\)", " ", meta + " " + text))
+        for ym, _ in items:
+            if not goods[ym].get("out"): continue
+            hit = {w for w in stems(goods[ym]["title"]) & said - have if not any(w.startswith(x[:6]) or x.startswith(w) for x in SKIP)}
+            if hit: out.append(f"/podborki/{f.stem}/: в тексте осталось распроданное, {ym} «{goods[ym]['title'][:50]}» ({', '.join(sorted(hit))})")
+        m = re.search(r"(?<![\d-])(\d{1,2}) (?:\w+ )?(?:иде|подарк|вещ|набор)", meta) or next((re.search(rf"(?i)\b{w}\b", meta) for w in WORDS if re.search(rf"(?i)\b{w}\b (?:\w+ )?(?:иде|подарк|вещ|набор)", meta)), None)
+        if m:
+            n = int(m[1]) if m.groups() else WORDS.index(m[0].lower()) + 9
+            if n != len(live): out.append(f"/podborki/{f.stem}/: в заголовке {n}, в продаже {len(live)}")
+    return out
+
 def main():
-    err, warn = [], []
+    err, warn = [], gone_goods()
     pages = {url_of(f): Page(f.read_text(encoding="utf-8")) for f in sorted(OUT.rglob("*.html"))}
     index = {u: p for u, p in pages.items() if "noindex" not in p.meta.get("robots", "") and u != "/404.html"}
     inbound = defaultdict(set)
