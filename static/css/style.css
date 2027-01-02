@@ -390,3 +390,5 @@ textarea.inp{resize:vertical;font-weight:400;line-height:1.45}.cw-h{margin:-14px
 .vam-t .cta{margin-top:4px}.vam-t .cta .btn{flex:1}.vam-t .more{margin-top:16px}.vam-t .more .cta{margin-top:8px}.v-wish{max-width:820px}.v-wish .lead{margin:0 0 20px}.v-wish .q-hint{margin:20px 0 0}
 .wi.gone{opacity:.6}.wi-s{font-weight:600;font-size:15px;color:var(--ink)!important}
 @media(max-width:820px){.vam{grid-template-columns:1fr;gap:26px;max-width:480px}}
+.gift-w{font-size:14px;line-height:1.35;color:var(--ink2);padding:0 4px;margin:0}
+.adv{margin-top:0}.adv .tile-n{color:var(--ink2);font-size:15.5px;line-height:1.4}

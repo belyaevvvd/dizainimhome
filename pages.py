@@ -20,20 +20,38 @@ def crumbs(*items):
 def faq_html(qa):
     return '<div class="faq">' + "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in qa) + "</div>"
 
-def gift_li(p, eager=False):
+def gift_li(p, eager=False, who=""):
     """Компактная карточка: главная, каталог. Сердечко добавляет app.js по data-ym."""
     r = f'<span>★ {str(p["rating"]).replace(".", ",")}</span>' if p.get("rating") else ""
     data = f' data-k="{" ".join(p.get("komu", []))}" data-n="{" ".join(p.get("interes", []))}" data-p="{p["price"]}" data-r="{p.get("rating") or 0}"{" data-w" if p.get("neob") else ""}'
-    return f"""<li class="gift" data-ym="{p["ym"]}"{data}><a class="gift-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "300x400")}" alt="{esc(p["title"])}" width="300" height="400" loading="{"eager" if eager else "lazy"}"></a><h3>{esc(p["title"])}</h3><p class="gift-meta"><b>{rub(p["price"])}</b>{r}</p><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></li>"""
+    return f"""<li class="gift" data-ym="{p["ym"]}"{data}><a class="gift-img" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank"><img src="{img(p["img"], "300x400")}" alt="{esc(p["title"])}" width="300" height="400" loading="{"eager" if eager else "lazy"}"></a><h3>{esc(p["title"])}</h3>{f'<p class="gift-w">{esc(who)}</p>' if who else ""}<p class="gift-meta"><b>{rub(p["price"])}</b>{r}</p><a class="btn btn-dk" href="{p["link"]}" rel="sponsored nofollow noopener" target="_blank">На Маркет</a></li>"""
 
 def pick(cond, n, per=1):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and live(p["ym"]) and (p.get("rating") or 0) >= 4.6 and p.get("vid") != "himiya" and cond(p)]
     ps.sort(key=lambda p: (wow(p), -(p.get("rating") or 0), p["ym"]))
     return cap_kinds(ps, per)[:n]
 
-def rail(title, ps, href, more):
+def rail(title, ps, href, more, who={}):
     return f"""<section class="rail-s"><div class="wrap"><div class="sec-h"><h2>{esc(title)}</h2><a href="{href}">{esc(more)}</a></div></div>
-<div class="rail-w"><ul class="rail">{"".join(gift_li(p) for p in ps)}</ul></div></section>"""
+<div class="rail-w"><ul class="rail">{"".join(gift_li(p, who=who.get(p["ym"], "")) for p in ps)}</ul></div></section>"""
+
+def home_lists():
+    """content/glavnaya.md: товары и советы главной, у каждого свой текст."""
+    out, key = {}, ""
+    for l in (ROOT / "content/glavnaya.md").read_text(encoding="utf-8").split("\n"):
+        if l.startswith("## "):
+            key = l[3:].strip(); out[key] = []
+        elif l.startswith("- ") and key:
+            out[key].append([x.strip() for x in l[2:].split("|")])
+    return out
+
+def advice_block(rows):
+    """Кому что подарить: карточки с советом и ссылкой на раздел."""
+    tiles = ""
+    for key, yms, text in rows:
+        sec = next(x for x in SECTIONS if x["key"] == key)
+        tiles += tile(sec_path(sec), sec["name"], [PRODUCTS[y] for y in yms.split() if live(y)], text)
+    return f'<section><div class="wrap"><h2>Кому что подарить?</h2><div class="tiles adv">{tiles}</div></div></section>'
 
 DOORS = f"""<ul class="doors">
 <li><a class="door d-quiz" href="/chto-podarit/"><span class="door-v" aria-hidden="true"><i>Маме</i><i class="on">Подруге</i><i>Папе</i><i class="on">до 1000 ₽</i></span><h3>Подобрать подарок</h3><p>Шесть вопросов, и вот список под человека и ваш бюджет</p></a></li>
@@ -53,11 +71,9 @@ def build_index():
            ("Почему цена на Маркете немного другая?", "Мы записываем цены в день проверки, а продавцы меняют их каждый день. Верная цена всегда на Маркете.")]
     who = "".join(f'<a href="/chto-podarit/#komu={v}">{t}</a>' for v, t in QUIZ_STEPS[0][3])
     pins = "".join(f'<a class="pin {c}" href="/podborki/kuhnya-kak-v-pinterest/#n{n}" aria-label="{t}">{n}</a>' for c, n, t in HERO_PINS)
-    c0 = next((c for c in COLS if c["slug"] == "neobychnye-podarki"), None)
-    neob = [PRODUCTS[y] for y, _ in c0["items"] if live(y)][:14] if c0 else pick(lambda p: p.get("neob") and p["price"] < 7000, 14, 2)
-    ng = pick(lambda p: p["price"] <= 1000 and set(p["komu"]) & {"kollegam", "podruge", "drugu"} and p["vid"] != "igrushki" and not set(p["interes"]) & {"turizm", "rybalka", "dacha"}, 12)
-    home = pick(lambda p: "sebe" in p["komu"] and p["vid"] not in ("igrushki", "uborka-inventar", "stolik") and p["price"] < 3500, 12, 2)
-    kids = pick(lambda p: "rebenku" in p["komu"] and p["vid"] != "stolik", 10, 2)
+    L = home_lists()
+    own = lambda k: [PRODUCTS[y] for y, _ in L[k] if live(y)]
+    who_t = {y: t for k in ("neob", "do1000", "dom", "deti") for y, t in L[k]}
     ps = lambda k: next(x for x in SECTIONS if x["type"] == "budzhet" and x["key"] == k)
     bud = "".join(f'<a href="{sec_path(ps(k))}"><b>{esc(ps(k)["name"])}</b></a>' for k in ORDER["budzhet"])
     code = CFG.get("market_blog_code", "")  # код проверки блога в реферальной программе Маркета, после проверки убрать из config.json
@@ -69,27 +85,23 @@ def build_index():
 </div>
 <div class="hh-im"><div class="hh-pic"><img src="/img/hero-s.webp" srcset="/img/hero-s.webp 720w, /img/hero.webp 1200w" sizes="(max-width:820px) 92vw, 540px" width="1200" height="1200" alt="Посуда и вещи для кухни из подборки «Кухня как в Pinterest»" fetchpriority="high">{pins}</div>
 <a class="hh-cap" href="/podborki/kuhnya-kak-v-pinterest/">Смотреть подборку «Кухня как в Pinterest»</a></div></div></section>
+{advice_block(L["sovety"])}
 <section class="doors-s"><div class="wrap"><h2>Что здесь можно сделать</h2>{DOORS}</div></section>
 {soon_block()}
-{rail("Необычные подарки", neob, "/podborki/neobychnye-podarki/", "Вся подборка")}
-{rail("Подарки до 1000 рублей", ng, "/budzhet/do-1000/", "Все до 1000 ₽")}
+{rail("Необычные подарки", own("neob"), "/podborki/neobychnye-podarki/", "Вся подборка", who_t)}
+{rail("Подарки до 1000 рублей", own("do1000"), "/budzhet/do-1000/", "Ещё до 1000 ₽", who_t)}
 <section id="podborki"><div class="wrap"><div class="sec-h"><h2>Свежие подборки</h2><a href="/podborki/">Все подборки</a></div><div class="ccs ccs-m">{"".join(col_card(c) for c in COLS[:6])}</div></div></section>
-{rail("Красиво и для дома", home, "/dom/", "Всё для дома")}
+{rail("Красиво и для дома", own("dom"), "/dom/", "Всё для дома", who_t)}
 <section><div class="wrap"><h2>Сколько готовы потратить?</h2><div class="buds">{bud}</div></div></section>
-{rail("Детям", kids, "/komu/rebenku/", "Подарки ребёнку")}
+{rail("Детям", own("deti"), "/komu/rebenku/", "Подарки ребёнку", who_t)}
 <section><div class="wrap"><h2>Маленькие помощники</h2><div class="mini m4 m7"><a href="/priglashenie/"><b>Приглашение</b><span>Открытка, дата, карта и вишлист по одной ссылке</span></a><a href="/podarochnyj-sertifikat/"><b>Подарочный сертификат</b><span>Выбрать шаблон, вписать текст, скачать или распечатать</span></a><a href="/pozdravleniya/"><b>Поздравления</b><span>Короткий живой текст под повод и человека</span></a><a href="/razmer-kolca/"><b>Размер кольца</b><span>Узнать по нитке или приложить кольцо к экрану</span></a><a href="/godovshchiny-svadby/"><b>Годовщина свадьбы</b><span>Какая по счёту, как называется и что подарить</span></a><a href="/razmery-odezhdy/"><b>Размер одежды</b><span>По меркам в сантиметрах, для взрослых, детей и обуви</span></a><a href="/remont/"><b>Калькуляторы ремонта</b><span>Обои, плитка, ламинат и краска с общим списком покупок</span></a></div></div></section>
 {st_band()}
 <section><div class="wrap"><h2>Какой повод?</h2>{chips("povod")}</div></section>
-<section class="txt"><div class="wrap prose"><h2>Кому что подарить, чтобы вещью пользовались?</h2>
-<p>Мы выбираем подарок от привычек человека. Вспомните его обычный вечер, найдите неудобство или любимое занятие и подберите вещь под это. Вот как это работает на примерах из наших разделов.</p>
-<p><b><a href="/komu/mame/">Маме</a></b> чаще всего нужен отдых или помощь. Если она весь день на ногах, смотрите массажёр с подогревом. Если хранит фотографии в телефоне, распечатайте тридцать снимков и подарите начатый альбом: он стоит меньше 1000 рублей, а времени в нём больше, чем в дорогой технике.</p>
-<p><b><a href="/komu/pape/">Папе</a></b> берите то, что он одалживает у соседа. Лазерная рулетка меряет комнату без второго человека, эндоскоп заглядывает в слив, пусковое устройство выручает, когда машина не завелась на морозе.</p>
-<p><b><a href="/komu/muzhu/">Мужу</a></b> и <b><a href="/komu/zhene/">жене</a></b> удобно дарить общее занятие. Игра на двоих стоит как пара чашек кофе и даёт вечер без телефонов. А вот технику для уборки обсудите заранее, сюрприз из швабры удаётся редко.</p>
-<p><b><a href="/komu/podruge/">Подруге</a></b> подойдёт то, что попадает в её дом и юмор. Лампа с закатом хороша для светлой стены, плюшевый орангутан ростом 80 см для большого дивана, а игра про неловкие ситуации для компании от трёх человек.</p>
-<p><b><a href="/komu/rebenku/">Ребёнку</a></b> нужна вещь, с которой можно сразу что-то делать: собрать, раскрасить, запустить. До покупки спросите родителей, что уже есть дома, и посмотрите возраст на коробке.</p>
-<p><b><a href="/komu/kollegam/">Коллеге</a></b>, которого вы знаете мало, дарите нейтральную мелочь для стола. Шутку оставьте для тех, с кем вы вместе обедаете.</p>
-<h2>Как мы отбираем вещи?</h2>
-<p>Смотрим рейтинг на Маркете и характеристики в карточке, записываем цену и дату проверки. Раз в неделю проверяем наличие и убираем то, что распродали. В разделах «Маме», «Папе», «Мужу», «Подруге» и «Ребёнку» у отобранных вещей написано, кому они подойдут и когда от них лучше отказаться.</p>
+<section class="txt"><div class="wrap prose"><h2>Как мы отбираем вещи?</h2>
+<p>Смотрим рейтинг на Маркете и характеристики в карточке, записываем цену и дату проверки. Раз в неделю проверяем наличие и убираем то, что распродали.</p>
+<p>Потом отвечаем на вопрос, кому эта вещь пригодится. Лава-лампа хороша в тёмной комнате и бесполезна на солнечной кухне, пусковое устройство нужно водителю, чья машина ночует во дворе. Такие оговорки стоят под товарами на страницах разделов, чтобы вы отказались от неподходящего до оплаты.</p>
+<h2>Что делать, если ни одна вещь не подходит?</h2>
+<p>Спросите человека прямо и пришлите ему <a href="/vishlist/">вишлист</a>, пусть отметит желаемое. Если сюрприз важнее, подарите время: ужин, поездку или помощь с ремонтом можно оформить <a href="/podarochnyj-sertifikat/">сертификатом</a> и вложить в конверт.</p>
 </div></section>
 <section><div class="wrap"><h2>Частые вопросы</h2>{faq_html(faq)}</div></section>
 {tg_band()}""" + foot(f"<p><small>{esc(code)}</small></p>" if code else "")
@@ -111,7 +123,8 @@ def holidays():
         out += [(date(y, 1, 1), "novyj-god", "Новый год"), (date(y, 2, 14), "14-fevralya", "14 февраля"), (date(y, 2, 23), "23-fevralya", "23 февраля"), (date(y, 3, 8), "8-marta", "8 марта"),
                 (date(y, 10, 5), "den-uchitelya", "День учителя"), (_nth_sunday(y, 10, 3), "den-otca", "День отца"), (_nth_sunday(y, 11, -1), "den-materi", "День матери")]
     have = {x["key"] for x in SECTIONS if x["type"] == "povod"}
-    return sorted(h for h in out if h[0] >= now and h[1] in have)[:9]
+    seen = set()  # каждый праздник один раз, ближайшая дата
+    return [h for h in sorted(out) if h[0] >= now and h[1] in have and not (h[1] in seen or seen.add(h[1]))]
 
 def soon_block():
     hs = holidays(); cards = ""
