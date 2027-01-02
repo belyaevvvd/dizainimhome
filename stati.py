@@ -68,6 +68,7 @@ def build_stati():
     path, desc = "/stati/", "Статьи Дизайним о подарках и праздниках: правила Тайного Санты, упаковка, поздравления, вишлисты. Коротко, с примерами и бесплатными инструментами."
     write(path, head("Статьи о подарках и праздниках: советы, примеры, инструкции", desc, path, [crumbs_ld([("Главная", "/"), ("Статьи", path)])]) + crumbs(("Главная", "/"), ("Статьи", "")) + f"""
 <section class="pt"><div class="wrap"><h1>Статьи</h1><p class="lead">Как выбрать, упаковать, подписать и вручить подарок.</p><div class="ccs st-l">{"".join(st_card(a) for a in STATI)}</div></div></section>
+{f'<section class="txt"><div class="wrap prose">{md(HUB_TXT["stati"]["body"])}</div></section>' if "stati" in HUB_TXT else ""}
 {tg_band()}""" + foot(), max(a.get("updated") or a["date"] for a in STATI))
     for a in STATI:
         path = f"/stati/{a['slug']}/"; upd = a.get("updated") or a["date"]

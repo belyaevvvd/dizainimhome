@@ -364,13 +364,14 @@ def build_hub(key):
         cols = [c for c in COLS if c["hub"] == key or (key == "muzhchinam" and for_men(c))]
         lds = [crumbs_ld([("Главная", "/"), (name, path)])] + ([faq_ld(x["faq"])] if x["faq"] else [])
         faq = "".join(f"<details><summary>{esc(q)}</summary>{md(a)}</details>" for q, a in x["faq"])
+        rm = f'<section><div class="wrap"><h2>Посчитать материалы для ремонта</h2><div class="mini m4">{rm_links()}</div></div></section>\n' if key == "dom" else ""
         write(path, head(x["seo_title"], x["description"], path, lds) + f"""
 <div class="wrap"><p class="crumbs"><a href="/">Главная</a> / {esc(name)}</p></div>
-<section class="pt"><div class="wrap"><h1>{esc(x["h1"])}</h1><p class="lead">{esc(x["lead"])}</p><div class="ccs ccs-m">{"".join(col_card(c) for c in cols)}</div></div></section>
-<section class="txt"><div class="wrap prose">{md(x["body"])}</div></section>
+<section class="pt"><div class="wrap"><h1>{esc(x["h1"])}</h1><p class="lead">{esc(x["lead"])}</p><div class="ccs{" ccs-m" if key == "muzhchinam" else ""}">{"".join(col_card(c) for c in cols)}</div></div></section>
+{rm}<section class="txt"><div class="wrap prose">{md(x["body"])}</div></section>
 {f'<section><div class="wrap"><h2>Частые вопросы</h2><div class="faq">{faq}</div></div></section>' if faq else ""}
 <section><div class="wrap"><h2>Подарки по разделам</h2>{chips()}</div></section>
-{tg_band(True)}""" + foot(), max((c.get("date", CHECKED) for c in cols), default=CHECKED))
+{tg_band(key == "muzhchinam")}""" + foot(), max((c.get("date", CHECKED) for c in cols), default=CHECKED))
         return
     cols = [c for c in COLS if c["hub"] == key]
     page = head(f"{name}: подборки товаров с ценами | Дизайним", desc, path, [crumbs_ld([("Главная", "/"), (name, path)])]) + f"""
