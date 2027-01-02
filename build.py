@@ -96,6 +96,14 @@ def parse_section(path):
     head_, body = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S).groups()
     meta = dict((k.strip(), v.strip()) for k, _, v in (l.partition(":") for l in head_.split("\n")) if k.strip())
     body, _, faq_raw = body.partition("<!--FAQ-->")
+    body, _, tov = body.partition("<!--TOVARY-->")
+    # свои товары раздела: «### для кого», строка-пояснение, «- YM… | свой текст именно для этого раздела»
+    groups = []
+    for part in re.split(r"(?m)^### ", tov.strip())[1:]:
+        ls = part.strip().split("\n")
+        groups.append((ls[0].strip(), " ".join(l.strip() for l in ls[1:] if l.strip() and not l.startswith("- ")),
+                       [tuple(x.strip() for x in l[2:].split("|", 1)) for l in ls[1:] if l.startswith("- ")]))
+    meta["groups"] = groups
     faq = re.findall(r"### (.+?)\n(.+?)(?=\n### |\Z)", faq_raw.strip(), re.S)
     meta.update(body=body.strip(), faq=[(q.strip(), a.strip()) for q, a in faq])
     return meta
@@ -155,7 +163,17 @@ def mixkey(sec, p):
     h = int(hashlib.md5((sec["key"] + p["ym"]).encode()).hexdigest()[:6], 16)
     return ((p.get("rating") or 4.6) < 4.6, wow(p), len(p.get("komu", [])) // 2 if sec["type"] == "komu" else 0, h)
 
+REST = 8  # сколько общих карточек добавить к своим товарам раздела: чем их меньше, тем меньше разделы повторяют друг друга
+
 def section_products(sec):
+    """Раздел со своими товарами (<!--TOVARY-->): сначала они, потом немного общих. Остальные лежат в каталоге."""
+    own = [PRODUCTS[ym] for _, _, its in sec.get("groups", []) for ym, _ in its if live(ym)]
+    if not own:
+        return section_all(sec)
+    ids, vids = {p["ym"] for p in own}, {p.get("vid") for p in own}
+    return own + cap_kinds([p for p in section_all(sec) if p["ym"] not in ids and p.get("vid") not in vids], 1)[:REST]
+
+def section_all(sec):
     ps = [p for p in PRODUCTS.values() if p["ym"] in DESC and not p.get("out")]
     if sec["type"] == "komu":
         ps = [p for p in ps if sec["key"] in p.get("komu", [])]
@@ -388,6 +406,16 @@ def build_section(sec):
     else:
         ps = section_products(sec)
         grid = '<ol class="pcs">' + "".join(card(i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps)) + "</ol>"
+        if sec.get("groups"):
+            n, out = 0, []
+            for title, note, its in sec["groups"]:
+                its = [(ym, t) for ym, t in its if live(ym)]
+                if its:
+                    out.append(f'<div class="prose"><h2>{esc(title)}</h2>{md(note)}</div><ol class="pcs" start="{n + 1}">' + "".join(card(n + i + 1, ym, t) for i, (ym, t) in enumerate(its)) + "</ol>")
+                    n += len(its)
+            more = f'Все подходящие вещи с фильтром по цене лежат в [каталоге](/katalog/?komu={sec["key"]}).' if sec["type"] == "komu" else "Остальные вещи с фильтром по цене лежат в [каталоге](/katalog/)."
+            out.append(f'<div class="prose"><h2>Ещё варианты</h2>{md(more)}</div><ol class="pcs" start="{n + 1}">' + "".join(card(n + i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps[n:])) + "</ol>")
+            grid = '</div></section><section><div class="wrap">'.join(out)
         cnt = goods(len(ps))
         item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": sec["h1"], "numberOfItems": len(ps),
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": f"{URL}{path}#n{i + 1}"} for i, p in enumerate(ps)]}
