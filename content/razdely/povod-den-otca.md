@@ -1,6 +1,7 @@
 ---
 type: povod
 key: den-otca
+maks: 24
 name: День отца
 komu: pape
 seo_title: Что подарить папе на День отца: подарки для рыбалки, походов и дачи

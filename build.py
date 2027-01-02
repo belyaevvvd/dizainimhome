@@ -169,7 +169,7 @@ def section_products(sec):
     """Раздел со своими товарами (<!--TOVARY-->): сначала они, потом немного общих. Остальные лежат в каталоге."""
     own = [PRODUCTS[ym] for _, _, its in sec.get("groups", []) for ym, _ in its if live(ym)]
     if not own:
-        return section_all(sec)
+        return section_all(sec)[:int(sec.get("maks", 999))]  # «maks: 24» в шапке: больше карточек раздел не показывает, остальные в каталоге
     ids, vids = {p["ym"] for p in own}, {p.get("vid") for p in own}
     return own + cap_kinds([p for p in section_all(sec) if p["ym"] not in ids and p.get("vid") not in vids], 1)[:REST]
 
@@ -406,6 +406,9 @@ def build_section(sec):
     else:
         ps = section_products(sec)
         grid = '<ol class="pcs">' + "".join(card(i + 1, p["ym"], DESC.get(p["ym"], "")) for i, p in enumerate(ps)) + "</ol>"
+        if sec.get("maks") and not sec.get("groups"):
+            q = f'?do={sec["max"]}' if sec["type"] == "budzhet" else f'?komu={sec["komu"]}' if len(sec.get("komu", "").split()) == 1 else ""
+            grid += f'<div class="prose"><p>Здесь самое интересное. Остальные вещи лежат в <a href="/katalog/{q}">каталоге с фильтрами</a>.</p></div>'
         if sec.get("groups"):
             n, out = 0, []
             for title, note, its in sec["groups"]:

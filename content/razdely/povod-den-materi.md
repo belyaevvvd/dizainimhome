@@ -1,6 +1,7 @@
 ---
 type: povod
 key: den-materi
+maks: 24
 name: День матери
 komu: mame
 seo_title: Что подарить маме на День матери: подарки для дома и отдыха с ценами
